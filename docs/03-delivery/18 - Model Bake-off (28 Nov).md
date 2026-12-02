@@ -44,8 +44,24 @@ Same accuracy. The iGPU shares system RAM, so GPU memory counts against the budg
 4. **Untuned models don't fit the compact prompt.** LFM2 answers "0 = no tool" on most cases; picks of untuned models are not a fair measure.
 5. **The in-process engine is 3.3× faster** with identical results.
 
+## Granite as the value-filler in the full engine (2 Dec)
+
+`jitmo-audit`, runtime `engine = "inproc"`, encoder picks, model fills values only (llm_picks off, the app default).
+
+| Set | Gemma 270M tuned | Granite 4.0-H Micro (untuned) |
+|---|---|---|
+| Held-out (262) | 175 (48 s) | 175 (184 s) |
+| Day-in-the-life (119) | 81 (27 s) | 81 (79 s) |
+| Audit corpus (712) | 584 (115 s) | 583 (452 s) |
+
+- **No gain.** Granite's better values (97% vs 89% in `jitmo-llmbench`) don't change one end-to-end result: the engine drops ungrounded values, asks for missing ones and the connectors read the whole sentence, so the 270M's misses were already absorbed. The one difference ("play" ×400) is a harness edge case.
+- **The 87 held-out failures are elsewhere** (worker 30, natural 27, student 17): routing, connectors and missing skills, not value filling.
+- **Load trap:** with `memory_cap_mb = "auto"` (1.4 GB here) Granite failed to load (repacking alone needs 1.5 GB), and the audit silently ran on rules only. Granite needs `no_repack = true` and a 3 GB cap.
+- **Decision:** the 270M stays (0.5 GB, 3-4x faster). The Granite value fine-tune (`training/finetune_granite_values.ipynb`) is parked: it can't help until value filling is what fails.
+
 ## Open
 
 - Granite: `--cache-ram 256` alone works (same score, 2.0 GB private). Adding `--ctx-checkpoints 4` made the server die after ~150 cases; don't use it.
 - SmallThinker 4B-A0.6B: as good as the 270M on values (89%), not better; 2.4 GB. Not worth it.
-- Next: fine-tune Granite (or Gemma 3n) for values; route values to it, picks to the encoder.
+- Next: work on the 87 held-out failures by kind (worker, natural, student), not on the model.
+- A model that fails to load should be visible (the audit header and the app), not a silent fallback to rules.
