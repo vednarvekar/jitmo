@@ -31,3 +31,18 @@ End-to-end passes (rewritten text also used for values): 173 → 189 (Granite), 
 - **Rewrite only when the encoder is unsure**: +25 right and sure, +10 right declines, no cost on the 73% of requests the encoder is sure of. Rewriting every request is worse than the encoder alone.
 - **Untuned models are not good enough** (+3 wrong actions). Needed: a fine-tune on messy → plain pairs (the data generator already makes them), and a confirm ("Did you mean …?") whenever the tool came from a rewrite, so a meaning change never runs silently.
 - Values still come from the user's own words (grounding check), never from the rewrite.
+
+## Structured output (Gemma 3n only, `rewrite.py --structured`)
+
+JSON `{action, what, details}` held by a schema; `action` is one of 50 fixed actions or `none`. The encoder reads "<action> <what> <details>".
+
+| Gemma 3n | Right tool, sure | Wrong tool run without asking | Declined right | p50 |
+|---|---|---|---|---|
+| Plain line, only when unsure | **199** | **14** | **27** | 0.7 s |
+| JSON, only when unsure | 194 | 19 | 23 | 1.6 s |
+| JSON, always | 150 | 33 | 25 | 1.6 s |
+
+- **Worse than the plain line.** The encoder learned from normal sentences, and "add event the planning meeting invite neha" is not one.
+- **The action alone** (Gemma picking from all 50, no encoder): 143/225 = **63.6%**, against the encoder's 88%. Untuned, so a floor, not a ceiling.
+- Keep the plain-line output.
+

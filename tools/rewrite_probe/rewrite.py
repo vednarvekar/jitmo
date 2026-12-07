@@ -4,7 +4,7 @@ before the tool encoder routes it. Writes a copy of a test set with the inputs r
 The prompt is built ONLY from the skills' own titles and examples plus hand-written examples
 that are not in testset/heldout.txt (which must never tune a prompt).
 
-usage: python tools/rewrite_probe/rewrite.py <runtime-url> <corpus.txt> <out.txt> [model-name]
+usage: python tools/rewrite_probe/rewrite.py <runtime-url> <corpus.txt> <out.txt> [model-name] [--structured]
 """
 import glob, json, re, sys, time, urllib.request
 
@@ -53,6 +53,72 @@ user: turn off my laptop
 command: none"""
 
 
+# Structured mode (--structured): the model answers JSON, held to this shape by a grammar. The
+# action comes from a fixed list, so it cannot invent one; the encoder then reads
+# "<action> <what> <details>".
+ACTIONS = [
+    "none", "open app", "open website", "search the web", "latest youtube video", "calculate",
+    "moon phase", "time in place", "accept invite", "decline invite", "add event", "show agenda",
+    "block time", "meeting prep", "find free time", "invite to meeting", "move meeting",
+    "post in teams", "email file", "find file", "move file", "open file", "recent files",
+    "share folder", "archive newsletters", "draft reply", "find email", "check inbox",
+    "send email", "summarize email", "unanswered emails", "urgent emails", "control music",
+    "play music", "set reminder", "set timer", "set my city", "do not disturb", "lock pc",
+    "wifi or bluetooth", "screenshot", "volume", "answer question", "weather",
+    "whatsapp file", "whatsapp message", "email to event", "forward attachment",
+    "morning brief", "save attachments", "weekly report",
+]
+
+SYSTEM_JSON = """You read what a user typed to a Windows desktop assistant and say what they want, as JSON.
+
+- "action": one action from the list that matches what the user wants, or "none" if nothing fits (chatting, jokes, explaining a topic, writing or rewriting text, advice, anything the assistant cannot do such as shutting down the PC).
+- "what": the thing it acts on, in plain English (an app, file, meeting, person, place, song...), or "".
+- "details": everything else the user gave (names, times, message text), in plain English, or "".
+Fix spelling mistakes and translate Hindi or Hinglish into English. Keep every name, file, app, place, time, number and message text the user gave. Never add details.
+
+Commands the assistant knows (title: examples):
+{skills}
+
+Examples:
+user: yaar spotify chalu kar do
+{{"action":"open app","what":"spotify","details":""}}
+user: wats the tempreture in pune tmrw
+{{"action":"weather","what":"pune","details":"tomorrow"}}
+user: can u shoot neha a mail that the slides r done
+{{"action":"send email","what":"neha","details":"the slides are done"}}
+user: bump my 11am to after lunch
+{{"action":"move meeting","what":"my 11am","details":"after lunch"}}
+user: write me a short poem about rain
+{{"action":"none","what":"","details":""}}
+user: kal subah 7 baje uthana mujhe
+{{"action":"set reminder","what":"wake up","details":"tomorrow at 7am"}}
+user: turn off my laptop
+{{"action":"none","what":"","details":""}}"""
+
+SCHEMA = {"type": "object", "properties": {
+    "action": {"type": "string", "enum": ACTIONS},
+    "what": {"type": "string"}, "details": {"type": "string"}},
+    "required": ["action", "what", "details"], "additionalProperties": False}
+
+
+def rewrite_json(url, model, system, text):
+    body = {"model": model, "temperature": 0, "max_tokens": 60, "cache_prompt": True,
+            "messages": [{"role": "system", "content": system},
+                         {"role": "user", "content": f"user: {text}"}],
+            "response_format": {"type": "json_schema",
+                                "json_schema": {"name": "intent", "strict": True, "schema": SCHEMA}}}
+    req = urllib.request.Request(url + "/v1/chat/completions", json.dumps(body).encode(),
+                                 {"Content-Type": "application/json"})
+    out = json.load(urllib.request.urlopen(req, timeout=300))["choices"][0]["message"]["content"]
+    try:
+        v = json.loads(out)
+    except ValueError:
+        return ""
+    if v.get("action") == "none":
+        return "none"
+    return " ".join(s for s in (v.get("action", ""), v.get("what", ""), v.get("details", "")) if s.strip())
+
+
 def rewrite(url, model, system, text):
     body = {"model": model, "temperature": 0, "max_tokens": 40, "stop": ["\n"],
             "cache_prompt": True,
@@ -66,9 +132,12 @@ def rewrite(url, model, system, text):
 
 
 def main():
-    url, corpus, out = sys.argv[1].rstrip("/"), sys.argv[2], sys.argv[3]
-    model = sys.argv[4] if len(sys.argv) > 4 else "jitmo-router"
-    system = SYSTEM.format(skills=skills())
+    structured = "--structured" in sys.argv
+    args = [a for a in sys.argv[1:] if a != "--structured"]
+    url, corpus, out = args[0].rstrip("/"), args[1], args[2]
+    model = args[3] if len(args) > 3 else "jitmo-router"
+    system = (SYSTEM_JSON if structured else SYSTEM).format(skills=skills())
+    fn = rewrite_json if structured else rewrite
     lines, times = [], []
     for line in open(corpus, encoding="utf-8"):
         parts = line.rstrip("\n").split("|")
@@ -76,7 +145,7 @@ def main():
             lines.append(line.rstrip("\n"))
             continue
         t = time.time()
-        new = rewrite(url, model, system, parts[2]).replace("|", " ") or parts[2]
+        new = fn(url, model, system, parts[2]).replace("|", " ") or parts[2]
         times.append(time.time() - t)
         print(f"{times[-1]*1000:6.0f} ms  {parts[2]!r} -> {new!r}", flush=True)
         parts[2] = new.lower()
