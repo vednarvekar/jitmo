@@ -46,3 +46,32 @@ JSON `{action, what, details}` held by a schema; `action` is one of 50 fixed act
 - **The action alone** (Gemma picking from all 50, no encoder): 143/225 = **63.6%**, against the encoder's 88%. Untuned, so a floor, not a ceiling.
 - Keep the plain-line output.
 
+## Short prompt, no skill list (Gemma 3n, `rewrite.py --short`)
+
+~350 tokens instead of ~1,300: only the exact answer format (`<verb> <what> <details>`, one line) and five examples. No `none`: the encoder decides.
+
+| Gemma 3n, only when unsure | Right tool, sure | Wrong run | Declined right | p50 |
+|---|---|---|---|---|
+| Long prompt (skill list) | 199 | 14 | 27 | 0.7 s |
+| Short prompt | 196 | 13 | 16 | 0.9 s |
+
+Rewrites are as good; declines drop (the model no longer knows what jitmo can't do: "tell me a joke" stays "tell me a joke"). Not faster: the time is in writing the answer, not reading the prompt.
+
+## Training data written by hand (7 Dec)
+
+`training/claude_examples/*.txt`: 391 requests across all 50 skills plus 38 that no tool covers, each with a plain command and a structured `{action, what, details}`. Written by Claude, not from templates (Hinglish, slang, typos). 10 dropped by `gen_rewrite_pairs.py` as equal or close (word overlap >= 0.7) to a held-out request. Caveat: the author had seen about 90 held-out requests in the same session.
+
+- `training/rewrite_train.jsonl` (4,934 pairs): the 381 hand-written + 2 typo copies each, template pairs, and `none` for requests no tool covers.
+- `training/structured_all.jsonl` (490 rows): 381 hand-written + 107 written by Gemma 3n.
+
+## A second MiniLM on structured answers
+
+`tools/rewrite_probe/train_structured_encoder.py` -> `models/tools-structured` (same recipe as the tool encoder; 6 epochs, ~1.5 min on CPU). Scored on Gemma 3n's structured answers for the held-out set:
+
+| Reading Gemma's JSON | Top-1 right | Sure and right | Sure and wrong | Declined right |
+|---|---|---|---|---|
+| Old tool encoder | 169 | 150 | 33 | 25 |
+| **Structured MiniLM** | **181** | **168** | 27 | 25 |
+
+**Combined** (old encoder on the user's words when it is sure; else Gemma JSON -> structured MiniLM): **204 right and sure**, 15 wrong runs, 23 declines. Best so far (encoder alone 174; plain rewrite 199).
+

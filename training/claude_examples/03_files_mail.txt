@@ -1,0 +1,87 @@
+# skill | messy request | plain command | action | what | details
+files.email|email the invoice pdf to the accountant|email the invoice pdf to the accountant|email file|the invoice pdf|the accountant
+files.email|mail resume.docx to hr|email resume.docx to hr|email file|resume.docx|hr
+files.email|send my project report by mail to sir|email my project report to sir|email file|my project report|sir
+files.email|attach the photos folder and email it to mom|email the photos folder to mom|email file|the photos folder|mom
+files.email|ye ppt email kar do ankit ko|email the ppt to ankit|email file|the ppt|ankit
+files.email|forward the signed contract file to legal over email|email the signed contract to legal|email file|the signed contract|legal
+files.email|emial the budget sheet to finance|email the budget sheet to finance|email file|the budget sheet|finance
+files.email|send notes.pdf to riya on mail|email notes.pdf to riya|email file|notes.pdf|riya
+files.find|where's my passport scan|find my passport scan|find file|my passport scan|
+files.find|look for the offer letter pdf|find the offer letter pdf|find file|the offer letter pdf|
+files.find|mera aadhaar card wala file kahan hai|find my aadhaar card file|find file|my aadhaar card file|
+files.find|search my laptop for thesis draft|find thesis draft|find file|thesis draft|
+files.find|i cant find the electricity bill|find the electricity bill|find file|the electricity bill|
+files.find|locate salary slip march|find salary slip march|find file|salary slip march|
+files.find|fnd the wedding photos folder|find the wedding photos folder|find file|the wedding photos folder|
+files.find|where did i put budget 2026 xlsx|find budget 2026 xlsx|find file|budget 2026 xlsx|
+files.find|dhundo project proposal doc|find the project proposal doc|find file|the project proposal doc|
+files.move|move the screenshots to the pictures folder|move the screenshots to the pictures folder|move file|the screenshots|the pictures folder
+files.move|put invoice.pdf into finance|move invoice.pdf to finance|move file|invoice.pdf|finance
+files.move|downloads se resume ko documents mein daalo|move the resume to documents|move file|the resume|documents
+files.move|shift all the pdfs to the archive folder|move all the pdfs to the archive folder|move file|all the pdfs|the archive folder
+files.move|file the tax papers under taxes 2025|move the tax papers to taxes 2025|move file|the tax papers|taxes 2025
+files.move|transfer lecture3.pptx to the semester 5 folder|move lecture3.pptx to the semester 5 folder|move file|lecture3.pptx|the semester 5 folder
+files.open|open my cv|open my cv|open file|my cv|
+files.open|show me the budget spreadsheet|open the budget spreadsheet|open file|the budget spreadsheet|
+files.open|kholo assignment 2 ki file|open the assignment 2 file|open file|the assignment 2 file|
+files.open|open up the meeting notes doc|open the meeting notes doc|open file|the meeting notes doc|
+files.open|pull up the q3 deck|open the q3 deck|open file|the q3 deck|
+files.open|i need to see the rent agreement|open the rent agreement|open file|the rent agreement|
+files.open|opne lab manual pdf|open the lab manual pdf|open file|the lab manual pdf|
+files.recent|what did i download just now|show my recent downloads|recent files||
+files.recent|latest files in my downloads|show my recent downloads|recent files||
+files.recent|recently saved documents dikhao|show my recent files|recent files||
+files.recent|what came in downloads today|show my recent downloads|recent files|today|
+files.recent|show me the last few files i opened|show my recent files|recent files||
+files.share|share the marketing folder with the agency|share the marketing folder with the agency|share folder|the marketing folder|the agency
+files.share|give rohit access to the photos folder|share the photos folder with rohit|share folder|the photos folder|rohit
+files.share|project files wala folder priya ke saath share karo|share the project files folder with priya|share folder|the project files folder|priya
+files.share|let the interns see the onboarding folder|share the onboarding folder with the interns|share folder|the onboarding folder|the interns
+files.share|send a share link for the trip pics folder to sam|share the trip pics folder with sam|share folder|the trip pics folder|sam
+mail.archive_newsletters|archive all the promo emails|archive the newsletters|archive newsletters||
+mail.archive_newsletters|clean up newsletter junk from inbox|archive the newsletters|archive newsletters||
+mail.archive_newsletters|move today's newsletters out of the way|archive today's newsletters|archive newsletters|today|
+mail.archive_newsletters|newsletters hata do inbox se|archive the newsletters|archive newsletters||
+mail.archive_newsletters|archve the subscription mails|archive the newsletters|archive newsletters||
+mail.draft|draft a mail to the landlord about the leaking tap|draft an email to the landlord about the leaking tap|draft reply|the landlord|the leaking tap
+mail.draft|write a draft reply to neha saying monday works|draft a reply to neha saying monday works|draft reply|neha|monday works
+mail.draft|prepare an email to hr asking for leave but dont send|draft an email to hr asking for leave|draft reply|hr|asking for leave
+mail.draft|reply draft kar do rahul ko ki report ready hai|draft a reply to rahul saying the report is ready|draft reply|rahul|the report is ready
+mail.draft|compose a draft to the client about the delay|draft an email to the client about the delay|draft reply|the client|the delay
+mail.draft|start an email to professor sharma about the extension|draft an email to professor sharma about the extension|draft reply|professor sharma|the extension
+mail.find|find the mail from amazon about my refund|find emails from amazon about my refund|find email|amazon|my refund
+mail.find|search inbox for the flight ticket|find emails about the flight ticket|find email|the flight ticket|
+mail.find|did hr send anything about the bonus|find emails from hr about the bonus|find email|hr|the bonus
+mail.find|kabir ka mail dhundo invoice wala|find emails from kabir about the invoice|find email|kabir|the invoice
+mail.find|look for emails with the offer letter|find emails about the offer letter|find email|the offer letter|
+mail.find|serch my mail for otp from bank|find emails from the bank about the otp|find email|the bank|otp
+mail.find|that email from priya last week about the venue|find emails from priya about the venue|find email|priya|the venue, last week
+mail.inbox|any new mails|check my inbox|check inbox||
+mail.inbox|inbox check karo|check my inbox|check inbox||
+mail.inbox|how many unread emails do i have|check my inbox|check inbox|unread|
+mail.inbox|show my emails|check my inbox|check inbox||
+mail.inbox|kuch naya aaya mail mein|check my inbox|check inbox||
+mail.inbox|whats in my outlook|check my inbox|check inbox||
+mail.send|email the team that standup is cancelled|email the team that standup is cancelled|send email|the team|standup is cancelled
+mail.send|send a mail to sir saying i'll submit tomorrow|email sir that i'll submit tomorrow|send email|sir|i'll submit tomorrow
+mail.send|mail rohan ki meeting postpone ho gayi|email rohan that the meeting is postponed|send email|rohan|the meeting is postponed
+mail.send|shoot an email to finance asking for the invoice status|email finance asking for the invoice status|send email|finance|asking for the invoice status
+mail.send|write to priya: congrats on the promotion|email priya that congrats on the promotion|send email|priya|congrats on the promotion
+mail.send|emial vikram that i'm working from home today|email vikram that i'm working from home today|send email|vikram|i'm working from home today
+mail.send|let my manager know by email that i'm sick|email my manager that i'm sick|send email|my manager|i'm sick
+mail.summarize|summarise the last mail from the client|summarize the latest email from the client|summarize email|the client|
+mail.summarize|tldr of hr's email|summarize the latest email from hr|summarize email|hr|
+mail.summarize|kya likha hai rahul ke mail mein short mein batao|summarize the latest email from rahul|summarize email|rahul|
+mail.summarize|give me the gist of the newest email|summarize the latest email|summarize email||
+mail.summarize|quick summary of the long thread from legal|summarize the latest email from legal|summarize email|legal|
+mail.unanswered|which emails havent i replied to|show emails i haven't replied to|unanswered emails||
+mail.unanswered|who's still waiting for my reply|show emails i haven't replied to|unanswered emails||
+mail.unanswered|pending replies dikhao|show emails i haven't replied to|unanswered emails||
+mail.unanswered|mails i forgot to answer|show emails i haven't replied to|unanswered emails||
+mail.unanswered|anything i owe a response to|show emails i haven't replied to|unanswered emails||
+mail.urgent|any important mails today|show urgent emails|urgent emails||
+mail.urgent|urgent emails dikhao|show urgent emails|urgent emails||
+mail.urgent|what needs my attention in my inbox|show urgent emails|urgent emails||
+mail.urgent|show me the high priority emails|show urgent emails|urgent emails||
+mail.urgent|kuch zaroori mail hai kya|show urgent emails|urgent emails||

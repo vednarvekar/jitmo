@@ -119,6 +119,31 @@ def rewrite_json(url, model, system, text):
     return " ".join(s for s in (v.get("action", ""), v.get("what", ""), v.get("details", "")) if s.strip())
 
 
+# Short mode (--short): no skill list. The model only rewrites; the tool encoder decides the tool
+# and whether any tool fits. The prompt says exactly what the answer looks like.
+SYSTEM_SHORT = """Rewrite what the user typed as one short command in plain English.
+
+Your answer is exactly one line:
+<verb> <what it acts on> <the other details>
+- Start with a plain verb: open, find, search, play, move, send, email, remind, accept, decline, invite, check, show, turn on, turn off, set, ask.
+- Fix spelling mistakes. Translate Hindi or Hinglish into English.
+- Copy every name, file, app, place, time, number and message text exactly as the user gave it. Never add anything.
+- Drop filler words (please, bhai, yaar, hey, um, can you).
+- No quotes, no full stop, no explanation, nothing else.
+
+Examples:
+user: yaar spotify chalu kar do
+open spotify
+user: wats the tempreture in pune tmrw
+check the weather in pune tomorrow
+user: can u shoot neha a mail that the slides r done
+email neha that the slides are done
+user: bump my 11am to after lunch
+move my 11am to after lunch
+user: kal subah 7 baje uthana mujhe
+remind me tomorrow at 7am to wake up"""
+
+
 def rewrite(url, model, system, text):
     body = {"model": model, "temperature": 0, "max_tokens": 40, "stop": ["\n"],
             "cache_prompt": True,
@@ -133,10 +158,14 @@ def rewrite(url, model, system, text):
 
 def main():
     structured = "--structured" in sys.argv
-    args = [a for a in sys.argv[1:] if a != "--structured"]
+    short = "--short" in sys.argv
+    args = [a for a in sys.argv[1:] if a not in ("--structured", "--short")]
     url, corpus, out = args[0].rstrip("/"), args[1], args[2]
     model = args[3] if len(args) > 3 else "jitmo-router"
-    system = (SYSTEM_JSON if structured else SYSTEM).format(skills=skills())
+    if short:
+        system = SYSTEM_SHORT
+    else:
+        system = (SYSTEM_JSON if structured else SYSTEM).format(skills=skills())
     fn = rewrite_json if structured else rewrite
     lines, times = [], []
     for line in open(corpus, encoding="utf-8"):

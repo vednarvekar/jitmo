@@ -1,0 +1,109 @@
+{"request": "whatsapp john i'll send it tonight", "text": "send email john i'll send it tonight", "label": "OUT"}
+{"request": "how much is 15% of 2400", "text": "do not disturb none none", "label": "calc.math"}
+{"request": "AM I FREE OR BUSY MONDAY 10AM", "text": "check inbox my calendar monday 10am", "label": "calendar.agenda"}
+{"request": "any urgent mail please", "text": "urgent emails emails please", "label": "mail.urgent"}
+{"request": "UM CALCULATE 1000 DIVIDED BY 8", "text": "do not disturb none calculate 1000 divided by 8", "label": "calc.math"}
+{"request": "latest downloads", "text": "show agenda recent files", "label": "files.recent"}
+{"request": "compute 7 squared", "text": "do not disturb none compute 7 squared", "label": "calc.math"}
+{"request": "archive the newsletters!", "text": "archive newsletters newsletters", "label": "mail.archive_newsletters"}
+{"request": "whatsapp vikram call me back", "text": "send email vikram call me back", "label": "whatsapp.send_message"}
+{"request": "use pune as my default city", "text": "set my city pune as my default city", "label": "settings.place"}
+{"request": "queue up arijit singh thanks", "text": "play music arijit singh thanks", "label": "music.play"}
+{"request": "LOOK UP PASTA RECIPES ONLINE", "text": "search the web pasta recipes", "label": "browser.search"}
+{"request": "UM UNREPLIED EMAILS PLS", "text": "check inbox emails unreplied", "label": "mail.unanswered"}
+{"request": "work out 250 minus 87", "text": "do not disturb none work out 250 minus 87", "label": "calc.math"}
+{"request": "put the email's meeting on my calendar.", "text": "email to event the email put this email's meeting in my calendar", "label": "work.event_from_email"}
+{"request": "SO SAVE A DRAFT TO ANITA ABOUT THE PROJECT KICKOFF", "text": "draft reply anita the project kickoff", "label": "mail.draft"}
+{"request": "let ved open projects", "text": "open app projects ved", "label": "files.share"}
+{"request": "um send kabir an invite for the client call", "text": "accept invite the client call kabir", "label": "calendar.invite"}
+{"request": "7:30pm pe the project kickoff calendar mein daalo", "text": "add event project kickoff 7:30pm", "label": "calendar.add"}
+{"request": "ok set a reminder: i'll send it tonight 7:30pm", "text": "set reminder send it tonight at 7:30pm", "label": "reminders.remind"}
+{"request": "bhai mail vikram the contract", "text": "send email vikram the contract", "label": "files.email"}
+{"request": "a free slot with ved tomorrow morning please", "text": "find free time ved tomorrow morning", "label": "calendar.free"}
+{"request": "i need to see my cv", "text": "find file cv", "label": "files.open"}
+{"request": "draft an email to anita saiyng call me back", "text": "draft reply anita saiyng call me back", "label": "mail.draft"}
+{"request": "schedule the sprint planning 5pm pls", "text": "set timer sprint planning 5pm", "label": "calendar.add"}
+{"request": "hey ring me after 15 minutes", "text": "set reminder ring me after 15 minutes", "label": "reminders.timer"}
+{"request": "toggle bt", "text": "control music bluetooth turn off", "label": "system.radio"}
+{"request": "focus mode on asap", "text": "block time focus time asap", "label": "system.dnd"}
+{"request": "will it rain in goa tomorrow at 3pm", "text": "check inbox goa tomorrow at 3pm", "label": "web.weather"}
+{"request": "what is the demo about", "text": "none", "label": "calendar.context"}
+{"request": "SHARE THE EMAIL ATTACHMENT IN TEAMS PLS", "text": "forward attachment email attachment in teams", "label": "work.forward_attachment"}
+{"request": "ok what's new on 3blue1brown's channel", "text": "search the web 3blue1brown's channel what's new", "label": "browser.youtube_latest"}
+{"request": "accept the design sync", "text": "accept invite the design sync", "label": "calendar.accept"}
+{"request": "quick math: 15% of 2400!", "text": "do not disturb none 15 percent of 2400", "label": "calc.math"}
+{"request": "pass on the quarterly review", "text": "decline invite quarterly review pass on", "label": "calendar.decline"}
+{"request": "pause asap", "text": "control music music pause", "label": "music.control"}
+{"request": "i want to use zoom", "text": "open app zoom", "label": "apps.open"}
+{"request": "TELL THE TEAM ON TEAMS THAT SEE YOU AT 5", "text": "post in teams the team channel see you at 5", "label": "chat.post"}
+{"request": "um louder", "text": "control music music turn the volume up", "label": "system.volume"}
+{"request": "win+l thanks", "text": "lock pc my laptop", "label": "system.lock"}
+{"request": "bhai play pause", "text": "control music music play pause", "label": "music.control"}
+{"request": "send anita a mail saing i'll send it tonight", "text": "send email anita i'll send it tonight", "label": "mail.send"}
+{"request": "REPORT TO MY BOSS", "text": "send email my boss report", "label": "work.send_report"}
+{"request": "alert me 9am for the team standup", "text": "set reminder team standup at 9am", "label": "reminders.remind"}
+{"request": "ok send that attachment to the team chat.", "text": "forward attachment the attachment to the team chat", "label": "work.forward_attachment"}
+{"request": "where is the contract", "text": "find file contract", "label": "files.find"}
+{"request": "brief me for today asap", "text": "morning brief today", "label": "work.morning_brief"}
+{"request": "hold 40 minutes tomorrow at 3pm for studying", "text": "add event studying tomorrow at 3pm for 40 minutes", "label": "calendar.block"}
+{"request": "when can neha and i meet", "text": "find free time neha meet", "label": "calendar.free"}
+{"request": "work out 15% of 2400 asap", "text": "do not disturb none asap", "label": "calc.math"}
+{"request": "write a draft for vikram: the file is ready", "text": "draft reply vikram the file is ready", "label": "mail.draft"}
+{"request": "HOW MUCH OF THE MOON IS LIT TONIGHT", "text": "moon phase the moon tonight", "label": "calc.moon"}
+{"request": "BING HOW TO TIE A TIE", "text": "search the web how to tie a tie", "label": "browser.search"}
+{"request": "save a draft to vikram about the team standup?", "text": "send email vikram a draft about the team standup", "label": "mail.draft"}
+{"request": "what is the dseign sync about", "text": "none", "label": "calendar.context"}
+{"request": "tell the team on teams that the file is ready", "text": "post in teams the team channel the file is ready", "label": "chat.post"}
+{"request": "DISABLE AIRPLANE MODE", "text": "none", "label": "system.radio"}
+{"request": "save the attachments to onedrive", "text": "save attachments attachments to onedrive", "label": "work.save_attachments"}
+{"request": "whatsapp the budget sheet to john!", "text": "send email budget sheet to john", "label": "whatsapp.send_file"}
+{"request": "an hour ka timer", "text": "set timer timer for an hour", "label": "reminders.timer"}
+{"request": "look for the tax return on my computer", "text": "find file tax return on my computer", "label": "files.find"}
+{"request": "switch off bt", "text": "control music bluetooth turn off", "label": "system.radio"}
+{"request": "IS THERE A NEW MOON", "text": "moon phase the moon new moon", "label": "calc.moon"}
+{"request": "ring me aftr 2 minutes now", "text": "set reminder call after 2 minutes now", "label": "reminders.timer"}
+{"request": "ok time in paris", "text": "time in place paris next", "label": "calc.time_in"}
+{"request": "confirm my attendance at the client call", "text": "accept invite the client call confirm my attendance", "label": "calendar.accept"}
+{"request": "um put the team standup in my diary for monday 10am", "text": "add event team standup monday at 10am", "label": "calendar.add"}
+{"request": "share the budget sheet with ved via whatsapp", "text": "send email budget sheet share with ved via whatsapp", "label": "whatsapp.send_file"}
+{"request": "yaar show me notes.txt", "text": "find file notes.txt", "label": "files.open"}
+{"request": "whatsapp priya see you at 5", "text": "send email priya see you at 5", "label": "whatsapp.send_message"}
+{"request": "so i feel like haring taylor swift", "text": "play music taylor swift i feel like haring", "label": "music.play"}
+{"request": "who's attending the project kickoff", "text": "none", "label": "calendar.context"}
+{"request": "so is it hot in kolkata thanks", "text": "check inbox kolkata hot", "label": "web.weather"}
+{"request": "previous tarck pls", "text": "play music previous track", "label": "music.control"}
+{"request": "forward the slides to neha by email thanks", "text": "send email slides to neha", "label": "files.email"}
+{"request": "chadn ki phase kya hai", "text": "moon phase the moon phase what is the next full moon", "label": "OUT"}
+{"request": "set a timer for one hour", "text": "set timer one hour", "label": "reminders.timer"}
+{"request": "post the mail's file in the chnnel", "text": "forward attachment the mail in the channel", "label": "work.forward_attachment"}
+{"request": "CHECK SAM'S AVAILABILITY NOW", "text": "find free time sam's availability now", "label": "calendar.free"}
+{"request": "calculate 1000 divided by 8.", "text": "do not disturb none calculate 1000 divided by 8", "label": "calc.math"}
+{"request": "take a screen grab", "text": "screenshot", "label": "system.screenshot"}
+{"request": "mute notifications for half an hour", "text": "do not disturb notifications for half an hour", "label": "system.dnd"}
+{"request": "BLOCK 40 MINUTES ON MY CALENDAR TOMORROW AT 3PM", "text": "block time my calendar tomorrow at 3pm for 40 minutes", "label": "calendar.block"}
+{"request": "launch notes.txt", "text": "open file notes.txt", "label": "files.open"}
+{"request": "bhai locate my resume", "text": "find file resume my resume", "label": "files.find"}
+{"request": "so latest video by ali abdaal", "text": "open app YouTube ali abdaal's latest video", "label": "browser.youtube_latest"}
+{"request": "latest video by veritasium", "text": "open app YouTube latest video by veritasium", "label": "browser.youtube_latest"}
+{"request": "um moon phase today", "text": "moon phase today", "label": "calc.moon"}
+{"request": "high priority messgaes", "text": "urgent emails emails high priority", "label": "mail.urgent"}
+{"request": "PLAY JAZZ", "text": "play music jazz", "label": "music.play"}
+{"request": "YAAR CALENDAR FOR TOMORROW MORNING", "text": "add event calendar tomorrow morning", "label": "calendar.agenda"}
+{"request": "put the design sync in my diary for 9am", "text": "add event design sync 9am", "label": "calendar.add"}
+{"request": "message neha on whatsapp that see you at 5", "text": "send email neha see you at 5", "label": "whatsapp.send_message"}
+{"request": "YAAR JUMP INTO EXCEL", "text": "open app excel jump into", "label": "apps.open"}
+{"request": "compute 7 squared!", "text": "do not disturb compute 7 squared!", "label": "calc.math"}
+{"request": "weelky update to the boss", "text": "send email the boss weekly update", "label": "work.send_report"}
+{"request": "look for mail about the team standup", "text": "find email team standup", "label": "mail.find"}
+{"request": "text anita on whatsapp: call me back", "text": "send email anita call me back", "label": "whatsapp.send_message"}
+{"request": "anything critical in my inbox", "text": "check inbox inbox critical", "label": "mail.urgent"}
+{"request": "bhai put the mail's files in my cloud folder", "text": "move file the mail's files my cloud folder", "label": "work.save_attachments"}
+{"request": "move the client call to tomorrow at 3pm please", "text": "move meeting the client call to tomorrow at 3pm", "label": "calendar.move"}
+{"request": "newsletters archive kar do?", "text": "archive newsletters newsletters today's newsletters", "label": "mail.archive_newsletters"}
+{"request": "keep 2 minutes free monday 10am!", "text": "set reminder free time monday 10am", "label": "calendar.block"}
+{"request": "bhai mute!", "text": "control music music mute", "label": "system.volume"}
+{"request": "LAUNCH NOTEPAD", "text": "open app notepad", "label": "apps.open"}
+{"request": "find assignment.docx", "text": "find file assignment.docx", "label": "files.find"}
+{"request": "SO SCHEDULE THE DEMO MONDAY 10AM", "text": "set timer demo monday 10am", "label": "calendar.add"}
+{"request": "BHAI HIGH PIORITY MESSAGES", "text": "urgent emails messages high priority", "label": "mail.urgent"}
+{"request": "move the sprint planning to 9am", "text": "move meeting sprint planning to 9am", "label": "calendar.move"}

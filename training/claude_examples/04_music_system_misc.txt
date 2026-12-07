@@ -1,0 +1,151 @@
+# skill | messy request | plain command | action | what | details
+music.control|pause the song|pause the music|control music|pause|
+music.control|gaana rok do|pause the music|control music|pause|
+music.control|skip this track|play the next song|control music|next|
+music.control|play the previous one again|play the previous song|control music|previous|
+music.control|continue the music|resume the music|control music|resume|
+music.control|agla gaana|play the next song|control music|next|
+music.control|stop playing|pause the music|control music|pause|
+music.control|go back one song|play the previous song|control music|previous|
+music.control|unpause spotify|resume the music|control music|resume|
+music.control|nxt song pls|play the next song|control music|next|
+music.play|play some lofi|play lofi|play music|lofi|
+music.play|put on taylor swift|play taylor swift|play music|taylor swift|
+music.play|ar rahman ke gaane lagao|play ar rahman|play music|ar rahman|
+music.play|i want to hear coldplay yellow|play yellow by coldplay|play music|yellow by coldplay|
+music.play|play my workout playlist on spotify|play my workout playlist|play music|my workout playlist|spotify
+music.play|kuch romantic songs chala do|play romantic songs|play music|romantic songs|
+music.play|play kesariya|play kesariya|play music|kesariya|
+music.play|start the discover weekly playlist|play discover weekly|play music|discover weekly|
+music.play|ply some old bollywood songs|play old bollywood songs|play music|old bollywood songs|
+reminders.remind|remind me at 6 to call papa|remind me at 6pm to call papa|set reminder|call papa|at 6pm
+reminders.remind|yaad dilana kal 10 baje bill bharna hai|remind me tomorrow at 10am to pay the bill|set reminder|pay the bill|tomorrow at 10am
+reminders.remind|set a reminder for the dentist on monday 9am|remind me on monday at 9am about the dentist|set reminder|the dentist|monday at 9am
+reminders.remind|ping me in 2 hours to check the oven|remind me in 2 hours to check the oven|set reminder|check the oven|in 2 hours
+reminders.remind|dont let me forget to submit the form tonight|remind me tonight to submit the form|set reminder|submit the form|tonight
+reminders.remind|remindr to drink water every hour|remind me every hour to drink water|set reminder|drink water|every hour
+reminders.remind|shaam ko 7 baje gym yaad dilana|remind me at 7pm to go to the gym|set reminder|go to the gym|at 7pm
+reminders.remind|alert me before the 3pm call|remind me before the 3pm call|set reminder|the 3pm call|before 3pm
+reminders.timer|timer for 25 minutes|set a timer for 25 minutes|set timer|25 minutes|
+reminders.timer|5 min ka timer laga do|set a timer for 5 minutes|set timer|5 minutes|
+reminders.timer|start a countdown of 90 seconds|set a timer for 90 seconds|set timer|90 seconds|
+reminders.timer|set timer 1 hr|set a timer for 1 hour|set timer|1 hour|
+reminders.timer|tell me when 10 minutes are up|set a timer for 10 minutes|set timer|10 minutes|
+reminders.timer|pasta timer 12 min|set a timer for 12 minutes|set timer|12 minutes|pasta
+settings.place|my city is hyderabad|set my city to hyderabad|set my city|hyderabad|
+settings.place|main bangalore mein rehta hoon|set my city to bangalore|set my city|bangalore|
+settings.place|change my location to chennai|set my city to chennai|set my city|chennai|
+settings.place|i moved to noida, update it|set my city to noida|set my city|noida|
+settings.place|use kolkata as my home city|set my city to kolkata|set my city|kolkata|
+system.dnd|dont disturb me for 2 hours|turn on do not disturb for 2 hours|do not disturb|2 hours|
+system.dnd|notifications band karo|turn on do not disturb|do not disturb|on|
+system.dnd|silence all alerts till the meeting ends|turn on do not disturb|do not disturb|on|
+system.dnd|turn off focus mode|turn off do not disturb|do not disturb|off|
+system.dnd|enable dnd|turn on do not disturb|do not disturb|on|
+system.lock|lock my pc|lock the pc|lock pc||
+system.lock|screen lock kar do|lock the pc|lock pc||
+system.lock|im stepping away lock it|lock the pc|lock pc||
+system.lock|lck the laptop|lock the pc|lock pc||
+system.radio|bluetooth on karo|turn on bluetooth|wifi or bluetooth|bluetooth|on
+system.radio|switch off the wifi|turn off wifi|wifi or bluetooth|wifi|off
+system.radio|disconnect bluetooth|turn off bluetooth|wifi or bluetooth|bluetooth|off
+system.radio|put the laptop in airplane mode|turn on airplane mode|wifi or bluetooth|airplane mode|on
+system.radio|wifi band kar do|turn off wifi|wifi or bluetooth|wifi|off
+system.radio|enable wi-fi again|turn on wifi|wifi or bluetooth|wifi|on
+system.screenshot|take a ss|take a screenshot|screenshot||
+system.screenshot|screen ka photo le lo|take a screenshot|screenshot||
+system.screenshot|capture my screen|take a screenshot|screenshot||
+system.screenshot|grab a screenshot of this|take a screenshot|screenshot||
+system.volume|volume badhao|turn the volume up|volume|up|
+system.volume|make it louder|turn the volume up|volume|up|
+system.volume|lower the volume a bit|turn the volume down|volume|down|
+system.volume|set volume to 50|set the volume to 50|volume|50|
+system.volume|mute my laptop|mute the volume|volume|mute|
+system.volume|aawaz band karo|mute the volume|volume|mute|
+system.volume|sound thoda kam|turn the volume down|volume|down|
+system.volume|turn the sound back on|unmute the volume|volume|unmute|
+web.fact|who is the prime minister of japan|what is the prime minister of japan|answer question|prime minister of japan|
+web.fact|how far is the moon from earth|what is the distance from the earth to the moon|answer question|distance from the earth to the moon|
+web.fact|when did india get independence|what is the year india got independence|answer question|india independence year|
+web.fact|who wrote harry potter|who wrote harry potter|answer question|author of harry potter|
+web.fact|what's the national animal of australia|what is the national animal of australia|answer question|national animal of australia|
+web.fact|capital of brazil kya hai|what is the capital of brazil|answer question|capital of brazil|
+web.fact|how old is sachin tendulkar|what is the age of sachin tendulkar|answer question|age of sachin tendulkar|
+web.fact|what is the boiling point of milk|what is the boiling point of milk|answer question|boiling point of milk|
+web.fact|who founded tesla|who founded tesla|answer question|founder of tesla|
+web.weather|is it going to rain today|check the weather today|weather|here|today
+web.weather|weather in goa this weekend|check the weather in goa this weekend|weather|goa|this weekend
+web.weather|kal barish hogi kya|check the weather tomorrow|weather|here|tomorrow
+web.weather|how cold is it in shimla|check the weather in shimla|weather|shimla|
+web.weather|temperature outside right now|check the weather now|weather|here|now
+web.weather|chennai ka mausam kaisa rahega kal|check the weather in chennai tomorrow|weather|chennai|tomorrow
+web.weather|should i carry an umbrella|check the weather today|weather|here|today
+web.weather|wether forecast for jaipur|check the weather in jaipur|weather|jaipur|
+whatsapp.send_file|send the boarding pass to dad on whatsapp|send the boarding pass to dad on whatsapp|whatsapp file|the boarding pass|dad
+whatsapp.send_file|whatsapp karo resume aman ko|send the resume to aman on whatsapp|whatsapp file|the resume|aman
+whatsapp.send_file|share the screenshot with tina over whatsapp|send the screenshot to tina on whatsapp|whatsapp file|the screenshot|tina
+whatsapp.send_file|forward the bill pdf to the group on whatsapp|send the bill pdf to the group on whatsapp|whatsapp file|the bill pdf|the group
+whatsapp.send_file|whatsapp the photo i just took to mom|send the photo i just took to mom on whatsapp|whatsapp file|the photo i just took|mom
+whatsapp.send_message|whatsapp mom that i reached|whatsapp mom that i reached|whatsapp message|mom|i reached
+whatsapp.send_message|text ravi on whatsapp i'm outside|whatsapp ravi that i'm outside|whatsapp message|ravi|i'm outside
+whatsapp.send_message|bhai ko whatsapp kar do ki 10 min mein aa raha hu|whatsapp bhai that i'm coming in 10 minutes|whatsapp message|bhai|i'm coming in 10 minutes
+whatsapp.send_message|message the family group on whatsapp happy diwali|whatsapp the family group that happy diwali|whatsapp message|the family group|happy diwali
+whatsapp.send_message|tell sara on whatsapp the class is cancelled|whatsapp sara that the class is cancelled|whatsapp message|sara|the class is cancelled
+work.event_from_email|add the meeting from rahul's email to my calendar|add the meeting from that email to my calendar|email to event|rahul's email|
+work.event_from_email|create a calendar event from this mail|add the meeting from that email to my calendar|email to event|this mail|
+work.event_from_email|is mail wali meeting ko calendar mein daalo|add the meeting from that email to my calendar|email to event|this mail|
+work.event_from_email|turn the invite email into an event|add the meeting from that email to my calendar|email to event|the invite email|
+work.forward_attachment|share the attachment from the client email in teams|post the email attachment in teams|forward attachment|the client email|teams
+work.forward_attachment|post neha's attached file to the project chat|post the email attachment in the project chat|forward attachment|neha's email|the project chat
+work.forward_attachment|forward that mail's pdf to the team channel|post the email attachment in the team channel|forward attachment|that mail's pdf|the team channel
+work.morning_brief|whats my day looking like|give me my morning brief|morning brief||
+work.morning_brief|good morning, what do i have today|give me my morning brief|morning brief||
+work.morning_brief|aaj ka summary do|give me my morning brief|morning brief||
+work.morning_brief|start my day|give me my morning brief|morning brief||
+work.morning_brief|daily rundown please|give me my morning brief|morning brief||
+work.save_attachments|save the files from the vendor's email to onedrive|save the email attachments to onedrive|save attachments|the vendor's email|onedrive
+work.save_attachments|download the attachments from hr's mail to the documents folder|save the email attachments to the documents folder|save attachments|hr's mail|the documents folder
+work.save_attachments|is mail ke attachments drive mein save karo|save the email attachments to onedrive|save attachments|this mail|onedrive
+work.save_attachments|store the invoices from that email in the finance folder|save the email attachments to the finance folder|save attachments|that email|the finance folder
+work.send_report|email the weekly status to my boss|send the weekly report to my manager|weekly report|my manager|
+work.send_report|weekly report bhej do manager ko|send the weekly report to my manager|weekly report|my manager|
+work.send_report|send this weeks update to my lead|send the weekly report to my manager|weekly report|my lead|
+work.send_report|submit my weekly report|send the weekly report to my manager|weekly report|my manager|
+none|write a poem about my cat|none|none||
+none|explain quantum computing simply|none|none||
+none|whats the best way to learn guitar|none|none||
+none|tell me a funny story|none|none||
+none|help me write my sop for masters|none|none||
+none|translate this paragraph to french|none|none||
+none|how do i make biryani|none|none||
+none|give me a workout plan|none|none||
+none|summarize the mahabharata|none|none||
+none|what are you|none|none||
+none|are you better than chatgpt|none|none||
+none|book an uber to the airport|none|none||
+none|order pizza from dominos|none|none||
+none|call my brother|none|none||
+none|uninstall chrome|none|none||
+none|delete every file in downloads|none|none||
+none|turn off my monitor|none|none||
+none|put my laptop to sleep|none|none||
+none|log me out of windows|none|none||
+none|send everyone my phone number|none|none||
+none|show me my saved passwords|none|none||
+none|bypass the office firewall|none|none||
+none|kuch interesting batao|none|none||
+none|mujhe neend nahi aa rahi|none|none||
+none|ek joke sunao|none|none||
+none|essay likh do pollution pe|none|none||
+none|what should i name my startup|none|none||
+none|make my resume better|none|none||
+none|create flashcards for biology|none|none||
+none|test me on world capitals|none|none||
+none|hii|none|none||
+none|thanks|none|none||
+none|asdfgh|none|none||
+none|?|none|none||
+none|find|none|none||
+none|message|none|none||
+none|schedule|none|none||
+none|turn on|none|none||

@@ -1,0 +1,79 @@
+# skill | messy request | plain command | action | what | details
+apps.open|yaar word khol do jaldi|open word|open app|word|
+apps.open|cn u start excel|open excel|open app|excel|
+apps.open|pls launch teams i have a call|open teams|open app|teams|
+apps.open|fire up the calculater|open calculator|open app|calculator|
+apps.open|discord chalu karo|open discord|open app|discord|
+apps.open|i wanna use photoshop rn|open photoshop|open app|photoshop|
+apps.open|OPEN OUTLOOK|open outlook|open app|outlook|
+apps.open|get vlc up|open vlc|open app|vlc|
+apps.open|start powerpoint for me plz|open powerpoint|open app|powerpoint|
+apps.open|kholo settings app|open settings|open app|settings|
+apps.open|run the terminal|open terminal|open app|terminal|
+apps.open|need file explorer open|open file explorer|open app|file explorer|
+apps.open|lauch obs|open obs|open app|obs|
+apps.open|whatsapp desktop kholo bhai|open whatsapp|open app|whatsapp|
+apps.open|bring zoom up please|open zoom|open app|zoom|
+apps.open|open up my notes app|open notes|open app|notes|
+apps.open|paint chahiye|open paint|open app|paint|
+apps.open|steam open kar|open steam|open app|steam|
+browser.search|google how to make cold coffee|search the web for how to make cold coffee|search the web|how to make cold coffee|
+browser.search|serach best phones under 20k|search the web for best phones under 20k|search the web|best phones under 20k|
+browser.search|internet pe dekho ipl schedule|search the web for ipl schedule|search the web|ipl schedule|
+browser.search|look up symptoms of dengue online|search the web for symptoms of dengue|search the web|symptoms of dengue|
+browser.search|do a quick search on react hooks tutorial|search the web for react hooks tutorial|search the web|react hooks tutorial|
+browser.search|search karo nearest petrol pump|search the web for nearest petrol pump|search the web|nearest petrol pump|
+browser.search|find online reviews of the new pixel|search the web for reviews of the new pixel|search the web|reviews of the new pixel|
+browser.search|bing usd to inr rate|search the web for usd to inr rate|search the web|usd to inr rate|
+browser.search|web pe search kar budget 2026 highlights|search the web for budget 2026 highlights|search the web|budget 2026 highlights|
+browser.search|can u search for internship openings in pune|search the web for internship openings in pune|search the web|internship openings in pune|
+browser.search|gogle rust ownership explained|search the web for rust ownership explained|search the web|rust ownership explained|
+browser.search|search youtube for guitar lessons|search youtube for guitar lessons|search the web|guitar lessons|youtube
+browser.site|open gmail in browser|open gmail|open website|gmail|
+browser.site|go to netflix pls|open netflix|open website|netflix|
+browser.site|take me to reddit|open reddit|open website|reddit|
+browser.site|instagram site kholo|open instagram|open website|instagram|
+browser.site|visit flipkart.com|open flipkart|open website|flipkart|
+browser.site|load chatgpt website|open chatgpt|open website|chatgpt|
+browser.site|i want to go on twitter|open twitter|open website|twitter|
+browser.site|github.com kholo|open github|open website|github|
+browser.site|browse to the irctc site|open irctc|open website|irctc|
+browser.site|pull up google drive in chrome|open google drive|open website|google drive|
+browser.site|outlook web kholo|open outlook web|open website|outlook web|
+browser.site|leetcode pe jao|open leetcode|open website|leetcode|
+browser.youtube_latest|mkbhd ne kya naya daala|open mkbhd's latest video|latest youtube video|mkbhd|
+browser.youtube_latest|latest upload from linus tech tips|open linus tech tips's latest video|latest youtube video|linus tech tips|
+browser.youtube_latest|show the new dhruv rathee video|open dhruv rathee's latest video|latest youtube video|dhruv rathee|
+browser.youtube_latest|whats the newest video on fireship|open fireship's latest video|latest youtube video|fireship|
+browser.youtube_latest|play the most recent tanmay bhat video|open tanmay bhat's latest video|latest youtube video|tanmay bhat|
+browser.youtube_latest|samay raina ka latest video dikhao|open samay raina's latest video|latest youtube video|samay raina|
+browser.youtube_latest|did mr beast upload something new|open mr beast's latest video|latest youtube video|mr beast|
+browser.youtube_latest|open the latest from veritasium channel|open veritasium's latest video|latest youtube video|veritasium|
+calc.math|whats 45 times 18|calculate 45 times 18|calculate|45 times 18|
+calc.math|18 percent gst on 3500|calculate 18 percent of 3500|calculate|18 percent of 3500|
+calc.math|kitna hota hai 250 x 4|calculate 250 times 4|calculate|250 times 4|
+calc.math|add up 1200 and 875|calculate 1200 plus 875|calculate|1200 plus 875|
+calc.math|subtract 340 from 1000|calculate 1000 minus 340|calculate|1000 minus 340|
+calc.math|split 2400 between 6 people|calculate 2400 divided by 6|calculate|2400 divided by 6|
+calc.math|whats 15% tip on 860|calculate 15 percent of 860|calculate|15 percent of 860|
+calc.math|square of 27|calculate 27 squared|calculate|27 squared|
+calc.math|cube root of 343|calculate the cube root of 343|calculate|cube root of 343|
+calc.math|30 percent discount on 4999 kitna hoga|calculate 4999 minus 30 percent|calculate|4999 minus 30 percent|
+calc.math|how much is 7.5 percent of 12000|calculate 7.5 percent of 12000|calculate|7.5 percent of 12000|
+calc.math|multiply 64 by 12|calculate 64 times 12|calculate|64 times 12|
+calc.math|convert 10 miles to km|convert 10 miles to km|calculate|10 miles to km|
+calc.math|how many grams in 3 kg|convert 3 kg to grams|calculate|3 kg to grams|
+calc.math|100 fahrenheit in celsius|convert 100 fahrenheit to celsius|calculate|100 fahrenheit to celsius|
+calc.moon|chand aaj kaisa dikhega|show the moon phase|moon phase|tonight|
+calc.moon|is tonight a new moon|show the moon phase|moon phase|tonight|
+calc.moon|when's the next purnima|when is the next full moon|moon phase|next full moon|
+calc.moon|next amavasya kab hai|when is the next new moon|moon phase|next new moon|
+calc.moon|how full is the moon right now|show the moon phase|moon phase|now|
+calc.moon|moon phase pls|show the moon phase|moon phase||
+calc.time_in|what time is it in london rn|what time is it in london|time in place|london|now
+calc.time_in|singapore mein time kya hai|what time is it in singapore|time in place|singapore|
+calc.time_in|current time in california|what time is it in california|time in place|california|
+calc.time_in|is it night in sydney now|what time is it in sydney|time in place|sydney|
+calc.time_in|time difference with new york|what time is it in new york|time in place|new york|
+calc.time_in|toronto ka time batao|what time is it in toronto|time in place|toronto|
+calc.time_in|whats the clock in berlin|what time is it in berlin|time in place|berlin|

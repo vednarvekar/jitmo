@@ -26,6 +26,8 @@ p.add_argument("--batch", type=int, default=4)
 p.add_argument("--accum", type=int, default=4, help="batch x accum = 16, as in the notebook")
 p.add_argument("--threads", type=int, default=os.cpu_count() // 2 or 1)
 p.add_argument("--no-eval", action="store_true")
+p.add_argument("--data", nargs="+", help="training files (default: the picker's two files)")
+p.add_argument("--answer-tokens", type=int, default=12, help="max tokens in the quick check")
 a = p.parse_args()
 
 torch.set_num_threads(a.threads)
@@ -40,7 +42,7 @@ def log(msg):
         f.write(line + "\n")
 
 
-files = [os.path.join(HERE, "router_train.jsonl"), os.path.join(HERE, "router_train_args.jsonl")]
+files = a.data or [os.path.join(HERE, "router_train.jsonl"), os.path.join(HERE, "router_train_args.jsonl")]
 rows = [json.loads(l) for f in files for l in open(f, encoding="utf-8") if l.strip()]
 random.Random(1).shuffle(rows)
 data = [{"prompt": r["messages"][:2], "completion": r["messages"][2:]} for r in rows]
@@ -91,7 +93,7 @@ with torch.no_grad():
     for ex in eval_ds.select(range(n)):
         text = tok.apply_chat_template(ex["prompt"], tokenize=False, add_generation_prompt=True)
         ids = tok(text, return_tensors="pt", add_special_tokens=False)
-        out = m.generate(**ids, max_new_tokens=12, do_sample=False)
+        out = m.generate(**ids, max_new_tokens=a.answer_tokens, do_sample=False)
         got = tok.decode(out[0][ids["input_ids"].shape[1]:], skip_special_tokens=True).strip()
         ok += got == ex["completion"][0]["content"].strip()
 log(f"{ok}/{n} exact matches on held-back training examples")

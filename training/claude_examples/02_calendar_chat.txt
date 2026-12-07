@@ -1,0 +1,78 @@
+# skill | messy request | plain command | action | what | details
+calendar.accept|accept the quarterly planning invite|accept the quarterly planning|accept invite|the quarterly planning|
+calendar.accept|haan bol do kal ki team meeting ke liye|accept tomorrow's team meeting|accept invite|tomorrow's team meeting|
+calendar.accept|rsvp yes for the offsite|accept the offsite|accept invite|the offsite|
+calendar.accept|i'm in for the client demo, accept it|accept the client demo|accept invite|the client demo|
+calendar.accept|accpet the hr session invite|accept the hr session|accept invite|the hr session|
+calendar.accept|say yes to rahul's 1:1|accept rahul's 1:1|accept invite|rahul's 1:1|
+calendar.accept|mark me attending for the sprint review|accept the sprint review|accept invite|the sprint review|
+calendar.accept|join kar raha hu friday wali call, accept karo|accept friday's call|accept invite|friday's call|
+calendar.accept|go ahead and accept the training invitation|accept the training|accept invite|the training|
+calendar.add|put gym at 7am tomorrow in calendar|add gym to my calendar tomorrow at 7am|add event|gym|tomorrow at 7am
+calendar.add|kal 5 baje doctor appointment add karo|add doctor appointment to my calendar tomorrow at 5pm|add event|doctor appointment|tomorrow at 5pm
+calendar.add|create an event called project kickoff on monday 10am|add project kickoff to my calendar on monday at 10am|add event|project kickoff|monday at 10am
+calendar.add|schedule my exam on 15th march|add exam to my calendar on 15th march|add event|exam|15th march
+calendar.add|note down dinner with family saturday 8pm|add dinner with family to my calendar saturday at 8pm|add event|dinner with family|saturday at 8pm
+calendar.add|add a haircut thursday evening|add haircut to my calendar thursday evening|add event|haircut|thursday evening
+calendar.add|calender me daal do flight at 6am sunday|add flight to my calendar sunday at 6am|add event|flight|sunday at 6am
+calendar.add|block in lunch with ananya at 1 tomorrow|add lunch with ananya to my calendar tomorrow at 1pm|add event|lunch with ananya|tomorrow at 1pm
+calendar.agenda|whats my schedule today|show my calendar for today|show agenda|today|
+calendar.agenda|kal kya kya meetings hain|show my calendar for tomorrow|show agenda|tomorrow|
+calendar.agenda|anything on my calender this afternoon|show my calendar for this afternoon|show agenda|this afternoon|
+calendar.agenda|how busy am i on friday|show my calendar for friday|show agenda|friday|
+calendar.agenda|list todays events|show my calendar for today|show agenda|today|
+calendar.agenda|do i have meetings after lunch|show my calendar for this afternoon|show agenda|this afternoon|
+calendar.agenda|aaj ka plan kya hai calendar mein|show my calendar for today|show agenda|today|
+calendar.agenda|what's next on my calendar|show my next meeting|show agenda|next meeting|
+calendar.block|block 2 hrs tomorrow for deep work|block 2 hours on my calendar tomorrow|block time|2 hours|tomorrow
+calendar.block|keep my friday afternoon free|block friday afternoon on my calendar|block time|friday afternoon|
+calendar.block|mark 3 to 4 today as busy|block 3pm to 4pm today on my calendar|block time|3pm to 4pm|today
+calendar.block|reserve an hour for gym every morning|block an hour every morning on my calendar|block time|an hour|every morning
+calendar.block|kal subah 2 ghante study ke liye block karo|block 2 hours tomorrow morning on my calendar for study|block time|2 hours|tomorrow morning, study
+calendar.block|set aside 45 mins focus time this evening|block 45 minutes this evening on my calendar|block time|45 minutes|this evening
+calendar.block|dont let anyone book me monday morning|block monday morning on my calendar|block time|monday morning|
+calendar.context|prep me for the board meeting|show what i need for the board meeting|meeting prep|the board meeting|
+calendar.context|who all are in my 2pm|show who is in my 2pm meeting|meeting prep|my 2pm|attendees
+calendar.context|what's the agenda for the vendor call|show what i need for the vendor call|meeting prep|the vendor call|
+calendar.context|next meeting ke liye kya chahiye|show what i need for my next meeting|meeting prep|my next meeting|
+calendar.context|give me background on tomorrow's interview|show what i need for tomorrow's interview|meeting prep|tomorrow's interview|
+calendar.context|any docs attached to the design review invite|show what i need for the design review|meeting prep|the design review|
+calendar.context|brief me before my 4 o clock|show what i need for my 4pm|meeting prep|my 4pm|
+calendar.decline|decline the town hall|decline the town hall|decline invite|the town hall|
+calendar.decline|i cant make it to the 5pm sync, decline|decline the 5pm sync|decline invite|the 5pm sync|
+calendar.decline|mana kar do monday wali meeting|decline monday's meeting|decline invite|monday's meeting|
+calendar.decline|reject the webinar invite|decline the webinar|decline invite|the webinar|
+calendar.decline|tell them i won't attend the retro|decline the retro|decline invite|the retro|
+calendar.decline|nahi aa paunga product demo mein|decline the product demo|decline invite|the product demo|
+calendar.decline|pass on the lunch and learn|decline the lunch and learn|decline invite|the lunch and learn|
+calendar.decline|declne the budget call tmrw|decline tomorrow's budget call|decline invite|tomorrow's budget call|
+calendar.free|when are priya and i both free tomorrow|find a free time with priya tomorrow|find free time|priya|tomorrow
+calendar.free|find a slot this week for me and the design team|find a free time with the design team this week|find free time|the design team|this week
+calendar.free|is ankit available thursday afternoon|find a free time with ankit thursday afternoon|find free time|ankit|thursday afternoon
+calendar.free|kab free hoon main kal|find a free time tomorrow|find free time|me|tomorrow
+calendar.free|got a free hour anywhere today|find a free hour today|find free time|me|an hour today
+calendar.free|when can kabir meet me next week|find a free time with kabir next week|find free time|kabir|next week
+calendar.free|find 30 min common time with sneha|find a free time with sneha for 30 minutes|find free time|sneha|30 minutes
+calendar.invite|set up a call with rohan tomorrow at 3|set up a meeting with rohan tomorrow at 3pm|invite to meeting|rohan|tomorrow at 3pm
+calendar.invite|schedule a meeting with the sales team on friday|set up a meeting with the sales team on friday|invite to meeting|the sales team|friday
+calendar.invite|add meera to the launch review|invite meera to the launch review|invite to meeting|meera|the launch review
+calendar.invite|invite arjun and dev to tomorrow's standup|invite arjun and dev to tomorrow's standup|invite to meeting|arjun and dev|tomorrow's standup
+calendar.invite|neha ko friday ki meeting mein add karo|invite neha to friday's meeting|invite to meeting|neha|friday's meeting
+calendar.invite|book 30 mins with my manager next week|set up a 30 minute meeting with my manager next week|invite to meeting|my manager|30 minutes next week
+calendar.invite|put a teams meeting with vikram at 11|set up a meeting with vikram at 11am|invite to meeting|vikram|11am
+calendar.invite|loop in the legal team on the contract review|invite the legal team to the contract review|invite to meeting|the legal team|the contract review
+calendar.move|move my 10am to 2pm|move my 10am to 2pm|move meeting|my 10am|2pm
+calendar.move|push the client call to monday|move the client call to monday|move meeting|the client call|monday
+calendar.move|reschedule friday's review to next week|move friday's review to next week|move meeting|friday's review|next week
+calendar.move|standup ko 30 min aage kar do|move the standup 30 minutes later|move meeting|the standup|30 minutes later
+calendar.move|can we shift the 1:1 to tomorrow same time|move the 1:1 to tomorrow same time|move meeting|the 1:1|tomorrow same time
+calendar.move|prepone the design sync by an hour|move the design sync an hour earlier|move meeting|the design sync|an hour earlier
+calendar.move|bump the team lunch to 1:30|move the team lunch to 1:30pm|move meeting|the team lunch|1:30pm
+calendar.move|move tmrws interview to thursday 4pm|move tomorrow's interview to thursday at 4pm|move meeting|tomorrow's interview|thursday at 4pm
+chat.post|post in the marketing channel that the campaign is live|post in the marketing channel that the campaign is live|post in teams|the marketing channel|the campaign is live
+chat.post|tell the dev channel the server is down|post in the dev channel that the server is down|post in teams|the dev channel|the server is down
+chat.post|teams pe general channel mein bolo office closed tomorrow|post in the general channel that the office is closed tomorrow|post in teams|the general channel|the office is closed tomorrow
+chat.post|let the team know i'm on leave friday|post in the team channel that i'm on leave friday|post in teams|the team channel|i'm on leave friday
+chat.post|write in the support channel that the fix is deployed|post in the support channel that the fix is deployed|post in teams|the support channel|the fix is deployed
+chat.post|announce in random that cake is in the pantry|post in the random channel that cake is in the pantry|post in teams|the random channel|cake is in the pantry
+chat.post|update the qa channel: build 42 passed|post in the qa channel that build 42 passed|post in teams|the qa channel|build 42 passed

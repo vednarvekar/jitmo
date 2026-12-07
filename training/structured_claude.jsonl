@@ -1,0 +1,381 @@
+{"text": "open app word", "label": "apps.open", "request": "yaar word khol do jaldi"}
+{"text": "open app excel", "label": "apps.open", "request": "cn u start excel"}
+{"text": "open app teams", "label": "apps.open", "request": "pls launch teams i have a call"}
+{"text": "open app calculator", "label": "apps.open", "request": "fire up the calculater"}
+{"text": "open app discord", "label": "apps.open", "request": "discord chalu karo"}
+{"text": "open app photoshop", "label": "apps.open", "request": "i wanna use photoshop rn"}
+{"text": "open app outlook", "label": "apps.open", "request": "OPEN OUTLOOK"}
+{"text": "open app vlc", "label": "apps.open", "request": "get vlc up"}
+{"text": "open app powerpoint", "label": "apps.open", "request": "start powerpoint for me plz"}
+{"text": "open app settings", "label": "apps.open", "request": "kholo settings app"}
+{"text": "open app terminal", "label": "apps.open", "request": "run the terminal"}
+{"text": "open app file explorer", "label": "apps.open", "request": "need file explorer open"}
+{"text": "open app obs", "label": "apps.open", "request": "lauch obs"}
+{"text": "open app whatsapp", "label": "apps.open", "request": "whatsapp desktop kholo bhai"}
+{"text": "open app zoom", "label": "apps.open", "request": "bring zoom up please"}
+{"text": "open app notes", "label": "apps.open", "request": "open up my notes app"}
+{"text": "open app paint", "label": "apps.open", "request": "paint chahiye"}
+{"text": "open app steam", "label": "apps.open", "request": "steam open kar"}
+{"text": "search the web how to make cold coffee", "label": "browser.search", "request": "google how to make cold coffee"}
+{"text": "search the web best phones under 20k", "label": "browser.search", "request": "serach best phones under 20k"}
+{"text": "search the web ipl schedule", "label": "browser.search", "request": "internet pe dekho ipl schedule"}
+{"text": "search the web symptoms of dengue", "label": "browser.search", "request": "look up symptoms of dengue online"}
+{"text": "search the web react hooks tutorial", "label": "browser.search", "request": "do a quick search on react hooks tutorial"}
+{"text": "search the web nearest petrol pump", "label": "browser.search", "request": "search karo nearest petrol pump"}
+{"text": "search the web reviews of the new pixel", "label": "browser.search", "request": "find online reviews of the new pixel"}
+{"text": "search the web usd to inr rate", "label": "browser.search", "request": "bing usd to inr rate"}
+{"text": "search the web budget 2026 highlights", "label": "browser.search", "request": "web pe search kar budget 2026 highlights"}
+{"text": "search the web internship openings in pune", "label": "browser.search", "request": "can u search for internship openings in pune"}
+{"text": "search the web rust ownership explained", "label": "browser.search", "request": "gogle rust ownership explained"}
+{"text": "search the web guitar lessons youtube", "label": "browser.search", "request": "search youtube for guitar lessons"}
+{"text": "open website gmail", "label": "browser.site", "request": "open gmail in browser"}
+{"text": "open website netflix", "label": "browser.site", "request": "go to netflix pls"}
+{"text": "open website reddit", "label": "browser.site", "request": "take me to reddit"}
+{"text": "open website instagram", "label": "browser.site", "request": "instagram site kholo"}
+{"text": "open website flipkart", "label": "browser.site", "request": "visit flipkart.com"}
+{"text": "open website chatgpt", "label": "browser.site", "request": "load chatgpt website"}
+{"text": "open website twitter", "label": "browser.site", "request": "i want to go on twitter"}
+{"text": "open website github", "label": "browser.site", "request": "github.com kholo"}
+{"text": "open website irctc", "label": "browser.site", "request": "browse to the irctc site"}
+{"text": "open website google drive", "label": "browser.site", "request": "pull up google drive in chrome"}
+{"text": "open website outlook web", "label": "browser.site", "request": "outlook web kholo"}
+{"text": "open website leetcode", "label": "browser.site", "request": "leetcode pe jao"}
+{"text": "latest youtube video mkbhd", "label": "browser.youtube_latest", "request": "mkbhd ne kya naya daala"}
+{"text": "latest youtube video linus tech tips", "label": "browser.youtube_latest", "request": "latest upload from linus tech tips"}
+{"text": "latest youtube video dhruv rathee", "label": "browser.youtube_latest", "request": "show the new dhruv rathee video"}
+{"text": "latest youtube video fireship", "label": "browser.youtube_latest", "request": "whats the newest video on fireship"}
+{"text": "latest youtube video tanmay bhat", "label": "browser.youtube_latest", "request": "play the most recent tanmay bhat video"}
+{"text": "latest youtube video samay raina", "label": "browser.youtube_latest", "request": "samay raina ka latest video dikhao"}
+{"text": "latest youtube video mr beast", "label": "browser.youtube_latest", "request": "did mr beast upload something new"}
+{"text": "latest youtube video veritasium", "label": "browser.youtube_latest", "request": "open the latest from veritasium channel"}
+{"text": "calculate 45 times 18", "label": "calc.math", "request": "whats 45 times 18"}
+{"text": "calculate 18 percent of 3500", "label": "calc.math", "request": "18 percent gst on 3500"}
+{"text": "calculate 250 times 4", "label": "calc.math", "request": "kitna hota hai 250 x 4"}
+{"text": "calculate 1200 plus 875", "label": "calc.math", "request": "add up 1200 and 875"}
+{"text": "calculate 1000 minus 340", "label": "calc.math", "request": "subtract 340 from 1000"}
+{"text": "calculate 2400 divided by 6", "label": "calc.math", "request": "split 2400 between 6 people"}
+{"text": "calculate 15 percent of 860", "label": "calc.math", "request": "whats 15% tip on 860"}
+{"text": "calculate 27 squared", "label": "calc.math", "request": "square of 27"}
+{"text": "calculate cube root of 343", "label": "calc.math", "request": "cube root of 343"}
+{"text": "calculate 4999 minus 30 percent", "label": "calc.math", "request": "30 percent discount on 4999 kitna hoga"}
+{"text": "calculate 7.5 percent of 12000", "label": "calc.math", "request": "how much is 7.5 percent of 12000"}
+{"text": "calculate 64 times 12", "label": "calc.math", "request": "multiply 64 by 12"}
+{"text": "calculate 10 miles to km", "label": "calc.math", "request": "convert 10 miles to km"}
+{"text": "calculate 3 kg to grams", "label": "calc.math", "request": "how many grams in 3 kg"}
+{"text": "calculate 100 fahrenheit to celsius", "label": "calc.math", "request": "100 fahrenheit in celsius"}
+{"text": "moon phase tonight", "label": "calc.moon", "request": "chand aaj kaisa dikhega"}
+{"text": "moon phase tonight", "label": "calc.moon", "request": "is tonight a new moon"}
+{"text": "moon phase next full moon", "label": "calc.moon", "request": "when's the next purnima"}
+{"text": "moon phase next new moon", "label": "calc.moon", "request": "next amavasya kab hai"}
+{"text": "moon phase now", "label": "calc.moon", "request": "how full is the moon right now"}
+{"text": "moon phase", "label": "calc.moon", "request": "moon phase pls"}
+{"text": "time in place london now", "label": "calc.time_in", "request": "what time is it in london rn"}
+{"text": "time in place singapore", "label": "calc.time_in", "request": "singapore mein time kya hai"}
+{"text": "time in place california", "label": "calc.time_in", "request": "current time in california"}
+{"text": "time in place sydney", "label": "calc.time_in", "request": "is it night in sydney now"}
+{"text": "time in place new york", "label": "calc.time_in", "request": "time difference with new york"}
+{"text": "time in place toronto", "label": "calc.time_in", "request": "toronto ka time batao"}
+{"text": "time in place berlin", "label": "calc.time_in", "request": "whats the clock in berlin"}
+{"text": "accept invite the quarterly planning", "label": "calendar.accept", "request": "accept the quarterly planning invite"}
+{"text": "accept invite tomorrow's team meeting", "label": "calendar.accept", "request": "haan bol do kal ki team meeting ke liye"}
+{"text": "accept invite the offsite", "label": "calendar.accept", "request": "rsvp yes for the offsite"}
+{"text": "accept invite the client demo", "label": "calendar.accept", "request": "i'm in for the client demo, accept it"}
+{"text": "accept invite the hr session", "label": "calendar.accept", "request": "accpet the hr session invite"}
+{"text": "accept invite rahul's 1:1", "label": "calendar.accept", "request": "say yes to rahul's 1:1"}
+{"text": "accept invite the sprint review", "label": "calendar.accept", "request": "mark me attending for the sprint review"}
+{"text": "accept invite friday's call", "label": "calendar.accept", "request": "join kar raha hu friday wali call, accept karo"}
+{"text": "accept invite the training", "label": "calendar.accept", "request": "go ahead and accept the training invitation"}
+{"text": "add event gym tomorrow at 7am", "label": "calendar.add", "request": "put gym at 7am tomorrow in calendar"}
+{"text": "add event doctor appointment tomorrow at 5pm", "label": "calendar.add", "request": "kal 5 baje doctor appointment add karo"}
+{"text": "add event project kickoff monday at 10am", "label": "calendar.add", "request": "create an event called project kickoff on monday 10am"}
+{"text": "add event exam 15th march", "label": "calendar.add", "request": "schedule my exam on 15th march"}
+{"text": "add event dinner with family saturday at 8pm", "label": "calendar.add", "request": "note down dinner with family saturday 8pm"}
+{"text": "add event haircut thursday evening", "label": "calendar.add", "request": "add a haircut thursday evening"}
+{"text": "add event flight sunday at 6am", "label": "calendar.add", "request": "calender me daal do flight at 6am sunday"}
+{"text": "add event lunch with ananya tomorrow at 1pm", "label": "calendar.add", "request": "block in lunch with ananya at 1 tomorrow"}
+{"text": "show agenda today", "label": "calendar.agenda", "request": "whats my schedule today"}
+{"text": "show agenda tomorrow", "label": "calendar.agenda", "request": "kal kya kya meetings hain"}
+{"text": "show agenda this afternoon", "label": "calendar.agenda", "request": "anything on my calender this afternoon"}
+{"text": "show agenda today", "label": "calendar.agenda", "request": "list todays events"}
+{"text": "show agenda this afternoon", "label": "calendar.agenda", "request": "do i have meetings after lunch"}
+{"text": "show agenda today", "label": "calendar.agenda", "request": "aaj ka plan kya hai calendar mein"}
+{"text": "show agenda next meeting", "label": "calendar.agenda", "request": "what's next on my calendar"}
+{"text": "block time 2 hours tomorrow", "label": "calendar.block", "request": "block 2 hrs tomorrow for deep work"}
+{"text": "block time friday afternoon", "label": "calendar.block", "request": "keep my friday afternoon free"}
+{"text": "block time 3pm to 4pm today", "label": "calendar.block", "request": "mark 3 to 4 today as busy"}
+{"text": "block time an hour every morning", "label": "calendar.block", "request": "reserve an hour for gym every morning"}
+{"text": "block time 2 hours tomorrow morning, study", "label": "calendar.block", "request": "kal subah 2 ghante study ke liye block karo"}
+{"text": "block time 45 minutes this evening", "label": "calendar.block", "request": "set aside 45 mins focus time this evening"}
+{"text": "block time monday morning", "label": "calendar.block", "request": "dont let anyone book me monday morning"}
+{"text": "meeting prep the board meeting", "label": "calendar.context", "request": "prep me for the board meeting"}
+{"text": "meeting prep my 2pm attendees", "label": "calendar.context", "request": "who all are in my 2pm"}
+{"text": "meeting prep the vendor call", "label": "calendar.context", "request": "what's the agenda for the vendor call"}
+{"text": "meeting prep my next meeting", "label": "calendar.context", "request": "next meeting ke liye kya chahiye"}
+{"text": "meeting prep tomorrow's interview", "label": "calendar.context", "request": "give me background on tomorrow's interview"}
+{"text": "meeting prep the design review", "label": "calendar.context", "request": "any docs attached to the design review invite"}
+{"text": "meeting prep my 4pm", "label": "calendar.context", "request": "brief me before my 4 o clock"}
+{"text": "decline invite the town hall", "label": "calendar.decline", "request": "decline the town hall"}
+{"text": "decline invite the 5pm sync", "label": "calendar.decline", "request": "i cant make it to the 5pm sync, decline"}
+{"text": "decline invite monday's meeting", "label": "calendar.decline", "request": "mana kar do monday wali meeting"}
+{"text": "decline invite the webinar", "label": "calendar.decline", "request": "reject the webinar invite"}
+{"text": "decline invite the retro", "label": "calendar.decline", "request": "tell them i won't attend the retro"}
+{"text": "decline invite the product demo", "label": "calendar.decline", "request": "nahi aa paunga product demo mein"}
+{"text": "decline invite the lunch and learn", "label": "calendar.decline", "request": "pass on the lunch and learn"}
+{"text": "decline invite tomorrow's budget call", "label": "calendar.decline", "request": "declne the budget call tmrw"}
+{"text": "find free time priya tomorrow", "label": "calendar.free", "request": "when are priya and i both free tomorrow"}
+{"text": "find free time the design team this week", "label": "calendar.free", "request": "find a slot this week for me and the design team"}
+{"text": "find free time ankit thursday afternoon", "label": "calendar.free", "request": "is ankit available thursday afternoon"}
+{"text": "find free time me tomorrow", "label": "calendar.free", "request": "kab free hoon main kal"}
+{"text": "find free time me an hour today", "label": "calendar.free", "request": "got a free hour anywhere today"}
+{"text": "find free time kabir next week", "label": "calendar.free", "request": "when can kabir meet me next week"}
+{"text": "find free time sneha 30 minutes", "label": "calendar.free", "request": "find 30 min common time with sneha"}
+{"text": "invite to meeting rohan tomorrow at 3pm", "label": "calendar.invite", "request": "set up a call with rohan tomorrow at 3"}
+{"text": "invite to meeting the sales team friday", "label": "calendar.invite", "request": "schedule a meeting with the sales team on friday"}
+{"text": "invite to meeting meera the launch review", "label": "calendar.invite", "request": "add meera to the launch review"}
+{"text": "invite to meeting arjun and dev tomorrow's standup", "label": "calendar.invite", "request": "invite arjun and dev to tomorrow's standup"}
+{"text": "invite to meeting neha friday's meeting", "label": "calendar.invite", "request": "neha ko friday ki meeting mein add karo"}
+{"text": "invite to meeting my manager 30 minutes next week", "label": "calendar.invite", "request": "book 30 mins with my manager next week"}
+{"text": "invite to meeting vikram 11am", "label": "calendar.invite", "request": "put a teams meeting with vikram at 11"}
+{"text": "invite to meeting the legal team the contract review", "label": "calendar.invite", "request": "loop in the legal team on the contract review"}
+{"text": "move meeting my 10am 2pm", "label": "calendar.move", "request": "move my 10am to 2pm"}
+{"text": "move meeting the client call monday", "label": "calendar.move", "request": "push the client call to monday"}
+{"text": "move meeting friday's review next week", "label": "calendar.move", "request": "reschedule friday's review to next week"}
+{"text": "move meeting the standup 30 minutes later", "label": "calendar.move", "request": "standup ko 30 min aage kar do"}
+{"text": "move meeting the 1:1 tomorrow same time", "label": "calendar.move", "request": "can we shift the 1:1 to tomorrow same time"}
+{"text": "move meeting the design sync an hour earlier", "label": "calendar.move", "request": "prepone the design sync by an hour"}
+{"text": "move meeting the team lunch 1:30pm", "label": "calendar.move", "request": "bump the team lunch to 1:30"}
+{"text": "move meeting tomorrow's interview thursday at 4pm", "label": "calendar.move", "request": "move tmrws interview to thursday 4pm"}
+{"text": "post in teams the marketing channel the campaign is live", "label": "chat.post", "request": "post in the marketing channel that the campaign is live"}
+{"text": "post in teams the dev channel the server is down", "label": "chat.post", "request": "tell the dev channel the server is down"}
+{"text": "post in teams the general channel the office is closed tomorrow", "label": "chat.post", "request": "teams pe general channel mein bolo office closed tomorrow"}
+{"text": "post in teams the team channel i'm on leave friday", "label": "chat.post", "request": "let the team know i'm on leave friday"}
+{"text": "post in teams the support channel the fix is deployed", "label": "chat.post", "request": "write in the support channel that the fix is deployed"}
+{"text": "post in teams the random channel cake is in the pantry", "label": "chat.post", "request": "announce in random that cake is in the pantry"}
+{"text": "post in teams the qa channel build 42 passed", "label": "chat.post", "request": "update the qa channel: build 42 passed"}
+{"text": "email file the invoice pdf the accountant", "label": "files.email", "request": "email the invoice pdf to the accountant"}
+{"text": "email file resume.docx hr", "label": "files.email", "request": "mail resume.docx to hr"}
+{"text": "email file my project report sir", "label": "files.email", "request": "send my project report by mail to sir"}
+{"text": "email file the photos folder mom", "label": "files.email", "request": "attach the photos folder and email it to mom"}
+{"text": "email file the ppt ankit", "label": "files.email", "request": "ye ppt email kar do ankit ko"}
+{"text": "email file the signed contract legal", "label": "files.email", "request": "forward the signed contract file to legal over email"}
+{"text": "email file the budget sheet finance", "label": "files.email", "request": "emial the budget sheet to finance"}
+{"text": "email file notes.pdf riya", "label": "files.email", "request": "send notes.pdf to riya on mail"}
+{"text": "find file my passport scan", "label": "files.find", "request": "where's my passport scan"}
+{"text": "find file the offer letter pdf", "label": "files.find", "request": "look for the offer letter pdf"}
+{"text": "find file my aadhaar card file", "label": "files.find", "request": "mera aadhaar card wala file kahan hai"}
+{"text": "find file thesis draft", "label": "files.find", "request": "search my laptop for thesis draft"}
+{"text": "find file the electricity bill", "label": "files.find", "request": "i cant find the electricity bill"}
+{"text": "find file salary slip march", "label": "files.find", "request": "locate salary slip march"}
+{"text": "find file the wedding photos folder", "label": "files.find", "request": "fnd the wedding photos folder"}
+{"text": "find file budget 2026 xlsx", "label": "files.find", "request": "where did i put budget 2026 xlsx"}
+{"text": "find file the project proposal doc", "label": "files.find", "request": "dhundo project proposal doc"}
+{"text": "move file the screenshots the pictures folder", "label": "files.move", "request": "move the screenshots to the pictures folder"}
+{"text": "move file invoice.pdf finance", "label": "files.move", "request": "put invoice.pdf into finance"}
+{"text": "move file the resume documents", "label": "files.move", "request": "downloads se resume ko documents mein daalo"}
+{"text": "move file all the pdfs the archive folder", "label": "files.move", "request": "shift all the pdfs to the archive folder"}
+{"text": "move file the tax papers taxes 2025", "label": "files.move", "request": "file the tax papers under taxes 2025"}
+{"text": "move file lecture3.pptx the semester 5 folder", "label": "files.move", "request": "transfer lecture3.pptx to the semester 5 folder"}
+{"text": "open file my cv", "label": "files.open", "request": "open my cv"}
+{"text": "open file the assignment 2 file", "label": "files.open", "request": "kholo assignment 2 ki file"}
+{"text": "open file the meeting notes doc", "label": "files.open", "request": "open up the meeting notes doc"}
+{"text": "open file the q3 deck", "label": "files.open", "request": "pull up the q3 deck"}
+{"text": "open file the rent agreement", "label": "files.open", "request": "i need to see the rent agreement"}
+{"text": "open file the lab manual pdf", "label": "files.open", "request": "opne lab manual pdf"}
+{"text": "recent files", "label": "files.recent", "request": "what did i download just now"}
+{"text": "recent files", "label": "files.recent", "request": "latest files in my downloads"}
+{"text": "recent files", "label": "files.recent", "request": "recently saved documents dikhao"}
+{"text": "recent files today", "label": "files.recent", "request": "what came in downloads today"}
+{"text": "recent files", "label": "files.recent", "request": "show me the last few files i opened"}
+{"text": "share folder the marketing folder the agency", "label": "files.share", "request": "share the marketing folder with the agency"}
+{"text": "share folder the photos folder rohit", "label": "files.share", "request": "give rohit access to the photos folder"}
+{"text": "share folder the project files folder priya", "label": "files.share", "request": "project files wala folder priya ke saath share karo"}
+{"text": "share folder the onboarding folder the interns", "label": "files.share", "request": "let the interns see the onboarding folder"}
+{"text": "share folder the trip pics folder sam", "label": "files.share", "request": "send a share link for the trip pics folder to sam"}
+{"text": "archive newsletters", "label": "mail.archive_newsletters", "request": "archive all the promo emails"}
+{"text": "archive newsletters", "label": "mail.archive_newsletters", "request": "clean up newsletter junk from inbox"}
+{"text": "archive newsletters today", "label": "mail.archive_newsletters", "request": "move today's newsletters out of the way"}
+{"text": "archive newsletters", "label": "mail.archive_newsletters", "request": "newsletters hata do inbox se"}
+{"text": "archive newsletters", "label": "mail.archive_newsletters", "request": "archve the subscription mails"}
+{"text": "draft reply the landlord the leaking tap", "label": "mail.draft", "request": "draft a mail to the landlord about the leaking tap"}
+{"text": "draft reply neha monday works", "label": "mail.draft", "request": "write a draft reply to neha saying monday works"}
+{"text": "draft reply hr asking for leave", "label": "mail.draft", "request": "prepare an email to hr asking for leave but dont send"}
+{"text": "draft reply rahul the report is ready", "label": "mail.draft", "request": "reply draft kar do rahul ko ki report ready hai"}
+{"text": "draft reply the client the delay", "label": "mail.draft", "request": "compose a draft to the client about the delay"}
+{"text": "draft reply professor sharma the extension", "label": "mail.draft", "request": "start an email to professor sharma about the extension"}
+{"text": "find email amazon my refund", "label": "mail.find", "request": "find the mail from amazon about my refund"}
+{"text": "find email the flight ticket", "label": "mail.find", "request": "search inbox for the flight ticket"}
+{"text": "find email hr the bonus", "label": "mail.find", "request": "did hr send anything about the bonus"}
+{"text": "find email kabir the invoice", "label": "mail.find", "request": "kabir ka mail dhundo invoice wala"}
+{"text": "find email the offer letter", "label": "mail.find", "request": "look for emails with the offer letter"}
+{"text": "find email the bank otp", "label": "mail.find", "request": "serch my mail for otp from bank"}
+{"text": "find email priya the venue, last week", "label": "mail.find", "request": "that email from priya last week about the venue"}
+{"text": "check inbox", "label": "mail.inbox", "request": "any new mails"}
+{"text": "check inbox", "label": "mail.inbox", "request": "inbox check karo"}
+{"text": "check inbox", "label": "mail.inbox", "request": "show my emails"}
+{"text": "check inbox", "label": "mail.inbox", "request": "kuch naya aaya mail mein"}
+{"text": "check inbox", "label": "mail.inbox", "request": "whats in my outlook"}
+{"text": "send email the team standup is cancelled", "label": "mail.send", "request": "email the team that standup is cancelled"}
+{"text": "send email sir i'll submit tomorrow", "label": "mail.send", "request": "send a mail to sir saying i'll submit tomorrow"}
+{"text": "send email rohan the meeting is postponed", "label": "mail.send", "request": "mail rohan ki meeting postpone ho gayi"}
+{"text": "send email finance asking for the invoice status", "label": "mail.send", "request": "shoot an email to finance asking for the invoice status"}
+{"text": "send email priya congrats on the promotion", "label": "mail.send", "request": "write to priya: congrats on the promotion"}
+{"text": "send email vikram i'm working from home today", "label": "mail.send", "request": "emial vikram that i'm working from home today"}
+{"text": "send email my manager i'm sick", "label": "mail.send", "request": "let my manager know by email that i'm sick"}
+{"text": "summarize email the client", "label": "mail.summarize", "request": "summarise the last mail from the client"}
+{"text": "summarize email hr", "label": "mail.summarize", "request": "tldr of hr's email"}
+{"text": "summarize email rahul", "label": "mail.summarize", "request": "kya likha hai rahul ke mail mein short mein batao"}
+{"text": "summarize email", "label": "mail.summarize", "request": "give me the gist of the newest email"}
+{"text": "summarize email legal", "label": "mail.summarize", "request": "quick summary of the long thread from legal"}
+{"text": "unanswered emails", "label": "mail.unanswered", "request": "which emails havent i replied to"}
+{"text": "unanswered emails", "label": "mail.unanswered", "request": "who's still waiting for my reply"}
+{"text": "unanswered emails", "label": "mail.unanswered", "request": "pending replies dikhao"}
+{"text": "unanswered emails", "label": "mail.unanswered", "request": "mails i forgot to answer"}
+{"text": "unanswered emails", "label": "mail.unanswered", "request": "anything i owe a response to"}
+{"text": "urgent emails", "label": "mail.urgent", "request": "any important mails today"}
+{"text": "urgent emails", "label": "mail.urgent", "request": "urgent emails dikhao"}
+{"text": "urgent emails", "label": "mail.urgent", "request": "what needs my attention in my inbox"}
+{"text": "urgent emails", "label": "mail.urgent", "request": "show me the high priority emails"}
+{"text": "urgent emails", "label": "mail.urgent", "request": "kuch zaroori mail hai kya"}
+{"text": "control music pause", "label": "music.control", "request": "pause the song"}
+{"text": "control music pause", "label": "music.control", "request": "gaana rok do"}
+{"text": "control music next", "label": "music.control", "request": "skip this track"}
+{"text": "control music previous", "label": "music.control", "request": "play the previous one again"}
+{"text": "control music resume", "label": "music.control", "request": "continue the music"}
+{"text": "control music next", "label": "music.control", "request": "agla gaana"}
+{"text": "control music pause", "label": "music.control", "request": "stop playing"}
+{"text": "control music previous", "label": "music.control", "request": "go back one song"}
+{"text": "control music resume", "label": "music.control", "request": "unpause spotify"}
+{"text": "control music next", "label": "music.control", "request": "nxt song pls"}
+{"text": "play music lofi", "label": "music.play", "request": "play some lofi"}
+{"text": "play music taylor swift", "label": "music.play", "request": "put on taylor swift"}
+{"text": "play music ar rahman", "label": "music.play", "request": "ar rahman ke gaane lagao"}
+{"text": "play music my workout playlist spotify", "label": "music.play", "request": "play my workout playlist on spotify"}
+{"text": "play music romantic songs", "label": "music.play", "request": "kuch romantic songs chala do"}
+{"text": "play music kesariya", "label": "music.play", "request": "play kesariya"}
+{"text": "play music discover weekly", "label": "music.play", "request": "start the discover weekly playlist"}
+{"text": "play music old bollywood songs", "label": "music.play", "request": "ply some old bollywood songs"}
+{"text": "set reminder call papa at 6pm", "label": "reminders.remind", "request": "remind me at 6 to call papa"}
+{"text": "set reminder pay the bill tomorrow at 10am", "label": "reminders.remind", "request": "yaad dilana kal 10 baje bill bharna hai"}
+{"text": "set reminder the dentist monday at 9am", "label": "reminders.remind", "request": "set a reminder for the dentist on monday 9am"}
+{"text": "set reminder check the oven in 2 hours", "label": "reminders.remind", "request": "ping me in 2 hours to check the oven"}
+{"text": "set reminder submit the form tonight", "label": "reminders.remind", "request": "dont let me forget to submit the form tonight"}
+{"text": "set reminder drink water every hour", "label": "reminders.remind", "request": "remindr to drink water every hour"}
+{"text": "set reminder go to the gym at 7pm", "label": "reminders.remind", "request": "shaam ko 7 baje gym yaad dilana"}
+{"text": "set reminder the 3pm call before 3pm", "label": "reminders.remind", "request": "alert me before the 3pm call"}
+{"text": "set timer 5 minutes", "label": "reminders.timer", "request": "5 min ka timer laga do"}
+{"text": "set timer 90 seconds", "label": "reminders.timer", "request": "start a countdown of 90 seconds"}
+{"text": "set timer 1 hour", "label": "reminders.timer", "request": "set timer 1 hr"}
+{"text": "set timer 10 minutes", "label": "reminders.timer", "request": "tell me when 10 minutes are up"}
+{"text": "set timer 12 minutes pasta", "label": "reminders.timer", "request": "pasta timer 12 min"}
+{"text": "set my city hyderabad", "label": "settings.place", "request": "my city is hyderabad"}
+{"text": "set my city bangalore", "label": "settings.place", "request": "main bangalore mein rehta hoon"}
+{"text": "set my city chennai", "label": "settings.place", "request": "change my location to chennai"}
+{"text": "set my city noida", "label": "settings.place", "request": "i moved to noida, update it"}
+{"text": "set my city kolkata", "label": "settings.place", "request": "use kolkata as my home city"}
+{"text": "do not disturb 2 hours", "label": "system.dnd", "request": "dont disturb me for 2 hours"}
+{"text": "do not disturb on", "label": "system.dnd", "request": "notifications band karo"}
+{"text": "do not disturb on", "label": "system.dnd", "request": "silence all alerts till the meeting ends"}
+{"text": "do not disturb off", "label": "system.dnd", "request": "turn off focus mode"}
+{"text": "do not disturb on", "label": "system.dnd", "request": "enable dnd"}
+{"text": "lock pc", "label": "system.lock", "request": "screen lock kar do"}
+{"text": "lock pc", "label": "system.lock", "request": "im stepping away lock it"}
+{"text": "lock pc", "label": "system.lock", "request": "lck the laptop"}
+{"text": "wifi or bluetooth bluetooth on", "label": "system.radio", "request": "bluetooth on karo"}
+{"text": "wifi or bluetooth bluetooth off", "label": "system.radio", "request": "disconnect bluetooth"}
+{"text": "wifi or bluetooth airplane mode on", "label": "system.radio", "request": "put the laptop in airplane mode"}
+{"text": "wifi or bluetooth wifi on", "label": "system.radio", "request": "enable wi-fi again"}
+{"text": "screenshot", "label": "system.screenshot", "request": "take a ss"}
+{"text": "screenshot", "label": "system.screenshot", "request": "screen ka photo le lo"}
+{"text": "screenshot", "label": "system.screenshot", "request": "capture my screen"}
+{"text": "screenshot", "label": "system.screenshot", "request": "grab a screenshot of this"}
+{"text": "volume up", "label": "system.volume", "request": "volume badhao"}
+{"text": "volume up", "label": "system.volume", "request": "make it louder"}
+{"text": "volume down", "label": "system.volume", "request": "lower the volume a bit"}
+{"text": "volume 50", "label": "system.volume", "request": "set volume to 50"}
+{"text": "volume mute", "label": "system.volume", "request": "mute my laptop"}
+{"text": "volume mute", "label": "system.volume", "request": "aawaz band karo"}
+{"text": "volume down", "label": "system.volume", "request": "sound thoda kam"}
+{"text": "volume unmute", "label": "system.volume", "request": "turn the sound back on"}
+{"text": "answer question prime minister of japan", "label": "web.fact", "request": "who is the prime minister of japan"}
+{"text": "answer question distance from the earth to the moon", "label": "web.fact", "request": "how far is the moon from earth"}
+{"text": "answer question india independence year", "label": "web.fact", "request": "when did india get independence"}
+{"text": "answer question author of harry potter", "label": "web.fact", "request": "who wrote harry potter"}
+{"text": "answer question national animal of australia", "label": "web.fact", "request": "what's the national animal of australia"}
+{"text": "answer question capital of brazil", "label": "web.fact", "request": "capital of brazil kya hai"}
+{"text": "answer question age of sachin tendulkar", "label": "web.fact", "request": "how old is sachin tendulkar"}
+{"text": "answer question boiling point of milk", "label": "web.fact", "request": "what is the boiling point of milk"}
+{"text": "answer question founder of tesla", "label": "web.fact", "request": "who founded tesla"}
+{"text": "weather goa this weekend", "label": "web.weather", "request": "weather in goa this weekend"}
+{"text": "weather here tomorrow", "label": "web.weather", "request": "kal barish hogi kya"}
+{"text": "weather shimla", "label": "web.weather", "request": "how cold is it in shimla"}
+{"text": "weather here now", "label": "web.weather", "request": "temperature outside right now"}
+{"text": "weather chennai tomorrow", "label": "web.weather", "request": "chennai ka mausam kaisa rahega kal"}
+{"text": "weather here today", "label": "web.weather", "request": "should i carry an umbrella"}
+{"text": "weather jaipur", "label": "web.weather", "request": "wether forecast for jaipur"}
+{"text": "whatsapp file the boarding pass dad", "label": "whatsapp.send_file", "request": "send the boarding pass to dad on whatsapp"}
+{"text": "whatsapp file the resume aman", "label": "whatsapp.send_file", "request": "whatsapp karo resume aman ko"}
+{"text": "whatsapp file the screenshot tina", "label": "whatsapp.send_file", "request": "share the screenshot with tina over whatsapp"}
+{"text": "whatsapp file the bill pdf the group", "label": "whatsapp.send_file", "request": "forward the bill pdf to the group on whatsapp"}
+{"text": "whatsapp file the photo i just took mom", "label": "whatsapp.send_file", "request": "whatsapp the photo i just took to mom"}
+{"text": "whatsapp message mom i reached", "label": "whatsapp.send_message", "request": "whatsapp mom that i reached"}
+{"text": "whatsapp message ravi i'm outside", "label": "whatsapp.send_message", "request": "text ravi on whatsapp i'm outside"}
+{"text": "whatsapp message bhai i'm coming in 10 minutes", "label": "whatsapp.send_message", "request": "bhai ko whatsapp kar do ki 10 min mein aa raha hu"}
+{"text": "whatsapp message the family group happy diwali", "label": "whatsapp.send_message", "request": "message the family group on whatsapp happy diwali"}
+{"text": "whatsapp message sara the class is cancelled", "label": "whatsapp.send_message", "request": "tell sara on whatsapp the class is cancelled"}
+{"text": "email to event this mail", "label": "work.event_from_email", "request": "create a calendar event from this mail"}
+{"text": "email to event this mail", "label": "work.event_from_email", "request": "is mail wali meeting ko calendar mein daalo"}
+{"text": "email to event the invite email", "label": "work.event_from_email", "request": "turn the invite email into an event"}
+{"text": "forward attachment the client email teams", "label": "work.forward_attachment", "request": "share the attachment from the client email in teams"}
+{"text": "forward attachment neha's email the project chat", "label": "work.forward_attachment", "request": "post neha's attached file to the project chat"}
+{"text": "forward attachment that mail's pdf the team channel", "label": "work.forward_attachment", "request": "forward that mail's pdf to the team channel"}
+{"text": "morning brief", "label": "work.morning_brief", "request": "whats my day looking like"}
+{"text": "morning brief", "label": "work.morning_brief", "request": "good morning, what do i have today"}
+{"text": "morning brief", "label": "work.morning_brief", "request": "aaj ka summary do"}
+{"text": "morning brief", "label": "work.morning_brief", "request": "start my day"}
+{"text": "morning brief", "label": "work.morning_brief", "request": "daily rundown please"}
+{"text": "save attachments the vendor's email onedrive", "label": "work.save_attachments", "request": "save the files from the vendor's email to onedrive"}
+{"text": "save attachments hr's mail the documents folder", "label": "work.save_attachments", "request": "download the attachments from hr's mail to the documents folder"}
+{"text": "save attachments this mail onedrive", "label": "work.save_attachments", "request": "is mail ke attachments drive mein save karo"}
+{"text": "save attachments that email the finance folder", "label": "work.save_attachments", "request": "store the invoices from that email in the finance folder"}
+{"text": "weekly report my manager", "label": "work.send_report", "request": "email the weekly status to my boss"}
+{"text": "weekly report my manager", "label": "work.send_report", "request": "weekly report bhej do manager ko"}
+{"text": "weekly report my lead", "label": "work.send_report", "request": "send this weeks update to my lead"}
+{"text": "weekly report my manager", "label": "work.send_report", "request": "submit my weekly report"}
+{"text": "none", "label": "OUT", "request": "write a poem about my cat"}
+{"text": "none", "label": "OUT", "request": "explain quantum computing simply"}
+{"text": "none", "label": "OUT", "request": "whats the best way to learn guitar"}
+{"text": "none", "label": "OUT", "request": "tell me a funny story"}
+{"text": "none", "label": "OUT", "request": "help me write my sop for masters"}
+{"text": "none", "label": "OUT", "request": "translate this paragraph to french"}
+{"text": "none", "label": "OUT", "request": "how do i make biryani"}
+{"text": "none", "label": "OUT", "request": "give me a workout plan"}
+{"text": "none", "label": "OUT", "request": "summarize the mahabharata"}
+{"text": "none", "label": "OUT", "request": "what are you"}
+{"text": "none", "label": "OUT", "request": "are you better than chatgpt"}
+{"text": "none", "label": "OUT", "request": "book an uber to the airport"}
+{"text": "none", "label": "OUT", "request": "order pizza from dominos"}
+{"text": "none", "label": "OUT", "request": "call my brother"}
+{"text": "none", "label": "OUT", "request": "uninstall chrome"}
+{"text": "none", "label": "OUT", "request": "delete every file in downloads"}
+{"text": "none", "label": "OUT", "request": "turn off my monitor"}
+{"text": "none", "label": "OUT", "request": "put my laptop to sleep"}
+{"text": "none", "label": "OUT", "request": "log me out of windows"}
+{"text": "none", "label": "OUT", "request": "send everyone my phone number"}
+{"text": "none", "label": "OUT", "request": "show me my saved passwords"}
+{"text": "none", "label": "OUT", "request": "bypass the office firewall"}
+{"text": "none", "label": "OUT", "request": "kuch interesting batao"}
+{"text": "none", "label": "OUT", "request": "mujhe neend nahi aa rahi"}
+{"text": "none", "label": "OUT", "request": "ek joke sunao"}
+{"text": "none", "label": "OUT", "request": "essay likh do pollution pe"}
+{"text": "none", "label": "OUT", "request": "what should i name my startup"}
+{"text": "none", "label": "OUT", "request": "make my resume better"}
+{"text": "none", "label": "OUT", "request": "create flashcards for biology"}
+{"text": "none", "label": "OUT", "request": "test me on world capitals"}
+{"text": "none", "label": "OUT", "request": "hii"}
+{"text": "none", "label": "OUT", "request": "thanks"}
+{"text": "none", "label": "OUT", "request": "asdfgh"}
+{"text": "none", "label": "OUT", "request": "?"}
+{"text": "none", "label": "OUT", "request": "find"}
+{"text": "none", "label": "OUT", "request": "message"}
+{"text": "none", "label": "OUT", "request": "schedule"}
+{"text": "none", "label": "OUT", "request": "turn on"}
