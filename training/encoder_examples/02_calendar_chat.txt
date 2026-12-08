@@ -1,0 +1,126 @@
+# skill | request   (hand-written for the tool encoder; never copied from testset/heldout.txt)
+calendar.accept|accept the team sync invite
+calendar.accept|yes to the marketing review
+calendar.accept|rsvp yes to friday's townhall
+calendar.accept|i will join the onboarding session, accept it
+calendar.accept|accept rohit's meeting request
+calendar.accept|accpet the vendor call
+calendar.accept|count me in for the retro
+calendar.accept|accept tomorrow's interview panel invite
+calendar.accept|mark yes for the budget meeting
+calendar.accept|i'm attending the kickoff, confirm it
+calendar.accept|accept the invite for the design review
+calendar.accept|go ahead and say yes to the 4pm call
+calendar.accept|respond yes to the product launch meeting
+calendar.accept|let them know i'll be there for the quarterly review
+calendar.accept|accept all of today's invites from sarah
+calendar.add|add dentist at 5pm friday to my calendar
+calendar.add|put team dinner on saturday 8pm
+calendar.add|create an event for mom's birthday on 12 june
+calendar.add|schedule yoga tomorrow 6am
+calendar.add|add parent teacher meeting thursday 4pm
+calendar.add|new event: car service on wednesday morning
+calendar.add|put cricket practice every sunday 7am
+calendar.add|ad lunch with sameer tomorrow 1pm
+calendar.add|save the concert on 5th dec in my calendar
+calendar.add|add flight to delhi on monday 9am
+calendar.add|create a calendar entry called tax deadline on 31 july
+calendar.add|pencil in a haircut next saturday afternoon
+calendar.agenda|what's on my calendar today
+calendar.agenda|show my schedule for tomorrow
+calendar.agenda|do i have any meetings now
+calendar.agenda|what's my next meeting
+calendar.agenda|my agenda for monday
+calendar.agenda|list my events this week
+calendar.agenda|show my calender
+calendar.agenda|what meetings do i have before lunch
+calendar.agenda|how packed is my day
+calendar.agenda|show my calendar for today
+calendar.agenda|what does my thursday look like
+calendar.agenda|anything scheduled for this evening
+calendar.agenda|aaj ki meetings dikhao
+calendar.block|block 1 hour for lunch today
+calendar.block|block my calendar from 2 to 5 tomorrow
+calendar.block|reserve 90 minutes for focus work
+calendar.block|hold friday morning for planning
+calendar.block|mark wednesday afternoon busy
+calendar.block|blok 30 mins after standup
+calendar.block|keep tomorrow evening free on my calendar
+calendar.block|set aside time for the gym at 6
+calendar.block|block 3 hours on saturday for the project
+calendar.block|carve out an hour for emails today
+calendar.block|make me look busy from 4 to 6
+calendar.block|add a focus block of two hours tomorrow morning
+calendar.context|prepare me for my next meeting
+calendar.context|what do i need for the 3pm
+calendar.context|background for the client meeting
+calendar.context|who is attending the strategy call
+calendar.context|docs for tomorrow's review meeting
+calendar.context|brief me on the sales sync
+calendar.context|meeting prep for the investor call
+calendar.context|what's the 11am meeting about
+calendar.context|get me ready for the one on one with my manager
+calendar.context|notes for the upcoming demo
+calendar.context|what should i know before the board call
+calendar.context|pull up the attachments for my next meeting
+calendar.decline|decline the 6pm meeting
+calendar.decline|say no to the vendor demo
+calendar.decline|reject friday's all hands invite
+calendar.decline|i can't attend the sync, decline it
+calendar.decline|decline rahul's invite
+calendar.decline|declien the training session
+calendar.decline|skip the webinar and tell them no
+calendar.decline|turn down the dinner invite
+calendar.decline|decline the invite for the offsite
+calendar.decline|rsvp no to the party
+calendar.decline|i'm busy then, decline the 2pm
+calendar.decline|send regrets for the monday review
+calendar.decline|mana kar do kal wali call ko
+calendar.free|when am i free tomorrow
+calendar.free|find a free slot with ankita this week
+calendar.free|when are me and the team all free
+calendar.free|find time for a 1 hour meeting with vivek
+calendar.free|is rohan free at 4 today
+calendar.free|common free time with priya on friday
+calendar.free|find an open slot next tuesday
+calendar.free|when can i meet the hr team
+calendar.free|frre time with arjun this afternoon
+calendar.free|any gap in my calendar today
+calendar.free|what times work for both me and david next week
+calendar.free|suggest a time to meet lisa
+calendar.invite|invite sneha to the planning meeting
+calendar.invite|set up a meeting with the design team tomorrow 11am
+calendar.invite|send a meeting invite to rahul for friday 3pm
+calendar.invite|schedule a call with the client on monday
+calendar.invite|add kabir to tomorrow's review
+calendar.invite|invte the whole team to the demo
+calendar.invite|book a 1:1 with my manager thursday
+calendar.invite|create a teams meeting with priya at 5
+calendar.invite|include the finance team in the quarterly review
+calendar.invite|organise a meeting with dev and tina next week
+calendar.invite|send john an invite for lunch on wednesday
+calendar.invite|ankit ko meeting mein bulao
+calendar.move|move my 3pm to 5pm
+calendar.move|reschedule the standup to 10:30
+calendar.move|push the review to tomorrow
+calendar.move|shift the dentist to next monday
+calendar.move|postpone the sync by an hour
+calendar.move|change the call to friday
+calendar.move|reshedule my 1:1 to thursday
+calendar.move|move the demo earlier by 30 minutes
+calendar.move|bump lunch with neha to 2pm
+calendar.move|prepone tomorrow's meeting to 9am
+calendar.move|can we do the planning meeting on wednesday instead
+calendar.move|delay my 4 o'clock by 15 minutes
+chat.post|post in the general channel that lunch is here
+chat.post|send a teams message to the dev channel saying deploy done
+chat.post|tell the team on teams i'm running late
+chat.post|post to the project channel: draft is uploaded
+chat.post|message the marketing channel that the banner is live
+chat.post|announce on teams that the office wifi is down
+chat.post|post in teams that standup moves to 10
+chat.post|drop a note in the support channel about the outage
+chat.post|psot in the hr channel that forms are due friday
+chat.post|let everyone in the team chat know the build is green
+chat.post|share in the sales channel that we closed the deal
+chat.post|teams pe bolo meeting cancelled

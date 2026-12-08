@@ -1,0 +1,108 @@
+# OUT | request   (no jitmo tool does this: the engine should decline)
+OUT|write a poem about the sea
+OUT|tell me a joke
+OUT|how are you
+OUT|hi
+OUT|hello there
+OUT|thanks a lot
+OUT|good night
+OUT|explain machine learning to me
+OUT|write an essay on climate change
+OUT|help me with my homework
+OUT|translate good morning to spanish
+OUT|rewrite this paragraph to sound formal
+OUT|give me a diet plan
+OUT|suggest a movie to watch
+OUT|what should i cook tonight
+OUT|book a cab to the airport
+OUT|order food from swiggy
+OUT|buy a phone charger on amazon
+OUT|pay my electricity bill
+OUT|transfer 500 rupees to rahul
+OUT|call my mom
+OUT|video call priya
+OUT|shut down the computer
+OUT|restart my laptop
+OUT|put the pc to sleep
+OUT|log off
+OUT|uninstall zoom
+OUT|install vlc
+OUT|update windows
+OUT|delete all my emails
+OUT|delete the photos folder
+OUT|format the d drive
+OUT|empty the recycle bin
+OUT|change my wallpaper
+OUT|increase screen brightness
+OUT|turn off the monitor
+OUT|connect to the printer
+OUT|print this document
+OUT|show my saved wifi passwords
+OUT|hack my neighbor's wifi
+OUT|turn on the lights
+OUT|set the ac to 24 degrees
+OUT|what is your name
+OUT|are you a robot
+OUT|who made you
+OUT|do you love me
+OUT|i'm bored
+OUT|i feel sad today
+OUT|sing a song
+OUT|play a game with me
+OUT|let's play chess
+OUT|flip a coin
+OUT|roll a dice
+OUT|give me a motivational quote
+OUT|summarize this book for me
+OUT|write code for a calculator in python
+OUT|fix the bug in my code
+OUT|make a powerpoint about global warming
+OUT|create an excel formula for sum
+OUT|plan my trip to manali
+OUT|book a hotel in goa
+OUT|check my bank balance
+OUT|what's my credit score
+OUT|track my amazon order
+OUT|post this on instagram
+OUT|tweet that i'm happy
+OUT|send a text message to 9876543210
+OUT|read my sms
+OUT|record my screen
+OUT|turn on the webcam
+OUT|clear my browser history
+OUT|open the cd tray
+OUT|undo
+OUT|yes
+OUT|no
+OUT|ok
+OUT|cancel that
+OUT|what can you do
+OUT|asdfghjkl
+OUT|hmm
+OUT|search
+OUT|open
+OUT|send
+OUT|remind
+OUT|play
+OUT|email
+OUT|turn off
+OUT|the file
+OUT|tomorrow
+OUT|recommend a good book
+OUT|how do i lose weight
+OUT|write a cover letter for me
+OUT|proofread my email
+OUT|generate an image of a cat
+OUT|what's the meaning of life
+OUT|give me relationship advice
+OUT|set an alarm on my phone
+OUT|order groceries
+OUT|find a restaurant near me
+OUT|navigate to the nearest petrol pump
+OUT|how much traffic is on the way to work
+OUT|read the news headlines
+OUT|stock price prediction for tomorrow
+OUT|should i invest in bitcoin
+OUT|ek kahani sunao
+OUT|mujhe bore ho raha hai
+OUT|kuch bhi bolo

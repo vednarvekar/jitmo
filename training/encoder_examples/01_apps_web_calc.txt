@@ -1,0 +1,145 @@
+# skill | request   (hand-written for the tool encoder; never copied from testset/heldout.txt)
+apps.open|open notepad
+apps.open|launch vs code
+apps.open|start excel
+apps.open|fire up spotify
+apps.open|can you open the calculator app
+apps.open|word kholo
+apps.open|chrome chalu karo
+apps.open|opne outlook
+apps.open|lauch teams pls
+apps.open|bring up file explorer
+apps.open|i need powerpoint open
+apps.open|start the snipping tool app
+apps.open|open settings
+apps.open|run paint
+apps.open|zoom khol do yaar
+apps.open|get discord running
+apps.open|open the clock app
+apps.open|OPEN WHATSAPP DESKTOP
+apps.open|start onenote
+apps.open|vlc player open karna
+apps.open|opn task manager
+apps.open|launch the camera app
+apps.open|open microsoft edge
+browser.search|search the web for best laptops under 60000
+browser.search|google how to tie a tie
+browser.search|look up cheap flights to goa
+browser.search|search for python list comprehension examples
+browser.search|google karo nearest pharmacy
+browser.search|serach online for rain jacket reviews
+browser.search|find me articles on intermittent fasting
+browser.search|web search ipl schedule
+browser.search|look online for second hand cycles
+browser.search|search the internet for diwali gift ideas
+browser.search|google this: how to remove rust from iron
+browser.search|search bing for mechanical keyboards
+browser.search|online dhundo best biryani recipe
+browser.search|search for jobs in data analytics pune
+browser.search|seach the web for visa requirements for japan
+browser.search|can you google the new iphone price
+browser.search|look up reviews of the boat airdopes
+browser.site|open youtube
+browser.site|go to amazon.in
+browser.site|open gmail in the browser
+browser.site|take me to linkedin
+browser.site|open github.com
+browser.site|netflix khol do
+browser.site|visit irctc website
+browser.site|open flipkart
+browser.site|go to stackoverflow
+browser.site|open the hdfc netbanking site
+browser.site|opne instagram on chrome
+browser.site|head over to reddit
+browser.site|open wikipedia
+browser.site|load chatgpt.com
+browser.site|open my college portal website
+browser.youtube_latest|play the latest video from mkbhd
+browser.youtube_latest|newest upload from carryminati
+browser.youtube_latest|open the latest youtube video of dhruv rathee
+browser.youtube_latest|what did linus tech tips post today on youtube
+browser.youtube_latest|latest t-series video lagao
+browser.youtube_latest|show me veritasium's new video
+browser.youtube_latest|recent upload by kurzgesagt
+browser.youtube_latest|lastest video from bb ki vines
+browser.youtube_latest|open technical guruji ka naya video
+browser.youtube_latest|play mrbeast's most recent video
+browser.youtube_latest|new video by marques brownlee on youtube
+calc.math|what is 245 times 18
+calc.math|calculate 15% of 4200
+calc.math|whats 1200 divided by 7
+calc.math|how much is 89 plus 456
+calc.math|square root of 729
+calc.math|18 percent gst on 3500
+calc.math|2 to the power 10
+calc.math|kitna hota hai 350 into 12
+calc.math|calcualte 999 minus 457
+calc.math|convert 5 km to miles
+calc.math|what's 3/4 of 640
+calc.math|split 2400 between 6 people
+calc.math|7 * 8 + 12
+calc.math|how many seconds in 3 hours
+calc.math|tip of 10 percent on 1850
+calc.math|average of 45 67 and 89
+calc.moon|what phase is the moon in
+calc.moon|is it a full moon tonight
+calc.moon|moon phase today
+calc.moon|when is the next new moon
+calc.moon|aaj chand kaisa hai
+calc.moon|how full is the moon right now
+calc.moon|next full moon kab hai
+calc.moon|show the lunar phase
+calc.moon|is tonight amavasya
+calc.time_in|what time is it in london
+calc.time_in|current time in new york
+calc.time_in|time in tokyo right now
+calc.time_in|singapore mein kya time hai
+calc.time_in|whats the time in dubai
+calc.time_in|time difference with california
+calc.time_in|is it morning in sydney now
+calc.time_in|what's the clock in berlin
+calc.time_in|toronto ka time batao
+calc.time_in|tim in paris
+calc.time_in|what hour is it in los angeles
+calc.time_in|local time in bangkok
+web.fact|who is the ceo of google
+web.fact|what is the population of india
+web.fact|how tall is mount everest
+web.fact|when was the taj mahal built
+web.fact|who won the last cricket world cup
+web.fact|what is the speed of light
+web.fact|who invented the telephone
+web.fact|whats the currency of thailand
+web.fact|virat kohli ki age kya hai
+web.fact|what does gdp stand for
+web.fact|how many states are in india
+web.fact|who is the president of france
+web.fact|largest ocean in the world
+web.fact|what is photosynthesis in one line
+web.fact|wen did world war 2 end
+web.fact|who painted the mona lisa
+web.weather|weather today
+web.weather|will it rain tomorrow in mumbai
+web.weather|how hot is it outside
+web.weather|delhi ka mausam
+web.weather|forecast for the weekend
+web.weather|is it sunny in goa
+web.weather|temperature in bangalore right now
+web.weather|do i need a jacket today
+web.weather|wheather in pune tmrw
+web.weather|aaj barish hogi kya
+web.weather|humidity in chennai
+web.weather|check the weather in kolkata
+web.weather|whats the weather like this evening
+web.weather|is it going to snow in manali
+web.weather|how windy is it today
+settings.place|set my city to pune
+settings.place|i live in ahmedabad
+settings.place|change my location to mumbai
+settings.place|my home city is lucknow
+settings.place|update city to gurgaon
+settings.place|main delhi mein rehta hu
+settings.place|i just shifted to bengaluru
+settings.place|use indore as my location
+settings.place|set location jaipur
+settings.place|my town is mysore now

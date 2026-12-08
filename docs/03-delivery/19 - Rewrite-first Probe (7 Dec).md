@@ -92,3 +92,36 @@ LoRA on `unsloth/gemma-3-270m-it`, 2 epochs on CPU (8 h), `training/rewrite_trai
 - The tuned 270M nearly matches the untuned Gemma 3n (8x the size) and declines better.
 - "Always" loses 7 sure-right against "only when unsure": the encoder alone is still better on the requests it is already sure about.
 - The structured 270M (JSON answers, for the structured MiniLM) is still training; results go below.
+
+## Tool encoder retrained on a large, diverse set (8 Dec)
+
+`training/build_encoder_data.py` builds one labelled set with a fixed hash split (80 / 10 / 10 train / val / test; a Gemma rewrite goes to the split of its source request). Sources:
+
+- **MASSIVE** (Amazon, CC BY 4.0, en-US) and **CLINC150** "plus" (CC BY 3.0), intents mapped to our skills or OUT by `training/gen_encoder_public.py`; unclear intents (alarms, "what time is it", texting) left out; open questions in CLINC's out-of-scope set dropped (they are often web.fact). 9,128 rows, 4,025 OUT.
+- ~600 hand-written requests (`training/encoder_examples/`), mostly English, for skills the public sets lack (Teams, WhatsApp, files, calendar accept/decline/block, system), plus a typo copy of each.
+- gendata templates (messy and plain forms), `training/claude_examples`.
+- 683 real rewrites by the tuned 270M (`tools/rewrite_probe/gemma_rewrites.py`).
+- Anything equal or close (Jaccard >= 0.7) to the held-out set is dropped (732 rows).
+
+Train 11,836 + the older router files = 25,305 rows; val 1,482; test 1,448. `train_tool_encoder.py --splits training/encoder` keeps the best epoch on val. 4 epochs, 35 min on CPU.
+
+| New encoder | |
+|---|---|
+| val (best epoch 4) | 95.2% |
+| test split | tools 94.9%, OUT 94.8% |
+| held-out top-1 (int8) | **87.4%** (old: 84%) |
+| held-out right tool in top 3 | 98.7% |
+
+Engine routing on held-out (`jitmo-audit`, 225 tool / 37 decline cases):
+
+| | Right tool, sure | Wrong run | Declined right |
+|---|---|---|---|
+| Old encoder alone | 174 | 11 | 17 |
+| **New encoder alone** | **178** | **8** | **23** |
+| Old encoder + tuned 270M, only when unsure | 196 | 17 | 28 |
+| **New encoder + tuned 270M, only when unsure** | **202** | **14** | 27 |
+| New encoder + tuned 270M, always | 194 | 14 | 30 |
+
+Best so far: new encoder with the tuned 270M rewriting only when the encoder is unsure, better than the untuned Gemma 3n (199 / 14 / 27) at a tenth of the size. The new model is in `models/tools-v2` (not yet the default `models/tools`).
+
+The structured 270M moved to Colab (`training/finetune_structured_colab.ipynb`, built by `make_structured_notebook.py`): 4 h left on CPU against ~15 min on a T4.

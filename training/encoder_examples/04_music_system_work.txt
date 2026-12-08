@@ -1,0 +1,151 @@
+# skill | request   (hand-written for the tool encoder; never copied from testset/heldout.txt)
+music.control|pause
+music.control|pause the song
+music.control|next track
+music.control|skip this song
+music.control|go back to the previous song
+music.control|resume playing
+music.control|stop the music
+music.control|play the last song again
+music.control|unpause
+music.control|skp
+music.control|hold the music for a sec
+music.control|continue the playlist
+music.control|change the song
+music.control|nxt
+music.play|play arijit singh
+music.play|play some jazz
+music.play|put on the weeknd
+music.play|play lofi beats on spotify
+music.play|play my liked songs
+music.play|play bohemian rhapsody
+music.play|i want to listen to ed sheeran
+music.play|play some relaxing music
+music.play|ply taylor swift
+music.play|start my road trip playlist
+music.play|play top hits of 2024
+music.play|music lagao
+reminders.remind|remind me to call mom at 7
+reminders.remind|remind me tomorrow to pay rent
+reminders.remind|set a reminder for the meeting at 3
+reminders.remind|don't let me forget the parcel pickup at 5
+reminders.remind|reminder to take medicine at 9pm
+reminders.remind|remind me in 30 minutes to check the laundry
+reminders.remind|remnd me on friday to submit timesheet
+reminders.remind|ping me at noon about lunch with sam
+reminders.remind|remind me next monday to renew the insurance
+reminders.remind|nudge me in an hour to stretch
+reminders.timer|set a timer for 10 minutes
+reminders.timer|timer 5 min
+reminders.timer|start a 25 minute pomodoro
+reminders.timer|countdown 2 minutes
+reminders.timer|set a 45 second timer
+reminders.timer|tmer for 15 mins
+reminders.timer|start a timer for half an hour
+reminders.timer|egg timer 7 minutes
+reminders.timer|alert me when 20 minutes are up
+system.dnd|turn on do not disturb
+system.dnd|stop notifications for an hour
+system.dnd|enable focus mode
+system.dnd|silence notifications
+system.dnd|turn off do not disturb
+system.dnd|dnd on for 30 minutes
+system.dnd|i don't want any pop ups during my call
+system.dnd|disable focus assist
+system.dnd|mute all notifications until 5
+system.dnd|turn on dnd
+system.lock|lock my computer
+system.lock|lock the screen
+system.lock|lock it
+system.lock|i'm leaving my desk, lock the laptop
+system.lock|lok pc
+system.lock|secure the screen now
+system.lock|lock windows
+system.lock|lock up the pc
+system.radio|turn on wifi
+system.radio|turn off bluetooth
+system.radio|switch on airplane mode
+system.radio|disable wi-fi
+system.radio|enable bluetooth
+system.radio|turn of the wifi
+system.radio|bluetoth on
+system.radio|connect bluetooth
+system.radio|switch bluetooth off
+system.radio|airplane mode off
+system.radio|turn on blutooth please
+system.radio|toggle wifi
+system.screenshot|take a screenshot
+system.screenshot|screenshot this
+system.screenshot|capture the screen
+system.screenshot|grab my screen
+system.screenshot|screnshot please
+system.screenshot|save what's on my screen as an image
+system.screenshot|snap the current window
+system.screenshot|take a screen capture
+system.volume|volume up
+system.volume|turn the volume down
+system.volume|set volume to 30
+system.volume|mute
+system.volume|unmute
+system.volume|make it quieter
+system.volume|it's too loud
+system.volume|increase the sound
+system.volume|lower the volume
+system.volume|volme down a little
+system.volume|max volume
+system.volume|turn the sound off
+system.volume|volume kam karo
+whatsapp.send_file|send the invoice to rahul on whatsapp
+whatsapp.send_file|whatsapp the photo to mom
+whatsapp.send_file|share the pdf with priya on whatsapp
+whatsapp.send_file|send my resume to the hr group on whatsapp
+whatsapp.send_file|whatsapp report.docx to the team
+whatsapp.send_file|send the ticket file to dad via whatsapp
+whatsapp.send_file|share the screenshot with neha over whatsapp
+whatsapp.send_file|watsapp the notes pdf to amit
+whatsapp.send_file|forward the bill to the flat group on whatsapp
+whatsapp.send_file|send this file to vikram on whatsapp
+whatsapp.send_message|whatsapp rohit that i'm on my way
+whatsapp.send_message|send a whatsapp to mom saying i'll be late
+whatsapp.send_message|message dad on whatsapp: call me
+whatsapp.send_message|text priya on whatsapp happy birthday
+whatsapp.send_message|whatsapp the group that the party is at 8
+whatsapp.send_message|tell sam on whatsapp the meeting moved
+whatsapp.send_message|watsapp neha i'm outside
+whatsapp.send_message|send a whatsapp message to amit saying thanks
+whatsapp.send_message|ping kabir on whatsapp to check his email
+whatsapp.send_message|drop a whatsapp to the family group that i landed
+work.event_from_email|add the meeting in that email to my calendar
+work.event_from_email|turn this email into a calendar event
+work.event_from_email|create an event from the invite in my inbox
+work.event_from_email|put the date from rahul's mail on my calendar
+work.event_from_email|schedule the event mentioned in the last email
+work.event_from_email|make a calendar entry from the webinar email
+work.forward_attachment|post the attachment from the last email to teams
+work.forward_attachment|share the pdf from the client email in the team channel
+work.forward_attachment|forward the email attachment to the project chat
+work.forward_attachment|send the file from hr's mail to the teams group
+work.forward_attachment|put the attached report from my inbox in teams
+work.morning_brief|give me my morning brief
+work.morning_brief|what's my day like
+work.morning_brief|morning summary please
+work.morning_brief|catch me up on today
+work.morning_brief|start of day briefing
+work.morning_brief|what do i have going on today, emails and meetings
+work.morning_brief|daily briefing
+work.morning_brief|brief me for the day
+work.save_attachments|save the attachments from the last email
+work.save_attachments|download all attachments from rahul's mail to onedrive
+work.save_attachments|save the email's pdfs to my documents
+work.save_attachments|store the invoice attachment in the finance folder
+work.save_attachments|keep the files from that email in onedrive
+work.send_report|send the weekly report to my manager
+work.send_report|email my weekly update to the boss
+work.send_report|submit this week's status report
+work.send_report|send my manager the weekly summary
+work.send_report|weekly report send kar do
+work.send_report|share the weekly progress report with my lead
+browser.youtube_latest|open the newest video from the verge on youtube
+browser.site|go to the irctc site
+calc.moon|what does the moon look like tonight
+settings.place|i moved to hyderabad

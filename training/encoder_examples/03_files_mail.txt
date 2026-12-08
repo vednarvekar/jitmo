@@ -1,0 +1,138 @@
+# skill | request   (hand-written for the tool encoder; never copied from testset/heldout.txt)
+files.email|email the report.pdf to my manager
+files.email|send the presentation file to aisha by email
+files.email|mail the excel sheet to accounts
+files.email|attach my resume and email it to the recruiter
+files.email|email photo.jpg to dad
+files.email|send the contract docx to legal over mail
+files.email|emial the notes to the class rep
+files.email|forward the budget xlsx to finance by email
+files.email|email the zip file to vendor
+files.email|mail my marksheet to the admission office
+files.email|email this spreadsheet to the whole team
+files.email|send the scanned id over email to the landlord
+files.find|find my tax return pdf
+files.find|where is the project plan document
+files.find|search for invoice 2024
+files.find|locate the screenshot from yesterday
+files.find|find files named budget
+files.find|where did i save the brochure
+files.find|look for the hostel form
+files.find|fnd my insurance policy
+files.find|search my computer for the wedding video
+files.find|where's the latest version of the thesis
+files.find|which folder has the trip photos
+files.find|find every pdf about the car loan
+files.find|mera pan card scan dhundo
+files.move|move report.pdf to the documents folder
+files.move|put these screenshots in the archive folder
+files.move|transfer the photos to the d drive
+files.move|move all invoices to finance folder
+files.move|shift notes.docx to desktop
+files.move|mvoe the movies to the external drive
+files.move|move the downloaded pdfs into books
+files.move|relocate the old projects to backup
+files.move|put the bill in the expenses folder
+files.move|organize my downloads by moving images to pictures
+files.open|open the budget spreadsheet
+files.open|open my resume
+files.open|show the meeting notes file
+files.open|open report.docx
+files.open|open the latest invoice pdf
+files.open|pull up my timetable
+files.open|open the photo from goa
+files.open|opne the assignment file
+files.open|launch the sales deck
+files.open|open the lease agreement document
+files.open|bring up the project proposal
+files.recent|show recent files
+files.recent|what files did i open lately
+files.recent|last downloaded file
+files.recent|show files from today
+files.recent|what did i work on yesterday
+files.recent|recently modified documents
+files.recent|my latest downloads
+files.recent|recnt files list
+files.recent|what was the last thing i saved
+files.share|share the photos folder with mom
+files.share|give neha access to the project folder
+files.share|share the design folder with the client
+files.share|send a link to the notes folder to my classmates
+files.share|share the onedrive folder with amit
+files.share|let vikas edit the budget folder
+files.share|shre the trip folder with friends
+files.share|share my portfolio folder with the recruiter
+files.share|make the reports folder available to the team
+mail.archive_newsletters|archive newsletters
+mail.archive_newsletters|clear promotional emails from inbox
+mail.archive_newsletters|get rid of the marketing mails
+mail.archive_newsletters|move all newsletters to archive
+mail.archive_newsletters|clean my inbox of subscriptions
+mail.archive_newsletters|archive the spammy newsletters
+mail.archive_newsletters|archiv newsletter emails
+mail.archive_newsletters|tidy up the promo clutter in my email
+mail.draft|draft an email to the professor about my absence
+mail.draft|write a draft to hr about my leave
+mail.draft|prepare a reply to the client but don't send
+mail.draft|draft a mail to the landlord about rent
+mail.draft|compose a draft to sanjay saying thanks
+mail.draft|dratf an email to the team about the holiday
+mail.draft|write me a draft response to that email
+mail.draft|draft a polite reply declining the offer
+mail.draft|create a draft email to the bank about the charge
+mail.draft|help me reply to the recruiter, keep it as a draft
+mail.find|find emails from amazon
+mail.find|search my inbox for the electricity bill
+mail.find|look for the mail about the interview
+mail.find|emails from my manager this week
+mail.find|find the email with the ticket
+mail.find|search mail for invoice from zomato
+mail.find|where is the email from the bank
+mail.find|fidn mails about the project deadline
+mail.find|show emails from priya about the trip
+mail.find|find that mail with the pdf from hr
+mail.inbox|check my email
+mail.inbox|any new emails
+mail.inbox|open my inbox
+mail.inbox|show unread mail
+mail.inbox|did i get any email
+mail.inbox|what's in my inbox
+mail.inbox|chek inbox
+mail.inbox|read my emails
+mail.inbox|how many new mails
+mail.send|email rohan that i'll be late
+mail.send|send an email to the team saying good job
+mail.send|mail my manager that i'm taking leave tomorrow
+mail.send|email the client that the order shipped
+mail.send|tell priya by mail that the meeting is at 4
+mail.send|send a mail to sir that i submitted the assignment
+mail.send|emial vivek the address is 21 mg road
+mail.send|write an email to dad saying i reached safely
+mail.send|send email to support that my order is missing
+mail.send|shoot a mail to neha: call me back
+mail.send|hr ko mail karo ki main kal nahi aaunga
+mail.summarize|summarize my last email
+mail.summarize|what does the latest mail from hr say
+mail.summarize|tldr the email from the client
+mail.summarize|summary of the newest email
+mail.summarize|sumarize the long email from legal
+mail.summarize|give me the key points of the last email
+mail.summarize|what's the gist of rahul's mail
+mail.summarize|explain the latest email to me briefly
+mail.summarize|read and summarize the thread from the vendor
+mail.unanswered|emails i haven't replied to
+mail.unanswered|which mails need my reply
+mail.unanswered|show unanswered emails
+mail.unanswered|who is waiting on me
+mail.unanswered|did i forget to reply to anyone
+mail.unanswered|unreplied mails this week
+mail.unanswered|emails without my response
+mail.unanswered|list threads where i owe a reply
+mail.urgent|show urgent emails
+mail.urgent|any important email
+mail.urgent|high priority mails
+mail.urgent|what emails need attention now
+mail.urgent|urgnt emails today
+mail.urgent|anything critical in my inbox
+mail.urgent|flagged important emails
+mail.urgent|which emails should i deal with first

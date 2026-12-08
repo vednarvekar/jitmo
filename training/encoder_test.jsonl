@@ -1,0 +1,1448 @@
+{"text": "make the settings go back to the original", "label": "OUT", "src": "clinc"}
+{"text": "look up the status of my time off request", "label": "OUT", "src": "clinc"}
+{"text": "how cold will it be tomorrow", "label": "web.weather", "src": "clinc"}
+{"text": "what time do i have down for susan's party", "label": "calendar.agenda", "src": "massive"}
+{"text": "i just traveled on american airlines flight ab123 out of dallas i can't find my luggage", "label": "OUT", "src": "clinc"}
+{"text": "bhai send", "label": "OUT", "src": "gendata"}
+{"text": "bhai brief me for today", "label": "work.morning_brief", "src": "gendata"}
+{"text": "i need you to skip this song and play the next one", "label": "music.control", "src": "clinc"}
+{"text": "please play rap music", "label": "music.play", "src": "massive"}
+{"text": "tell me how to schedule a meeting", "label": "calendar.invite", "src": "clinc"}
+{"text": "if it is noon in virginia what time is it in california", "label": "calc.time_in", "src": "massive"}
+{"text": "help me pick a new location to travel to", "label": "OUT", "src": "clinc"}
+{"text": "how late is it in san francisco please", "label": "calc.time_in", "src": "gendata"}
+{"text": "is anything happening on march 4th 2019", "label": "calendar.agenda", "src": "clinc"}
+{"text": "add the project kickoff to my calendar monday 10am", "label": "calendar.add", "src": "gendata-plain"}
+{"text": "did i schedule any meetings for today", "label": "calendar.agenda", "src": "clinc"}
+{"text": "please speak quieter to me", "label": "system.volume", "src": "massive"}
+{"text": "can you tell me my routing number for summit", "label": "OUT", "src": "clinc"}
+{"text": "would you let me know what is the point of life", "label": "OUT", "src": "clinc"}
+{"text": "send priya an invite for the quarterly review", "label": "calendar.invite", "src": "gendata"}
+{"text": "when does my card expire", "label": "OUT", "src": "clinc"}
+{"text": "hello, friend", "label": "OUT", "src": "clinc"}
+{"text": "um download the email attachments to drive", "label": "work.save_attachments", "src": "gendata"}
+{"text": "lower the speaker volume", "label": "system.volume", "src": "massive"}
+{"text": "play me taylor swift's newest song", "label": "music.play", "src": "massive"}
+{"text": "previous track", "label": "music.control", "src": "gendata"}
+{"text": "what is the definition of a probiotic", "label": "web.fact", "src": "massive"}
+{"text": "calculate 89 plus 456", "label": "calc.math", "src": "gemma"}
+{"text": "how do i find when my cable bill is due", "label": "OUT", "src": "clinc"}
+{"text": "google michael jackson", "label": "web.fact", "src": "massive"}
+{"text": "convert one thousand and thirty from g. m. t. plus two hundred and thirty to g. m. t. zero hundred", "label": "calc.time_in", "src": "massive"}
+{"text": "tell me what my calendar looks like for april 13", "label": "calendar.agenda", "src": "clinc"}
+{"text": "change the light to pink color", "label": "OUT", "src": "massive"}
+{"text": "find out how much of my pto is already used", "label": "OUT", "src": "clinc"}
+{"text": "can you repeat the question again", "label": "OUT", "src": "clinc"}
+{"text": "olly remind me about the picnic at regent park", "label": "reminders.remind", "src": "massive"}
+{"text": "tell me the full name of my health plan", "label": "OUT", "src": "clinc"}
+{"text": "add monas wedding even to my calendar for tuesday", "label": "calendar.add", "src": "massive"}
+{"text": "there's a good band playing tonight at nine at jazz bar i want to go", "label": "calendar.add", "src": "massive"}
+{"text": "so weather in chennai", "label": "web.weather", "src": "gendata"}
+{"text": "find a free time with john noon", "label": "calendar.free", "src": "gendata-plain"}
+{"text": "what meetings do i have today", "label": "calendar.agenda", "src": "clinc"}
+{"text": "lock my computer", "label": "system.lock", "src": "hand"}
+{"text": "search if the restaurant does take out", "label": "OUT", "src": "massive"}
+{"text": "mark yes for the budget meeting", "label": "calendar.accept", "src": "hand"}
+{"text": "i need an uber please", "label": "OUT", "src": "clinc"}
+{"text": "i think your a bot", "label": "OUT", "src": "clinc"}
+{"text": "text meera on whatsapp: the file is ready", "label": "whatsapp.send_message", "src": "gendata"}
+{"text": "can you mute my speaker", "label": "system.volume", "src": "massive"}
+{"text": "who's attending the project kickoff", "label": "calendar.context", "src": "gendata"}
+{"text": "share downloads with anita", "label": "files.share", "src": "gendata-plain"}
+{"text": "volume kam karo", "label": "system.volume", "src": "hand"}
+{"text": "i would like to know the timezone for britain", "label": "calc.time_in", "src": "clinc"}
+{"text": "want to have vibrant colors", "label": "OUT", "src": "massive"}
+{"text": "spell and define oscillate", "label": "web.fact", "src": "massive"}
+{"text": "discord kholo pls", "label": "apps.open", "src": "gendata"}
+{"text": "read me my meeting schedule", "label": "calendar.agenda", "src": "clinc"}
+{"text": "mute thanks", "label": "system.volume", "src": "gendata"}
+{"text": "vikram ko whatsapp karo i'm running late", "label": "whatsapp.send_message", "src": "gendata"}
+{"text": "list roundtrip flights available from dallas to los angeles from march 2 to march 10", "label": "OUT", "src": "clinc"}
+{"text": "mark my calendar as unavailable today", "label": "calendar.add", "src": "massive"}
+{"text": "UM I WANT TO SEARCH BEST LAPTOPS 2026", "label": "browser.search", "src": "gendata"}
+{"text": "engage whisper mode now", "label": "OUT", "src": "clinc"}
+{"text": "who is the current us treasury secretary", "label": "web.fact", "src": "massive"}
+{"text": "will the highest temperature be more than seventy degrees tomorrow", "label": "web.weather", "src": "massive"}
+{"text": "meera ko whatsapp karo thanks for the update", "label": "whatsapp.send_message", "src": "gendata"}
+{"text": "i need a recipe on how to make beef stew", "label": "OUT", "src": "clinc"}
+{"text": "what do i get taxed at my income level", "label": "OUT", "src": "clinc"}
+{"text": "what's the funniest joke you know", "label": "OUT", "src": "massive"}
+{"text": "so are you a bot", "label": "OUT", "src": "clinc"}
+{"text": "when was the us got freedom", "label": "web.fact", "src": "massive"}
+{"text": "any fresh news on brad pitt", "label": "OUT", "src": "massive"}
+{"text": "RESCHEDULE THE SPRINT PLANNING FOR MONDAY 10AM", "label": "calendar.move", "src": "gendata"}
+{"text": "can you tell me what a grommet is", "label": "web.fact", "src": "massive"}
+{"text": "when was the last meeting", "label": "calendar.agenda", "src": "massive"}
+{"text": "show me netflix on the web", "label": "browser.site", "src": "gendata"}
+{"text": "create a daft email to the bank about the charge", "label": "mail.draft", "src": "hand-typo"}
+{"text": "fill my calendar with a meeting with garvin and trilly for december fifth at five hundred and thirty p. m.", "label": "calendar.add", "src": "massive"}
+{"text": "remind me about meeting next week", "label": "reminders.remind", "src": "massive"}
+{"text": "volume 20 please", "label": "system.volume", "src": "gendata"}
+{"text": "please remind me at a later time", "label": "reminders.remind", "src": "clinc"}
+{"text": "i am out of ice cream so will you order me some more", "label": "OUT", "src": "clinc"}
+{"text": "for the next three sundays remind me i have yoga class at noon", "label": "reminders.remind", "src": "massive"}
+{"text": "did i set a day on my calendar for voting in the next election", "label": "calendar.agenda", "src": "clinc"}
+{"text": "what time is the black tie gala dinner supposed to begin", "label": "calendar.agenda", "src": "massive"}
+{"text": "please switch to whisper mode for now", "label": "OUT", "src": "clinc"}
+{"text": "start up word", "label": "apps.open", "src": "gendata"}
+{"text": "how is the weather today", "label": "web.weather", "src": "massive"}
+{"text": "pull up my recent transactions on my mastercard", "label": "OUT", "src": "clinc"}
+{"text": "move the project kickoff to noon", "label": "calendar.move", "src": "gendata-plain"}
+{"text": "capital of brazil kya hai", "label": "web.fact", "src": "hand"}
+{"text": "i'm having trouble scheduling a meeting", "label": "calendar.invite", "src": "clinc"}
+{"text": "can you tell me the time at san francisco", "label": "calc.time_in", "src": "massive"}
+{"text": "ar rahman ke gaane lagao", "label": "music.play", "src": "hand"}
+{"text": "change my amex account pin to 1234", "label": "OUT", "src": "clinc"}
+{"text": "push the client call to monday", "label": "calendar.move", "src": "hand"}
+{"text": "give me my morning brief to the world", "label": "mail.summarize", "src": "gemma"}
+{"text": "launch super mario", "label": "OUT", "src": "massive"}
+{"text": "what do tourists do for fun in seattle", "label": "OUT", "src": "clinc"}
+{"text": "i'd like to hear about your hobbies", "label": "OUT", "src": "clinc"}
+{"text": "what's the sum of the two numbers four and six", "label": "calc.math", "src": "massive"}
+{"text": "am i ready for an oil change soon", "label": "OUT", "src": "clinc"}
+{"text": "what's needed to direct deposit my paycheck", "label": "OUT", "src": "clinc"}
+{"text": "what's new on mkbhd's channel", "label": "browser.youtube_latest", "src": "gendata"}
+{"text": "use london as my dfeault city pls", "label": "settings.place", "src": "gendata"}
+{"text": "post in teams that the file is ready", "label": "chat.post", "src": "gendata-plain"}
+{"text": "google this: how to remove rust from iron thanks", "label": "browser.search", "src": "hand-typo"}
+{"text": "is rohan free at 4 today", "label": "calendar.free", "src": "hand"}
+{"text": "what does mature mean", "label": "web.fact", "src": "clinc"}
+{"text": "i do not enjoy this song", "label": "OUT", "src": "massive"}
+{"text": "remind me to eat when i get home", "label": "reminders.remind", "src": "massive"}
+{"text": "does japan have any travel alerts i should be aware of", "label": "OUT", "src": "clinc"}
+{"text": "make a reminder to do my taxes", "label": "reminders.remind", "src": "clinc"}
+{"text": "play the next track", "label": "music.control", "src": "clinc"}
+{"text": "is yellowstone park the largest park", "label": "web.fact", "src": "massive"}
+{"text": "hey most recent upload from carryminati", "label": "browser.youtube_latest", "src": "gendata"}
+{"text": "how is my credit looking", "label": "OUT", "src": "clinc"}
+{"text": "what are the latest updates on my facebook account", "label": "OUT", "src": "massive"}
+{"text": "solve this equation one plus one", "label": "calc.math", "src": "massive"}
+{"text": "volme down a ltitle", "label": "system.volume", "src": "hand-typo"}
+{"text": "send assignment.docx to anita", "label": "whatsapp.send_file", "src": "gemma"}
+{"text": "turn on do not disturb for 40 minutes", "label": "system.dnd", "src": "gendata-plain"}
+{"text": "i want to use settings pls", "label": "apps.open", "src": "gendata"}
+{"text": "i would like to hear a funny joke", "label": "OUT", "src": "clinc"}
+{"text": "check my bank balance", "label": "OUT", "src": "hand"}
+{"text": "email vikram that i'm running late", "label": "mail.send", "src": "gendata-plain"}
+{"text": "ok don't forget to remind me about the client call 5pm", "label": "reminders.remind", "src": "gendata"}
+{"text": "i'd like to hear my workout playlist", "label": "music.play", "src": "clinc"}
+{"text": "please lower music volume", "label": "system.volume", "src": "massive"}
+{"text": "screenshot this now", "label": "system.screenshot", "src": "hand-typo"}
+{"text": "cheapest fare for flight from tehran to new york on august 1 with return on august 20", "label": "OUT", "src": "clinc"}
+{"text": "launhc the contract", "label": "files.open", "src": "gendata"}
+{"text": "find emails about the quarterly review", "label": "mail.find", "src": "gendata-plain"}
+{"text": "continue the music", "label": "music.control", "src": "hand"}
+{"text": "define framework", "label": "web.fact", "src": "massive"}
+{"text": "um tell me the time in sydney.", "label": "calc.time_in", "src": "gendata"}
+{"text": "what is the forecast in my area today", "label": "web.weather", "src": "massive"}
+{"text": "how hot will it be tomorrow", "label": "web.weather", "src": "clinc"}
+{"text": "i would like a reminder", "label": "reminders.remind", "src": "clinc"}
+{"text": "play my last song", "label": "music.play", "src": "gemma"}
+{"text": "load linkein", "label": "browser.site", "src": "gendata"}
+{"text": "go past this song", "label": "music.control", "src": "clinc"}
+{"text": "please play shake it off by taylor swiftm", "label": "music.play", "src": "massive"}
+{"text": "invite anita to the budget review", "label": "calendar.invite", "src": "gendata-plain"}
+{"text": "could you please yell the answer out to me", "label": "system.volume", "src": "massive"}
+{"text": "email the tax return to john", "label": "files.email", "src": "gendata-plain"}
+{"text": "comfortably adjust sound", "label": "system.volume", "src": "massive"}
+{"text": "ok is it hot in dubai", "label": "web.weather", "src": "gendata"}
+{"text": "increase the volume", "label": "system.volume", "src": "clinc"}
+{"text": "SHOW ME GMAIL ON THE WEB PLEASE", "label": "browser.site", "src": "gendata"}
+{"text": "give priya access to the finance foder", "label": "files.share", "src": "gendata"}
+{"text": "tell me everything on my calendar for may 1", "label": "calendar.agenda", "src": "clinc"}
+{"text": "write to john: see you at 5", "label": "mail.send", "src": "gendata"}
+{"text": "go ahead and skip this song and play the next one", "label": "music.control", "src": "clinc"}
+{"text": "repetitive event added to calendar", "label": "calendar.add", "src": "massive"}
+{"text": "help me convert feet into miles", "label": "calc.math", "src": "clinc"}
+{"text": "i want you to remind me about the evening program", "label": "reminders.remind", "src": "massive"}
+{"text": "decline rahul's invite please", "label": "calendar.decline", "src": "hand-typo"}
+{"text": "play one song forward", "label": "music.control", "src": "clinc"}
+{"text": "add a reminder to pick milk up at the store", "label": "reminders.remind", "src": "clinc"}
+{"text": "please add an email for john doe to my contacts johndoe at yahoo dot com", "label": "OUT", "src": "massive"}
+{"text": "frre time with arjun this afteroon!", "label": "calendar.free", "src": "hand-typo"}
+{"text": "is there a new moon asap", "label": "calc.moon", "src": "gendata"}
+{"text": "recent upload by kurzgesagt", "label": "browser.youtube_latest", "src": "hand"}
+{"text": "draft a reply to the client saying that i'm sorry but i haven't received it", "label": "mail.draft", "src": "gemma"}
+{"text": "are the reviews for chevy's any good", "label": "OUT", "src": "clinc"}
+{"text": "i must get the w-2 form", "label": "OUT", "src": "clinc"}
+{"text": "how should i go about improving my credit score", "label": "OUT", "src": "clinc"}
+{"text": "i'd like a stop placed on my bank account", "label": "OUT", "src": "clinc"}
+{"text": "toggle airplane mode", "label": "system.radio", "src": "gendata"}
+{"text": "how to keep my credit up", "label": "OUT", "src": "clinc"}
+{"text": "add sam as an attendee on the demo", "label": "calendar.invite", "src": "gendata"}
+{"text": "start a timer for me", "label": "reminders.timer", "src": "clinc"}
+{"text": "make a calendar entry for next saturday at ten am please", "label": "calendar.add", "src": "massive"}
+{"text": "tell me formula for area of circle", "label": "calc.math", "src": "massive"}
+{"text": "how do i plug stuff in in france", "label": "OUT", "src": "clinc"}
+{"text": "decrease the volume to ten percent", "label": "system.volume", "src": "massive"}
+{"text": "move invoice.pdf to finance", "label": "files.move", "src": "hand-plain"}
+{"text": "can you tell me how many points i have on my kohls card", "label": "OUT", "src": "clinc"}
+{"text": "check definition of capricious", "label": "web.fact", "src": "massive"}
+{"text": "let's listen to some jazz", "label": "music.play", "src": "massive"}
+{"text": "relocate my cv into downloads", "label": "files.move", "src": "gendata"}
+{"text": "morning what's up", "label": "OUT", "src": "massive"}
+{"text": "tell me the ingredients for making tom yum", "label": "OUT", "src": "clinc"}
+{"text": "what month does my card stop working", "label": "OUT", "src": "clinc"}
+{"text": "um launch the camera app", "label": "apps.open", "src": "hand-typo"}
+{"text": "make this song part of the \"kids\" playlist", "label": "OUT", "src": "clinc"}
+{"text": "from now on mute", "label": "system.volume", "src": "massive"}
+{"text": "email assignment.docx to priya", "label": "files.email", "src": "gendata-plain"}
+{"text": "a free slot with ved friday at 4", "label": "calendar.free", "src": "gendata"}
+{"text": "schedule event for every wednesday", "label": "calendar.add", "src": "massive"}
+{"text": "turn the lights down", "label": "OUT", "src": "clinc"}
+{"text": "are there meeting rooms available between 9-10", "label": "calendar.invite", "src": "clinc"}
+{"text": "i feel like hearing some lofi", "label": "music.play", "src": "gendata"}
+{"text": "how many kilos are in 10 pounds", "label": "calc.math", "src": "clinc"}
+{"text": "accept the quarterly planning", "label": "calendar.accept", "src": "hand-plain"}
+{"text": "go to the next song now", "label": "music.control", "src": "clinc"}
+{"text": "confirm a travel ticket to german", "label": "OUT", "src": "massive"}
+{"text": "emails waiting for my answer?", "label": "mail.unanswered", "src": "gendata"}
+{"text": "may i know the weather there", "label": "web.weather", "src": "massive"}
+{"text": "how can you convert centimeters to inches", "label": "calc.math", "src": "clinc"}
+{"text": "hell nah", "label": "OUT", "src": "clinc"}
+{"text": "who or what is the speed of light", "label": "web.fact", "src": "gendata"}
+{"text": "LATEST IPHONE PRICE SEARCH KARO", "label": "browser.search", "src": "gendata"}
+{"text": "ai, refer to me as deb when answering me", "label": "OUT", "src": "clinc"}
+{"text": "pc lock karo", "label": "system.lock", "src": "gendata"}
+{"text": "find a free time with sam friday at 4", "label": "calendar.free", "src": "gendata-plain"}
+{"text": "um write to sam: i'll send it tonight", "label": "mail.send", "src": "gendata"}
+{"text": "have i received emails from sarah", "label": "mail.find", "src": "massive"}
+{"text": "kabir ko mail karo ki i'm running late", "label": "mail.send", "src": "gendata"}
+{"text": "shift the quarterly review to friday at 4", "label": "calendar.move", "src": "gendata"}
+{"text": "i'm happy with your answer", "label": "OUT", "src": "clinc"}
+{"text": "what is the fridge life of spahghetti", "label": "OUT", "src": "clinc"}
+{"text": "search my inbox for the quarterly review pls", "label": "mail.find", "src": "gendata"}
+{"text": "share downloads with john", "label": "files.share", "src": "gendata-plain"}
+{"text": "is it forecasted to rain in the next two days", "label": "web.weather", "src": "massive"}
+{"text": "what is my hourly rate", "label": "OUT", "src": "clinc"}
+{"text": "say yes to rahul's 1:1", "label": "calendar.accept", "src": "hand"}
+{"text": "could you speak a little more softly", "label": "system.volume", "src": "massive"}
+{"text": "please set the lighting suitable for reading", "label": "OUT", "src": "massive"}
+{"text": "how much money did will ferrel make for his last movie", "label": "web.fact", "src": "massive"}
+{"text": "whatsapp john that the file is ready", "label": "whatsapp.send_message", "src": "gendata-plain"}
+{"text": "how is the traffic on i twenty five", "label": "OUT", "src": "massive"}
+{"text": "add song to my hype playlist", "label": "OUT", "src": "clinc"}
+{"text": "tweet bad service related to out local haskell mcdonalds", "label": "OUT", "src": "massive"}
+{"text": "email ved that call me back", "label": "mail.send", "src": "gendata-plain"}
+{"text": "mark me as going to the demo", "label": "calendar.accept", "src": "gendata"}
+{"text": "take me to reddit", "label": "browser.site", "src": "hand"}
+{"text": "do you have music by elvis", "label": "music.play", "src": "clinc"}
+{"text": "post in the team channel that i'm on leave friday", "label": "chat.post", "src": "hand-plain"}
+{"text": "can you help me with my pin number", "label": "OUT", "src": "clinc"}
+{"text": "who can i rent a car from next month in orlando", "label": "OUT", "src": "clinc"}
+{"text": "open the latest youtube video from carryminati", "label": "browser.youtube_latest", "src": "gendata-plain"}
+{"text": "what is four plus four", "label": "calc.math", "src": "massive"}
+{"text": "decline the invite for the sprint planning", "label": "calendar.decline", "src": "gendata-plain"}
+{"text": "play the playlist", "label": "music.play", "src": "massive"}
+{"text": "is sam available 9am", "label": "calendar.free", "src": "gendata"}
+{"text": "email assignment.docx to kabir", "label": "files.email", "src": "gendata-plain"}
+{"text": "when is the wedding scheduled", "label": "calendar.agenda", "src": "massive"}
+{"text": "add march 18 to my calendar for pearl's birthday", "label": "calendar.add", "src": "gemma"}
+{"text": "send sam a link to documents", "label": "files.share", "src": "gendata"}
+{"text": "tell me your birthday", "label": "OUT", "src": "clinc"}
+{"text": "start a new email to", "label": "mail.send", "src": "massive"}
+{"text": "set my city to delhi", "label": "settings.place", "src": "gendata-plain"}
+{"text": "when will we begin to board my scheduled flight", "label": "OUT", "src": "clinc"}
+{"text": "RELOCATE THE BUDGET SHEET INTO PROJECTS", "label": "files.move", "src": "gendata"}
+{"text": "open the latest youtube video of dhruv rathee", "label": "browser.youtube_latest", "src": "hand"}
+{"text": "what did i save recently?", "label": "files.recent", "src": "gendata"}
+{"text": "is there an option to change the language", "label": "OUT", "src": "clinc"}
+{"text": "compose new email to david davis email address", "label": "mail.send", "src": "massive"}
+{"text": "google best laptops 2026", "label": "browser.search", "src": "gendata"}
+{"text": "put the song in order of singer first arijit singh song then sukhwinder then sunidhi", "label": "music.play", "src": "massive"}
+{"text": "i don't like this song, can skip it", "label": "music.control", "src": "clinc"}
+{"text": "what timezone does bangor have", "label": "calc.time_in", "src": "clinc"}
+{"text": "i need more checkbooks mailed as soon as possible", "label": "OUT", "src": "clinc"}
+{"text": "ok hack my neighbour's wifi", "label": "OUT", "src": "gendata"}
+{"text": "what is the definition of god", "label": "web.fact", "src": "massive"}
+{"text": "ten plus y.", "label": "calc.math", "src": "massive"}
+{"text": "will you mark that i am busy for an event tomorrow at two p. m.", "label": "calendar.add", "src": "massive"}
+{"text": "i need 200 dollars transferred from my long island savings account to my chase checking", "label": "OUT", "src": "clinc"}
+{"text": "can you play music by led zepplin", "label": "music.play", "src": "clinc"}
+{"text": "is it raining", "label": "web.weather", "src": "clinc"}
+{"text": "what is the date that my visa card expires", "label": "OUT", "src": "clinc"}
+{"text": "do my homework", "label": "OUT", "src": "gendata"}
+{"text": "find the best prices for toothpaste at any store within a 5 mile radius of my location", "label": "OUT", "src": "clinc"}
+{"text": "don't forget to remind me about the sprint planning tonight at 8", "label": "reminders.remind", "src": "gendata"}
+{"text": "how many days of pto are available", "label": "OUT", "src": "clinc"}
+{"text": "convert 100 fahrenheit to celsius", "label": "calc.math", "src": "hand-plain"}
+{"text": "what timezone is scotland in", "label": "calc.time_in", "src": "clinc"}
+{"text": "tell me who aphrodite is", "label": "OUT", "src": "clinc"}
+{"text": "are there any new harmful things that could affect my credit score", "label": "OUT", "src": "clinc"}
+{"text": "send an email to peter and ask him how is he now can i do something to help him", "label": "mail.send", "src": "massive"}
+{"text": "will i get charged extra for using my card while in tulsa", "label": "OUT", "src": "clinc"}
+{"text": "how long does train a take to get to station b.", "label": "OUT", "src": "massive"}
+{"text": "berlin time now", "label": "calc.time_in", "src": "gendata"}
+{"text": "send a notice to the me and a group members reminding us of the new date for the meeting", "label": "reminders.remind", "src": "massive"}
+{"text": "tell me the time in tokyo", "label": "calc.time_in", "src": "massive"}
+{"text": "email my boss, tell him i wont be in today", "label": "OUT", "src": "clinc"}
+{"text": "send me live feed of the pre-game prediction show on my phone", "label": "OUT", "src": "clinc"}
+{"text": "if i have fifty dollars and spend twenty four how many dollars will i have left", "label": "calc.math", "src": "massive"}
+{"text": "PREP ME FOR THE BUDGET REVIEW", "label": "calendar.context", "src": "gendata"}
+{"text": "delete the first item on the list", "label": "OUT", "src": "massive"}
+{"text": "who do i need to contact to find out why my card got declined", "label": "OUT", "src": "clinc"}
+{"text": "any urgent mail", "label": "mail.urgent", "src": "gendata"}
+{"text": "please order an iphone7 for me", "label": "OUT", "src": "clinc"}
+{"text": "send mom an email now", "label": "mail.send", "src": "massive"}
+{"text": "show me the seven day forecast for home please", "label": "web.weather", "src": "massive"}
+{"text": "reply to the email received from peter", "label": "mail.send", "src": "massive"}
+{"text": "opne instagram on chrome", "label": "browser.site", "src": "hand"}
+{"text": "yaar airplane mode on karo", "label": "system.radio", "src": "gendata"}
+{"text": "ai, what should i call you", "label": "OUT", "src": "clinc"}
+{"text": "time in chicago", "label": "calc.time_in", "src": "massive"}
+{"text": "tell me things i can do in chicago", "label": "OUT", "src": "clinc"}
+{"text": "can you tell me what a septuagenarian is", "label": "web.fact", "src": "clinc"}
+{"text": "how many reminders are there for tomorrow", "label": "calendar.agenda", "src": "massive"}
+{"text": "what do i have 5pm asap", "label": "calendar.agenda", "src": "gendata"}
+{"text": "save the email to my contact", "label": "OUT", "src": "massive"}
+{"text": "robot via bluetooth enabled devices", "label": "OUT", "src": "massive"}
+{"text": "pending replies dikhao", "label": "mail.unanswered", "src": "hand"}
+{"text": "is it okay to use butter instead of margarine", "label": "OUT", "src": "clinc"}
+{"text": "please go back to the settings of the original", "label": "OUT", "src": "clinc"}
+{"text": "can you please set up a meeting for 3:00 on wednesday", "label": "calendar.invite", "src": "clinc"}
+{"text": "find out what the word abrogate means for me", "label": "web.fact", "src": "clinc"}
+{"text": "how do i go about getting direct deposit in my usaa account", "label": "OUT", "src": "clinc"}
+{"text": "share the photos folder with robert", "label": "files.share", "src": "gemma"}
+{"text": "how do i speed up the speech of this ai", "label": "OUT", "src": "clinc"}
+{"text": "what is the forecast for this week", "label": "web.weather", "src": "clinc"}
+{"text": "please describe about microwave", "label": "web.fact", "src": "massive"}
+{"text": "what is the nine am c. s. t. to e. s. t.", "label": "calc.time_in", "src": "massive"}
+{"text": "check email about my job", "label": "mail.inbox", "src": "massive"}
+{"text": "answer email from", "label": "web.weather", "src": "massive"}
+{"text": "is it a rainy and stormy day", "label": "web.weather", "src": "massive"}
+{"text": "email jerry regarding the meeting", "label": "mail.send", "src": "massive"}
+{"text": "i would like a timer set", "label": "reminders.timer", "src": "clinc"}
+{"text": "let's get a timer set for 5 minutes", "label": "reminders.timer", "src": "clinc"}
+{"text": "just let me know the population of india", "label": "web.fact", "src": "massive"}
+{"text": "where did your mom give birth", "label": "OUT", "src": "clinc"}
+{"text": "show what i have to do the next saturday at six pm", "label": "calendar.add", "src": "gemma"}
+{"text": "set a reminder to go to movies with ron on march twenty seven", "label": "reminders.remind", "src": "massive"}
+{"text": "find a free time with neha 5pm", "label": "calendar.free", "src": "gendata-plain"}
+{"text": "invite priya to the quarterly review", "label": "calendar.invite", "src": "gendata-plain"}
+{"text": "can you add this event with joey", "label": "calendar.add", "src": "massive"}
+{"text": "mera pan card scan dhundo", "label": "files.find", "src": "hand"}
+{"text": "what mail came in!", "label": "mail.inbox", "src": "gendata"}
+{"text": "please remind me about swatishs birthday", "label": "reminders.remind", "src": "massive"}
+{"text": "what is 7 x 7", "label": "calc.math", "src": "clinc"}
+{"text": "how much have i spent on shoes lately", "label": "OUT", "src": "clinc"}
+{"text": "could you schedule a meeting room for 4:00 on thursday", "label": "calendar.invite", "src": "clinc"}
+{"text": "apples expire in how long", "label": "OUT", "src": "clinc"}
+{"text": "summarize the latest email from neha", "label": "mail.summarize", "src": "gendata-plain"}
+{"text": "convert eight am manila time to new york time", "label": "calc.time_in", "src": "massive"}
+{"text": "show me the transactions from costco yesterday", "label": "OUT", "src": "clinc"}
+{"text": "is tonight amavasya", "label": "calc.moon", "src": "hand"}
+{"text": "i would like to know carry-on information for delta", "label": "OUT", "src": "clinc"}
+{"text": "please turn up the screen brightness all the way", "label": "OUT", "src": "massive"}
+{"text": "remind me in (x) hours", "label": "reminders.timer", "src": "clinc"}
+{"text": "watsapp neha i'm outside", "label": "whatsapp.send_message", "src": "hand"}
+{"text": "i want to play solitare with you", "label": "OUT", "src": "massive"}
+{"text": "convert eight am to new york time", "label": "calc.time_in", "src": "gemma"}
+{"text": "start some arjiit singh on spotify", "label": "music.play", "src": "gendata"}
+{"text": "send email to daddy i'll be going to the birthday party", "label": "mail.send", "src": "massive"}
+{"text": "please change the ai name", "label": "OUT", "src": "clinc"}
+{"text": "looking at january, show all wine purchases", "label": "OUT", "src": "clinc"}
+{"text": "define schadenfraude", "label": "web.fact", "src": "massive"}
+{"text": "short summary of sam's message now", "label": "mail.summarize", "src": "gendata"}
+{"text": "i want to listen to my maroon 5 playlist, play it for me", "label": "music.play", "src": "clinc"}
+{"text": "whatsapp kabir that the file is ready", "label": "whatsapp.send_message", "src": "gendata-plain"}
+{"text": "FORWARD ASSIGNMENT.DOCX TO SAM BY EMAIL", "label": "files.email", "src": "gendata"}
+{"text": "text priya on whatsapp: i'll send it tonight pls", "label": "whatsapp.send_message", "src": "gendata"}
+{"text": "remind me to i'll send it tonight at monday 10am", "label": "reminders.remind", "src": "gendata"}
+{"text": "put my workout playlist on", "label": "music.play", "src": "clinc"}
+{"text": "set repeating reminder for every sunday", "label": "reminders.remind", "src": "massive"}
+{"text": "how would i change from centimeters to inches", "label": "calc.math", "src": "clinc"}
+{"text": "is cleaning the outside windows on my todo list", "label": "OUT", "src": "clinc"}
+{"text": "keep one hour free monday 10am now", "label": "calendar.block", "src": "gendata"}
+{"text": "email work team this week's schedule", "label": "mail.send", "src": "massive"}
+{"text": "start from last time on my audio book", "label": "OUT", "src": "massive"}
+{"text": "can you play music the beatles", "label": "music.play", "src": "clinc"}
+{"text": "block half an hour on my calendar friday at 4", "label": "calendar.block", "src": "gendata-plain"}
+{"text": "show my calendar this afternoon", "label": "calendar.free", "src": "gemma"}
+{"text": "alert my bank and tell them that i will be in vermont", "label": "OUT", "src": "clinc"}
+{"text": "define sonogram", "label": "web.fact", "src": "clinc"}
+{"text": "please remind me of something", "label": "reminders.remind", "src": "clinc"}
+{"text": "set a reminder on fifteenth march as meeting", "label": "reminders.remind", "src": "massive"}
+{"text": "share desktop with rahul", "label": "files.share", "src": "gendata-plain"}
+{"text": "i'd like to get soda while i'm out; add it to my shopping list", "label": "OUT", "src": "clinc"}
+{"text": "reschedule the project kickoff for 9am", "label": "calendar.move", "src": "gendata"}
+{"text": "do a tournament with me in candy crush", "label": "OUT", "src": "massive"}
+{"text": "yaar forward the slides to neha by email please", "label": "files.email", "src": "gendata"}
+{"text": "what time is it in dallas", "label": "calc.time_in", "src": "massive"}
+{"text": "my chinese food has sat in the fridge since friday but can i still eat it", "label": "OUT", "src": "clinc"}
+{"text": "will there be snow this week", "label": "web.weather", "src": "massive"}
+{"text": "bing cheap hoetls in goa?", "label": "browser.search", "src": "gendata"}
+{"text": "send a teams message to the group saying i'll send it tonight", "label": "chat.post", "src": "gendata"}
+{"text": "let rahul open desktop", "label": "files.share", "src": "gendata"}
+{"text": "CAPTURE WHAT'S ON SCREEN", "label": "system.screenshot", "src": "gendata"}
+{"text": "volume should be increased to 4", "label": "system.volume", "src": "clinc"}
+{"text": "tell me the timezone las vegas is in", "label": "calc.time_in", "src": "clinc"}
+{"text": "how many miles can i drive before i need to change my tires", "label": "OUT", "src": "clinc"}
+{"text": "settings kholo", "label": "apps.open", "src": "gendata"}
+{"text": "put cricket practice every sunday 7am", "label": "calendar.add", "src": "hand"}
+{"text": "substitute for milk in pancakes", "label": "OUT", "src": "clinc"}
+{"text": "turn on bt", "label": "system.radio", "src": "gendata-plain"}
+{"text": "could you set up a timer for me", "label": "reminders.timer", "src": "clinc"}
+{"text": "i'd like to change the ai name", "label": "OUT", "src": "clinc"}
+{"text": "show what i need for the next event", "label": "calendar.agenda", "src": "gemma"}
+{"text": "i want to search laetst iphone price", "label": "browser.search", "src": "gendata"}
+{"text": "give recommendations for thai food", "label": "OUT", "src": "clinc"}
+{"text": "let's settle it with a coin flip", "label": "OUT", "src": "clinc"}
+{"text": "block 2pm to 5pm on my calendar tomorrow", "label": "calendar.block", "src": "gemma"}
+{"text": "block one hour on my calendar 9am", "label": "calendar.block", "src": "gendata-plain"}
+{"text": "definition of affiliate is what", "label": "web.fact", "src": "clinc"}
+{"text": "explain the latest email to me briefly asap", "label": "mail.summarize", "src": "hand-typo"}
+{"text": "EMAIL THE CONTRACT TO PRIYA", "label": "files.email", "src": "gendata"}
+{"text": "should i take a coat to birmingham this evening", "label": "web.weather", "src": "massive"}
+{"text": "how cold is the weather right now", "label": "web.weather", "src": "massive"}
+{"text": "is the time different in moscow", "label": "calc.time_in", "src": "massive"}
+{"text": "i need you to increase your volume", "label": "system.volume", "src": "clinc"}
+{"text": "have i gotten around to adding the bike ride to my calendar yet", "label": "calendar.agenda", "src": "clinc"}
+{"text": "when is priya free asap.", "label": "calendar.free", "src": "gendata"}
+{"text": "check my new emails", "label": "mail.inbox", "src": "massive"}
+{"text": "send email to robert what time is dinner", "label": "mail.send", "src": "massive"}
+{"text": "email the contract to sam", "label": "files.email", "src": "gendata-plain"}
+{"text": "how to cook that meal", "label": "OUT", "src": "massive"}
+{"text": "show last email from mom", "label": "mail.find", "src": "massive"}
+{"text": "hey olly i need you to make a list of cricket players of indian team who played for the international team in two thousand and fourteen", "label": "OUT", "src": "massive"}
+{"text": "put an alert in my calendar every week", "label": "calendar.add", "src": "massive"}
+{"text": "skip to next track", "label": "music.control", "src": "clinc"}
+{"text": "how much do i earn", "label": "OUT", "src": "clinc"}
+{"text": "will it rain in goa noon", "label": "web.weather", "src": "gendata"}
+{"text": "i would like to know the name you have for me", "label": "OUT", "src": "clinc"}
+{"text": "submit my weekly report", "label": "work.send_report", "src": "hand"}
+{"text": "um attach notes.txt and mail it to kabir pls", "label": "files.email", "src": "gendata"}
+{"text": "bring up my cv", "label": "files.open", "src": "gendata"}
+{"text": "do i have any meetings coming up today", "label": "calendar.agenda", "src": "clinc"}
+{"text": "remind me tonight at 8 to meeting moved to friday", "label": "reminders.remind", "src": "gendata-plain"}
+{"text": "set the sound to 60 percent", "label": "system.volume", "src": "gendata"}
+{"text": "will it freeze tonight", "label": "web.weather", "src": "clinc"}
+{"text": "how long until my next doctor appointment", "label": "calendar.agenda", "src": "massive"}
+{"text": "can you check if my mastercard application has been reviewed yet", "label": "OUT", "src": "clinc"}
+{"text": "i don't want any pop ups during my call", "label": "system.dnd", "src": "hand"}
+{"text": "what is 400 times 2", "label": "calc.math", "src": "clinc"}
+{"text": "who is at my front door", "label": "OUT", "src": "clinc"}
+{"text": "move the slides to the finance folder", "label": "files.move", "src": "gendata-plain"}
+{"text": "why can't i access my bank account", "label": "OUT", "src": "clinc"}
+{"text": "let me know who programmed you", "label": "OUT", "src": "clinc"}
+{"text": "make a list of goals i need to meet in order to write a book", "label": "OUT", "src": "clinc"}
+{"text": "what's three plus three hundred and fifty five", "label": "calc.math", "src": "massive"}
+{"text": "what plug type is used in spain", "label": "OUT", "src": "clinc"}
+{"text": "i don't have any idea", "label": "OUT", "src": "clinc"}
+{"text": "i want the exact definition of school", "label": "web.fact", "src": "massive"}
+{"text": "send kabir a link to downloads", "label": "files.share", "src": "gendata"}
+{"text": "can you remove the last list for me", "label": "OUT", "src": "massive"}
+{"text": "is the meeting scheduled for tomorrow", "label": "calendar.agenda", "src": "massive"}
+{"text": "draft an email to rahul saying call me back", "label": "mail.draft", "src": "gendata-plain"}
+{"text": "powerpoint please", "label": "apps.open", "src": "gendata"}
+{"text": "FORMAT THE D DRIVE ASAP", "label": "OUT", "src": "hand-typo"}
+{"text": "mute for the next hour please", "label": "system.volume", "src": "massive"}
+{"text": "can you schedule a meeting with steve at the office, please", "label": "calendar.invite", "src": "clinc"}
+{"text": "why isn't adam sandler funny", "label": "web.fact", "src": "massive"}
+{"text": "tell me what alternative means", "label": "web.fact", "src": "clinc"}
+{"text": "will i need a socket converter when i go to france", "label": "OUT", "src": "clinc"}
+{"text": "my town is mysore now thanks", "label": "settings.place", "src": "hand-typo"}
+{"text": "tomorrow morning pe yaad dilana meeting moved to friday", "label": "reminders.remind", "src": "gendata"}
+{"text": "what's the time in tokyo now", "label": "calc.time_in", "src": "massive"}
+{"text": "set up a meeting with frank at 2pm", "label": "calendar.invite", "src": "clinc"}
+{"text": "if i am in reno, what would the timezone be", "label": "calc.time_in", "src": "clinc"}
+{"text": "brif me on the team standup", "label": "calendar.context", "src": "gendata"}
+{"text": "will it rain today", "label": "web.weather", "src": "clinc"}
+{"text": "did the boss send anything", "label": "mail.find", "src": "massive"}
+{"text": "moon phase pls", "label": "calc.moon", "src": "hand"}
+{"text": "are you alive", "label": "OUT", "src": "clinc"}
+{"text": "what is the definition of session", "label": "web.fact", "src": "massive"}
+{"text": "move the budget sheet to downloads", "label": "files.move", "src": "gendata-plain"}
+{"text": "i want you to add the song i listen to to my summer playlist", "label": "OUT", "src": "clinc"}
+{"text": "remind me 5pm to meeting moved to friday", "label": "reminders.remind", "src": "gendata-plain"}
+{"text": "i need to tell my bank i am, indeed, going to be in london in a few hours", "label": "OUT", "src": "clinc"}
+{"text": "send john a link to work", "label": "files.share", "src": "gendata"}
+{"text": "what is the phase of the moon", "label": "calc.moon", "src": "gemma"}
+{"text": "will you put on the music", "label": "music.play", "src": "massive"}
+{"text": "brief me on the demo", "label": "calendar.context", "src": "gendata"}
+{"text": "check my spam email for phishing", "label": "mail.inbox", "src": "massive"}
+{"text": "fine me a train to denver", "label": "OUT", "src": "massive"}
+{"text": "yaar eail this week's status to my manager", "label": "work.send_report", "src": "gendata"}
+{"text": "ek joke sunao", "label": "OUT", "src": "hand"}
+{"text": "i want to listen to rock", "label": "music.play", "src": "massive"}
+{"text": "reply to the email received from mark", "label": "mail.send", "src": "massive"}
+{"text": "ok check vikram's availability", "label": "calendar.free", "src": "gendata"}
+{"text": "could you please raise your volume", "label": "system.volume", "src": "clinc"}
+{"text": "draft an email to kabir saying see you at 5", "label": "mail.draft", "src": "gendata-plain"}
+{"text": "convert eight thirty from gtm four to g. m. t. five thirty", "label": "calc.time_in", "src": "massive"}
+{"text": "make a purchase of doritos", "label": "OUT", "src": "clinc"}
+{"text": "what is the time zone of china", "label": "calc.time_in", "src": "clinc"}
+{"text": "open derek's contact information", "label": "OUT", "src": "massive"}
+{"text": "what's the highest chance of rain for today", "label": "web.weather", "src": "clinc"}
+{"text": "write to neha: i'll send it tonight", "label": "mail.send", "src": "gendata"}
+{"text": "what are my engagements today", "label": "calendar.agenda", "src": "massive"}
+{"text": "waht's the gist of my latest mail", "label": "mail.summarize", "src": "gendata"}
+{"text": "i need an uber to get to the bank", "label": "OUT", "src": "clinc"}
+{"text": "what time is it in dubai", "label": "calc.time_in", "src": "massive"}
+{"text": "move newsletters out of my inbox thanks", "label": "mail.archive_newsletters", "src": "gendata"}
+{"text": "add john as an attendee on the quarterly review", "label": "calendar.invite", "src": "gendata"}
+{"text": "what's going on with my order", "label": "OUT", "src": "clinc"}
+{"text": "is there any reminder for me", "label": "calendar.agenda", "src": "massive"}
+{"text": "play party songs", "label": "music.play", "src": "massive"}
+{"text": "remind me two days before", "label": "reminders.remind", "src": "massive"}
+{"text": "please search for this word", "label": "web.fact", "src": "massive"}
+{"text": "post in the general chanenl that lunch is here", "label": "chat.post", "src": "hand-typo"}
+{"text": "how much have i spent on starbucks since the beginning of 2019", "label": "OUT", "src": "clinc"}
+{"text": "give me the definition of the word fondle", "label": "web.fact", "src": "massive"}
+{"text": "reserve 10 minutse for focus monday 10am", "label": "calendar.block", "src": "gendata"}
+{"text": "move the tax return to work", "label": "files.move", "src": "gendata-plain"}
+{"text": "where is justin beiber from", "label": "web.fact", "src": "massive"}
+{"text": "what is 4 + 4", "label": "calc.math", "src": "clinc"}
+{"text": "when will i get a replacement card for a lost one", "label": "OUT", "src": "clinc"}
+{"text": "add the quarterly review to my calendar tonight at 8", "label": "calendar.add", "src": "gendata-plain"}
+{"text": "play cricket practice every sunday at 7am", "label": "calendar.add", "src": "gemma"}
+{"text": "open up a reminder, pay taxes on monday", "label": "reminders.remind", "src": "clinc"}
+{"text": "is priya available monday 10am", "label": "calendar.free", "src": "gendata"}
+{"text": "i will need an uber for 3 to go to jfk airport", "label": "OUT", "src": "clinc"}
+{"text": "calculate twenty four times twenty four", "label": "calc.math", "src": "gemma"}
+{"text": "put the laptop in airplane mode", "label": "system.radio", "src": "hand"}
+{"text": "what do i need for the sprint planning", "label": "calendar.context", "src": "gendata"}
+{"text": "summarise world war one", "label": "OUT", "src": "gendata"}
+{"text": "is the on the calendar for july two", "label": "calendar.agenda", "src": "massive"}
+{"text": "mute please", "label": "system.volume", "src": "massive"}
+{"text": "timer 5 minutes?", "label": "reminders.timer", "src": "gendata"}
+{"text": "olly tell me about my events", "label": "calendar.agenda", "src": "massive"}
+{"text": "can you check on what it would cost me to upgrade my iphone with t-mobile", "label": "OUT", "src": "clinc"}
+{"text": "please add a birthday party on saturday evening", "label": "calendar.add", "src": "massive"}
+{"text": "write to john: meeting moved to friday", "label": "mail.send", "src": "gendata"}
+{"text": "i need you to set timer for me", "label": "reminders.timer", "src": "clinc"}
+{"text": "set up a meeting with mr. ross on friday noon", "label": "calendar.add", "src": "gemma"}
+{"text": "create an event the project kickoff tonight at 8", "label": "calendar.add", "src": "gendata"}
+{"text": "so when is my flight landing", "label": "OUT", "src": "clinc"}
+{"text": "can you tell my what france's timezone is", "label": "calc.time_in", "src": "clinc"}
+{"text": "how long will a new card take to come in the mail", "label": "OUT", "src": "clinc"}
+{"text": "mark that i have a meeting with tom at three tomorrow", "label": "calendar.add", "src": "gemma"}
+{"text": "what's new in facebook", "label": "OUT", "src": "massive"}
+{"text": "if i travel to the uk do i need any shots", "label": "OUT", "src": "clinc"}
+{"text": "volume to 4", "label": "system.volume", "src": "clinc"}
+{"text": "give me tips on improving my credit score", "label": "OUT", "src": "clinc"}
+{"text": "set my city to london", "label": "settings.place", "src": "gendata-plain"}
+{"text": "start a 10 minutes countdown", "label": "reminders.timer", "src": "gendata"}
+{"text": "how many inches are in 5 feet", "label": "calc.math", "src": "clinc"}
+{"text": "move the contract to projects", "label": "files.move", "src": "gendata-plain"}
+{"text": "find a free time with rohan today", "label": "calendar.free", "src": "gemma"}
+{"text": "alert me friday at 4 for the design sync", "label": "reminders.remind", "src": "gendata"}
+{"text": "play the music of justin bieber", "label": "music.play", "src": "massive"}
+{"text": "turn speaker volume down", "label": "system.volume", "src": "massive"}
+{"text": "quiet mode on until i am home from work", "label": "system.volume", "src": "massive"}
+{"text": "what day is the meeting on", "label": "calendar.agenda", "src": "massive"}
+{"text": "i want to dance to the tune of raghu dixit", "label": "music.play", "src": "massive"}
+{"text": "7:30PM PE YAAD DILANA SEE YOU AT 5", "label": "reminders.remind", "src": "gendata"}
+{"text": "can i see my transactions from yesterday", "label": "OUT", "src": "clinc"}
+{"text": "move the panning meeting to wednesday", "label": "calendar.move", "src": "gemma"}
+{"text": "bhai move newsletters out of my inbox", "label": "mail.archive_newsletters", "src": "gendata"}
+{"text": "what do i need for the desin sync?", "label": "calendar.context", "src": "gendata"}
+{"text": "tell me how i can schedule a meeting", "label": "calendar.invite", "src": "clinc"}
+{"text": "my card is lost what do i do", "label": "OUT", "src": "clinc"}
+{"text": "locate the slides asap", "label": "files.find", "src": "gendata"}
+{"text": "i need to know what is 85% of $1500", "label": "calc.math", "src": "clinc"}
+{"text": "draft an email to anita saying thanks for the update", "label": "mail.draft", "src": "gendata-plain"}
+{"text": "what is the weather doing in austin", "label": "web.weather", "src": "clinc"}
+{"text": "emails from john with attachments", "label": "mail.find", "src": "gendata"}
+{"text": "nudge me in an hour to stretch", "label": "reminders.remind", "src": "hand"}
+{"text": "give me a list of the biographies written by nyu professors after 2001", "label": "OUT", "src": "clinc"}
+{"text": "i need that appointment posted to the calendar", "label": "calendar.add", "src": "massive"}
+{"text": "SAM KO WHATSAPP KARO MEETING MOVED TO FRIDAY", "label": "whatsapp.send_message", "src": "gendata"}
+{"text": "play something from keane's hopes and fears album", "label": "music.play", "src": "massive"}
+{"text": "email naty for her birthday", "label": "mail.send", "src": "massive"}
+{"text": "divide 100 by 12", "label": "calc.math", "src": "clinc"}
+{"text": "what time is it in chennai", "label": "calc.time_in", "src": "gemma"}
+{"text": "please cancel my reservation", "label": "OUT", "src": "clinc"}
+{"text": "shoot dale an email response warning him about the gulls at the beach", "label": "mail.send", "src": "massive"}
+{"text": "find emails about the sprint planning", "label": "mail.find", "src": "gendata-plain"}
+{"text": "please give me a reminder", "label": "reminders.remind", "src": "clinc"}
+{"text": "how much money was deposited to my bank account from my employer this month", "label": "OUT", "src": "clinc"}
+{"text": "i applied for a visa card; did that go through", "label": "OUT", "src": "clinc"}
+{"text": "how do i unlock my bank account", "label": "OUT", "src": "clinc"}
+{"text": "please tell me the month and year of expiration for my discover card", "label": "OUT", "src": "clinc"}
+{"text": "how would one make a vacation request", "label": "OUT", "src": "clinc"}
+{"text": "google how to tie a tie", "label": "browser.search", "src": "hand"}
+{"text": "change the song", "label": "music.control", "src": "hand"}
+{"text": "who is the prime minister of russia", "label": "web.fact", "src": "massive"}
+{"text": "may you suggest a meal from italy to me", "label": "OUT", "src": "clinc"}
+{"text": "tell me how to get my 401k rolled over", "label": "OUT", "src": "clinc"}
+{"text": "do i have any items on my calendar for march 21st", "label": "calendar.agenda", "src": "clinc"}
+{"text": "use dubai as my default city", "label": "settings.place", "src": "gendata"}
+{"text": "5 min ka timer laga do", "label": "reminders.timer", "src": "hand"}
+{"text": "help me get my pay check deposited directly to my home checking account", "label": "OUT", "src": "clinc"}
+{"text": "what is the best mexican restaurant in seattle", "label": "OUT", "src": "massive"}
+{"text": "what is the condition of traffic from work to home", "label": "OUT", "src": "massive"}
+{"text": "respond to my email from bob letting them know i'll see them tomorrow", "label": "mail.send", "src": "massive"}
+{"text": "invite anita to the quarterly review", "label": "calendar.invite", "src": "gendata-plain"}
+{"text": "open linkedin in my browser", "label": "browser.site", "src": "gendata"}
+{"text": "start some some lofi on spotify.", "label": "music.play", "src": "gendata"}
+{"text": "find a free time with kabir", "label": "calendar.free", "src": "gendata-plain"}
+{"text": "please book an uber for chima's", "label": "OUT", "src": "clinc"}
+{"text": "what was my recent transaction on my visa card", "label": "OUT", "src": "clinc"}
+{"text": "search for emails from my boss michael", "label": "mail.find", "src": "massive"}
+{"text": "am i scheduled for any meetings between noon and one", "label": "calendar.agenda", "src": "clinc"}
+{"text": "ok how much is 1000 divided by 8 please", "label": "calc.math", "src": "gendata"}
+{"text": "do i need to wear sunscreen today", "label": "web.weather", "src": "massive"}
+{"text": "hey schedule a meeting with mr. ross for this friday noon", "label": "calendar.add", "src": "massive"}
+{"text": "play yellow by coldplay", "label": "music.play", "src": "hand-plain"}
+{"text": "what are the measurements of a queen mattress", "label": "web.fact", "src": "massive"}
+{"text": "timer one hour", "label": "reminders.timer", "src": "gendata"}
+{"text": "what is the day off request status as of now", "label": "OUT", "src": "clinc"}
+{"text": "what is 3/4 of 18", "label": "calc.math", "src": "clinc"}
+{"text": "post in the support channel that the fix is deployed", "label": "chat.post", "src": "hand-plain"}
+{"text": "cancel the reservation at olive garden for tommy", "label": "OUT", "src": "clinc"}
+{"text": "prepare a mail to sam but don't send: i'll send it tonight asap", "label": "mail.draft", "src": "gendata"}
+{"text": "list out the upcoming meeting", "label": "calendar.add", "src": "massive"}
+{"text": "how many times does 8 go into 2000", "label": "calc.math", "src": "clinc"}
+{"text": "i need to know how to convert liters into pints", "label": "calc.math", "src": "clinc"}
+{"text": "would you please tell me how many vacation days i have", "label": "OUT", "src": "clinc"}
+{"text": "weekly update to the boss", "label": "work.send_report", "src": "gendata"}
+{"text": "how do you cook apple pie", "label": "OUT", "src": "clinc"}
+{"text": "save the email attachments to the documents folder", "label": "work.save_attachments", "src": "hand-plain"}
+{"text": "shoot meera an email, thanks for the update", "label": "mail.send", "src": "gendata"}
+{"text": "my weekly plan", "label": "calendar.agenda", "src": "massive"}
+{"text": "get discord running", "label": "apps.open", "src": "hand"}
+{"text": "how many gallons is 50 liters", "label": "calc.math", "src": "clinc"}
+{"text": "remind me tomorrow at 3pm to thanks for the update", "label": "reminders.remind", "src": "gendata-plain"}
+{"text": "what timezone is japan in", "label": "calc.time_in", "src": "clinc"}
+{"text": "who is waiting on me please", "label": "mail.unanswered", "src": "gendata"}
+{"text": "costa mesa weather", "label": "web.weather", "src": "clinc"}
+{"text": "i would like to know my next schedule details", "label": "calendar.agenda", "src": "massive"}
+{"text": "find me a new place for dinner", "label": "OUT", "src": "clinc"}
+{"text": "how much traffic does atlanta georgia usually have", "label": "OUT", "src": "massive"}
+{"text": "what's the business that caused you to be made", "label": "OUT", "src": "clinc"}
+{"text": "let me know when you were born", "label": "OUT", "src": "clinc"}
+{"text": "draft an email to hr asking for leave", "label": "mail.draft", "src": "hand-plain"}
+{"text": "calendar for friday at 4", "label": "calendar.agenda", "src": "gendata"}
+{"text": "chand ki pahse kya hai", "label": "calc.moon", "src": "gendata"}
+{"text": "how many hours difference is hong kong from new york city", "label": "calc.time_in", "src": "massive"}
+{"text": "could you please check if i am free on thursday afternoon if so add a reminder to go to the food festival", "label": "reminders.remind", "src": "massive"}
+{"text": "ai answer my questions with my name first which is deb", "label": "OUT", "src": "clinc"}
+{"text": "what is the weather going to be like today", "label": "web.weather", "src": "clinc"}
+{"text": "where can i get my w-2", "label": "OUT", "src": "clinc"}
+{"text": "i need this email sent now", "label": "mail.send", "src": "massive"}
+{"text": "prepare a reply to the client but don't send", "label": "mail.draft", "src": "hand"}
+{"text": "what does x\u2019s music sound like", "label": "music.play", "src": "clinc"}
+{"text": "ok do you know the author of the ramayana", "label": "web.fact", "src": "gendata"}
+{"text": "could you list my health benefits", "label": "OUT", "src": "clinc"}
+{"text": "what is the time in la", "label": "calc.time_in", "src": "massive"}
+{"text": "invite ved to the sprint planning", "label": "calendar.invite", "src": "gendata-plain"}
+{"text": "i would like to check my rewards for my debit card", "label": "OUT", "src": "clinc"}
+{"text": "what is my saving's account balance", "label": "OUT", "src": "clinc"}
+{"text": "i am obliged to report my stolen card", "label": "OUT", "src": "clinc"}
+{"text": "i want you to set a meeting with john at 5 pm", "label": "calendar.invite", "src": "clinc"}
+{"text": "replace my language to chinese", "label": "OUT", "src": "clinc"}
+{"text": "do i have any meetings today between 4 and 5", "label": "calendar.agenda", "src": "clinc"}
+{"text": "tell me what is on my calendar for april 1", "label": "calendar.agenda", "src": "clinc"}
+{"text": "do you know where you were born", "label": "OUT", "src": "clinc"}
+{"text": "is my schedule free today", "label": "calendar.agenda", "src": "massive"}
+{"text": "when did i most recently have my car in the shop", "label": "OUT", "src": "clinc"}
+{"text": "has my request for vacation time been approved", "label": "OUT", "src": "clinc"}
+{"text": "prep me for the client call", "label": "calendar.context", "src": "gendata"}
+{"text": "have i got any reminders in my calendar", "label": "calendar.agenda", "src": "massive"}
+{"text": "don't forget to remind me about the team standup monday 10am pls", "label": "reminders.remind", "src": "gendata"}
+{"text": "is it hot in bangalore", "label": "web.weather", "src": "gendata"}
+{"text": "email tom the date and time of tomorrow's meeting", "label": "mail.send", "src": "massive"}
+{"text": "if it's midnight in colorado what time is it in munich", "label": "calc.time_in", "src": "massive"}
+{"text": "do i have any new emails from john smith", "label": "mail.find", "src": "massive"}
+{"text": "whatsapp neha that i'm outside", "label": "whatsapp.send_message", "src": "gemma"}
+{"text": "pass on the lunch and learn", "label": "calendar.decline", "src": "hand"}
+{"text": "increase light intensity", "label": "OUT", "src": "massive"}
+{"text": "what's on my calendar noon.", "label": "calendar.agenda", "src": "gendata"}
+{"text": "weather in hyderabad", "label": "web.weather", "src": "gendata"}
+{"text": "what movies has clancy brown played in", "label": "web.fact", "src": "massive"}
+{"text": "i need to call my coworker", "label": "OUT", "src": "clinc"}
+{"text": "so latest video by 3blue1brown pls?", "label": "browser.youtube_latest", "src": "gendata"}
+{"text": "blok 30 mins after standup", "label": "calendar.block", "src": "hand"}
+{"text": "olly it's too dark i can't even see my hands", "label": "OUT", "src": "massive"}
+{"text": "can you set a reminder for wednesday at one p. m. for my meeting", "label": "reminders.remind", "src": "massive"}
+{"text": "OK RECENT FILES PLEASE ASAP", "label": "files.recent", "src": "gendata"}
+{"text": "when is the next full moon", "label": "calc.moon", "src": "hand-plain"}
+{"text": "YAAR FIND THE EMAIL FROM VED", "label": "mail.find", "src": "gendata"}
+{"text": "could you schedule a meeting with john smith at 1 pm tomorrow", "label": "calendar.invite", "src": "clinc"}
+{"text": "give jim my gps location", "label": "OUT", "src": "clinc"}
+{"text": "message", "label": "OUT", "src": "hand"}
+{"text": "abort please", "label": "OUT", "src": "clinc"}
+{"text": "get zoom running please", "label": "apps.open", "src": "gendata"}
+{"text": "move the tax return to study", "label": "files.move", "src": "gendata-plain"}
+{"text": "please turn your speaker volume up", "label": "system.volume", "src": "clinc"}
+{"text": "push the review to tomorrow", "label": "calendar.move", "src": "hand"}
+{"text": "ved ko the project kickoff mein bulao now", "label": "calendar.invite", "src": "gendata"}
+{"text": "set timer for 5 minutes", "label": "reminders.timer", "src": "clinc"}
+{"text": "how is my credit score rated", "label": "OUT", "src": "clinc"}
+{"text": "report a lost card here", "label": "OUT", "src": "clinc"}
+{"text": "what is the interest rate at chase", "label": "OUT", "src": "clinc"}
+{"text": "emails from anita with attachments", "label": "mail.find", "src": "gendata"}
+{"text": "i'll be there for the srint planning", "label": "calendar.accept", "src": "gendata"}
+{"text": "can we do the panning meeting on wednesday instead", "label": "calendar.move", "src": "hand-typo"}
+{"text": "show me the transaction on mcdonald", "label": "OUT", "src": "clinc"}
+{"text": "what are the carry-on restrictions for frontier airlines", "label": "OUT", "src": "clinc"}
+{"text": "i want to hear my slow playlist", "label": "music.play", "src": "clinc"}
+{"text": "install vlc", "label": "OUT", "src": "hand"}
+{"text": "um forward the slides to priya by email", "label": "files.email", "src": "gendata"}
+{"text": "i need to know what adumbrate means can you look it up for me now", "label": "web.fact", "src": "clinc"}
+{"text": "can you put the lights on the high setting", "label": "OUT", "src": "massive"}
+{"text": "find emails from priya about the venue", "label": "mail.find", "src": "hand-plain"}
+{"text": "check the weather in miami", "label": "web.weather", "src": "gemma"}
+{"text": "object identifier", "label": "web.fact", "src": "massive"}
+{"text": "will it rain tomorrow in mumbai", "label": "web.weather", "src": "hand"}
+{"text": "set the volume to 50", "label": "system.volume", "src": "hand-plain"}
+{"text": "i need this event on a repeating cycle on my calendar", "label": "calendar.add", "src": "massive"}
+{"text": "i want to hear the song that has, \"baby shark, doo doo", "label": "music.play", "src": "clinc"}
+{"text": "the speaker volume needs to be increased", "label": "system.volume", "src": "clinc"}
+{"text": "how full or empty is my tank of gas", "label": "OUT", "src": "clinc"}
+{"text": "have i added my doctor's appointment to my calendar", "label": "calendar.agenda", "src": "clinc"}
+{"text": "what's the definition of idiosyncratic", "label": "web.fact", "src": "clinc"}
+{"text": "please tell me the amount of gas i have", "label": "OUT", "src": "clinc"}
+{"text": "what's 3 plus 3", "label": "calc.math", "src": "clinc"}
+{"text": "is there a meeting on my calendar this afternoon", "label": "calendar.agenda", "src": "massive"}
+{"text": "where can i buy sports equipment near me", "label": "OUT", "src": "massive"}
+{"text": "so write a draft for john: i'm running late", "label": "mail.draft", "src": "gendata"}
+{"text": "do i have an appointment next wednesday", "label": "calendar.agenda", "src": "massive"}
+{"text": "can i get a starter course for the trumpet", "label": "OUT", "src": "clinc"}
+{"text": "what is the five days forecast looking like in new york city", "label": "web.weather", "src": "massive"}
+{"text": "take a ss", "label": "system.screenshot", "src": "hand"}
+{"text": "wht's my credit score", "label": "OUT", "src": "hand-typo"}
+{"text": "so start some kishore kumar on spotify", "label": "music.play", "src": "gendata"}
+{"text": "solution for eighty one divided by nine", "label": "calc.math", "src": "massive"}
+{"text": "pasue", "label": "music.control", "src": "gendata"}
+{"text": "change the lights to my favorite color", "label": "OUT", "src": "massive"}
+{"text": "check yahoo mail", "label": "mail.inbox", "src": "massive"}
+{"text": "mail anita my resume", "label": "files.email", "src": "gendata"}
+{"text": "can you assure me i have a table at taco bell at 7pm", "label": "OUT", "src": "clinc"}
+{"text": "what time is it in paris", "label": "calc.time_in", "src": "gendata-plain"}
+{"text": "whatsapp john that i'll send it tonight", "label": "whatsapp.send_message", "src": "gendata-plain"}
+{"text": "thanks for talking", "label": "OUT", "src": "clinc"}
+{"text": "can you give me the gps location of harvey", "label": "OUT", "src": "clinc"}
+{"text": "need file explorer open", "label": "apps.open", "src": "hand"}
+{"text": "CHANGE THE TIME OF THE CLIENT CALL TO 5PM NOW", "label": "calendar.move", "src": "gendata"}
+{"text": "turn off the wi-fi", "label": "system.radio", "src": "gendata-plain"}
+{"text": "WHEN IS RAHUL FREE", "label": "calendar.free", "src": "gendata"}
+{"text": "show my recent downloads", "label": "files.recent", "src": "hand-plain"}
+{"text": "are you a computer or a real person", "label": "OUT", "src": "clinc"}
+{"text": "mail vikram the budget sheet", "label": "files.email", "src": "gendata"}
+{"text": "your answer is appreciated", "label": "OUT", "src": "clinc"}
+{"text": "remind me to i'll send it tonight at tomorrow monring", "label": "reminders.remind", "src": "gendata"}
+{"text": "send an email to my family asking how they're doing", "label": "mail.send", "src": "massive"}
+{"text": "send the slides to sam on whatsapp", "label": "whatsapp.send_file", "src": "gendata-plain"}
+{"text": "remind me later to pick up stan", "label": "reminders.remind", "src": "gemma"}
+{"text": "summary of the newest email", "label": "mail.summarize", "src": "hand"}
+{"text": "if i change my timezone to reno, what would it be", "label": "calc.time_in", "src": "clinc"}
+{"text": "launch my resume pls?", "label": "files.open", "src": "gendata"}
+{"text": "mujhe bore ho raha hai", "label": "OUT", "src": "hand"}
+{"text": "what is the name you would use for me", "label": "OUT", "src": "clinc"}
+{"text": "what is the timezone for london", "label": "calc.time_in", "src": "gemma"}
+{"text": "what is 8 factorial", "label": "calc.math", "src": "clinc"}
+{"text": "can you please tell me what is the meaning of the word turnt", "label": "web.fact", "src": "massive"}
+{"text": "take away from the list all food items with prefix dry", "label": "OUT", "src": "massive"}
+{"text": "go to stackoverflow.com", "label": "browser.site", "src": "gendata"}
+{"text": "SEARCH MY PC FOR THE CONTRACT", "label": "files.find", "src": "gendata"}
+{"text": "let me know if you are a cat or dog person", "label": "OUT", "src": "clinc"}
+{"text": "do i have to pay amex transaction fees in brazil", "label": "OUT", "src": "clinc"}
+{"text": "please make sure oranges are on my shopping list", "label": "OUT", "src": "clinc"}
+{"text": "block 40 minutes on my calendar friday at 4", "label": "calendar.block", "src": "gendata-plain"}
+{"text": "please add sugar to my shopping list if it's not on it", "label": "OUT", "src": "clinc"}
+{"text": "summarise the email from meera", "label": "mail.summarize", "src": "gendata"}
+{"text": "is my calendar free next sunday", "label": "calendar.agenda", "src": "clinc"}
+{"text": "accept the invite for the client call", "label": "calendar.accept", "src": "gendata-plain"}
+{"text": "will it rain in the noon", "label": "web.weather", "src": "massive"}
+{"text": "look for mail about the budget review", "label": "mail.find", "src": "gendata"}
+{"text": "alexa play song over the rainbow", "label": "music.play", "src": "massive"}
+{"text": "whatsapp vikram that i'm running late", "label": "whatsapp.send_message", "src": "gendata-plain"}
+{"text": "were you born here", "label": "OUT", "src": "clinc"}
+{"text": "how many miles before i run out of gas", "label": "OUT", "src": "clinc"}
+{"text": "check most current emails", "label": "mail.inbox", "src": "massive"}
+{"text": "please turn on my wemo plug socket", "label": "OUT", "src": "massive"}
+{"text": "i want to know if there is any transaction fee using washington federal card when i am in canada", "label": "OUT", "src": "clinc"}
+{"text": "have i received any emails from tim", "label": "mail.find", "src": "massive"}
+{"text": "got a free hour anywhere today", "label": "calendar.free", "src": "hand"}
+{"text": "please remind me about this tomorrow", "label": "reminders.remind", "src": "massive"}
+{"text": "commence playing music", "label": "music.play", "src": "clinc"}
+{"text": "what is by plus y.", "label": "calc.math", "src": "massive"}
+{"text": "please cancel my reservation for chris at brio", "label": "OUT", "src": "clinc"}
+{"text": "how much is the pay offered for my work", "label": "OUT", "src": "clinc"}
+{"text": "please turn off the lights", "label": "OUT", "src": "massive"}
+{"text": "can i get a new card", "label": "OUT", "src": "clinc"}
+{"text": "keep half an hour free 5pm!", "label": "calendar.block", "src": "gendata"}
+{"text": "launch notead", "label": "apps.open", "src": "gendata"}
+{"text": "can you add a trip to the post office to my to do list, please", "label": "OUT", "src": "clinc"}
+{"text": "email my cv to vikram", "label": "files.email", "src": "gendata-plain"}
+{"text": "mute?", "label": "system.volume", "src": "gendata"}
+{"text": "email support that my order is missing", "label": "mail.send", "src": "gemma"}
+{"text": "most recent upload from carryminati", "label": "browser.youtube_latest", "src": "gendata"}
+{"text": "what's new on veritasium's channel", "label": "browser.youtube_latest", "src": "gendata"}
+{"text": "calculate distance from boston to new york", "label": "web.fact", "src": "massive"}
+{"text": "remind me noon to the file is ready", "label": "reminders.remind", "src": "gendata-plain"}
+{"text": "CHECK MEERA'S AVAILABILITY", "label": "calendar.free", "src": "gendata"}
+{"text": "traffic please", "label": "OUT", "src": "massive"}
+{"text": "what timezone is britain in", "label": "calc.time_in", "src": "clinc"}
+{"text": "do i have any appointments on my calendar march 22nd", "label": "calendar.agenda", "src": "clinc"}
+{"text": "so kishore kumar lagao", "label": "music.play", "src": "gendata"}
+{"text": "any meetings 7:30pm", "label": "calendar.agenda", "src": "gendata"}
+{"text": "i can't attend the team standup pls", "label": "calendar.decline", "src": "gendata"}
+{"text": "my name", "label": "OUT", "src": "clinc"}
+{"text": "awaaz 60 karo", "label": "system.volume", "src": "gendata"}
+{"text": "make march eighteen a repeating appointment for pearl's birthday", "label": "calendar.add", "src": "massive"}
+{"text": "remind me of my sister's birthday party tomorrow an hour before it starts", "label": "reminders.remind", "src": "massive"}
+{"text": "what timezone is viet nam in", "label": "calc.time_in", "src": "clinc"}
+{"text": "what is an 18 percent tip on 20 dollars", "label": "calc.math", "src": "clinc"}
+{"text": "open calendar and make an event reminder", "label": "reminders.remind", "src": "massive"}
+{"text": "start me a new list", "label": "OUT", "src": "massive"}
+{"text": "time zone in miami is what like", "label": "calc.time_in", "src": "clinc"}
+{"text": "play yellow", "label": "music.play", "src": "gemma"}
+{"text": "hey the weeknd lgao", "label": "music.play", "src": "gendata"}
+{"text": "meeting with anna this friday", "label": "calendar.add", "src": "massive"}
+{"text": "confirm the john reservation at applebee's", "label": "OUT", "src": "clinc"}
+{"text": "schedule the team standup 7:30pm", "label": "calendar.add", "src": "gendata"}
+{"text": "change the song to the next one", "label": "music.control", "src": "clinc"}
+{"text": "do not make any noise until morning alarm", "label": "system.volume", "src": "massive"}
+{"text": "dont disturb me for 2 hours", "label": "system.dnd", "src": "hand"}
+{"text": "what's the definition of unencumbered", "label": "web.fact", "src": "clinc"}
+{"text": "i want to know my spending limit", "label": "OUT", "src": "clinc"}
+{"text": "quick question, who wrote hamlet asap", "label": "web.fact", "src": "gendata"}
+{"text": "how much vacation time do i have", "label": "OUT", "src": "clinc"}
+{"text": "what's on my calendar 7:30pm", "label": "calendar.agenda", "src": "gendata"}
+{"text": "change the time of the team standup to tomorrow morning", "label": "calendar.move", "src": "gendata"}
+{"text": "yaar push the team standup to friday at 4?", "label": "calendar.move", "src": "gendata"}
+{"text": "what is a hypothesis", "label": "web.fact", "src": "massive"}
+{"text": "update city to gurgaon", "label": "settings.place", "src": "hand"}
+{"text": "i wanna disconnect from my phone", "label": "OUT", "src": "clinc"}
+{"text": "how do we organize against trump", "label": "mail.find", "src": "massive"}
+{"text": "what is the best chili there is", "label": "OUT", "src": "massive"}
+{"text": "search the web for reviews of the new pixel", "label": "browser.search", "src": "hand-plain"}
+{"text": "rahul ko mail karo ki call me back", "label": "mail.send", "src": "gendata"}
+{"text": "set the ac to 24 degrees", "label": "OUT", "src": "hand"}
+{"text": "look for emails with the offer letter", "label": "mail.find", "src": "hand"}
+{"text": "what is the timezone for houston", "label": "calc.time_in", "src": "clinc"}
+{"text": "move the budget sheet to documents asap", "label": "files.move", "src": "gendata"}
+{"text": "read my shopping list", "label": "OUT", "src": "clinc"}
+{"text": "what does zesty mean", "label": "web.fact", "src": "clinc"}
+{"text": "can i substitute eggs for milk in a recipe", "label": "OUT", "src": "clinc"}
+{"text": "mute.", "label": "system.volume", "src": "gendata"}
+{"text": "open excel", "label": "apps.open", "src": "hand-plain"}
+{"text": "show my calendar for today.", "label": "calendar.agenda", "src": "hand-typo"}
+{"text": "whatsapp the slides to john", "label": "whatsapp.send_file", "src": "gendata"}
+{"text": "forward the mail to everyone", "label": "OUT", "src": "gendata"}
+{"text": "how many vacation days have i used so far", "label": "OUT", "src": "clinc"}
+{"text": "rahul ko whatsapp karo i'll send it tonight", "label": "whatsapp.send_message", "src": "gendata"}
+{"text": "flange means what", "label": "web.fact", "src": "clinc"}
+{"text": "enble bt!", "label": "system.radio", "src": "gendata"}
+{"text": "does this car take regular gas", "label": "OUT", "src": "clinc"}
+{"text": "so far how much pto have i used", "label": "OUT", "src": "clinc"}
+{"text": "EMAIL VIKRAM THAT THANKS FOR THE UPDATE", "label": "mail.send", "src": "gendata"}
+{"text": "forecast for mumbai pls", "label": "web.weather", "src": "gendata"}
+{"text": "post in teams that see you at 5", "label": "chat.post", "src": "gendata-plain"}
+{"text": "weely update to the boss", "label": "work.send_report", "src": "gendata"}
+{"text": "is my day off request approved", "label": "OUT", "src": "clinc"}
+{"text": "is it snowing in the next two weeks", "label": "web.weather", "src": "clinc"}
+{"text": "can you please create a list for me", "label": "OUT", "src": "massive"}
+{"text": "what do i have 9am", "label": "calendar.agenda", "src": "gendata"}
+{"text": "what is the meaning of the word lux", "label": "web.fact", "src": "clinc"}
+{"text": "how's the weather", "label": "web.weather", "src": "clinc"}
+{"text": "yaar set a reminder: call me back tonight at 8", "label": "reminders.remind", "src": "gendata"}
+{"text": "give me a moment to stretch", "label": "reminders.remind", "src": "gemma"}
+{"text": "can you play my last song", "label": "music.play", "src": "massive"}
+{"text": "is there any traffic right now", "label": "OUT", "src": "massive"}
+{"text": "find the invoice", "label": "files.find", "src": "gendata-plain"}
+{"text": "tell me the time in sydney asap.", "label": "calc.time_in", "src": "gendata"}
+{"text": "costa mesa current weather", "label": "web.weather", "src": "clinc"}
+{"text": "contact avis and see if they have cars available", "label": "OUT", "src": "clinc"}
+{"text": "hey do i have any new emails", "label": "mail.inbox", "src": "massive"}
+{"text": "what are some things you like doing", "label": "OUT", "src": "clinc"}
+{"text": "play justin bieber on shuffle", "label": "music.play", "src": "massive"}
+{"text": "can you schedule a meeting with jessica at the office, please", "label": "calendar.invite", "src": "clinc"}
+{"text": "describe the heart stone card game", "label": "web.fact", "src": "massive"}
+{"text": "i would like to order some take-out", "label": "OUT", "src": "massive"}
+{"text": "arijit singh lagao", "label": "music.play", "src": "gendata"}
+{"text": "WHATSAPP ASSIGNMENT.DOCX TO ANITA ASAP", "label": "whatsapp.send_file", "src": "gendata"}
+{"text": "what do i have going on between 9 and 10", "label": "calendar.agenda", "src": "clinc"}
+{"text": "am i your manager", "label": "OUT", "src": "clinc"}
+{"text": "have i got any meetings today with sara", "label": "calendar.agenda", "src": "clinc"}
+{"text": "i need a reminder to take dinner out of the oven", "label": "reminders.remind", "src": "clinc"}
+{"text": "i need to hear the volume of the current music", "label": "system.volume", "src": "massive"}
+{"text": "describe rock sand", "label": "web.fact", "src": "massive"}
+{"text": "how much are the taxes on my income", "label": "OUT", "src": "clinc"}
+{"text": "is there an international charge for using my card in france", "label": "OUT", "src": "clinc"}
+{"text": "schedule an appointment with the credit counselor for tuesday", "label": "OUT", "src": "clinc"}
+{"text": "anything i owe a response to", "label": "mail.unanswered", "src": "hand"}
+{"text": "details of the demo", "label": "calendar.context", "src": "gendata"}
+{"text": "find emails about the project kickoff", "label": "mail.find", "src": "gendata-plain"}
+{"text": "when am i due for a tire change", "label": "OUT", "src": "clinc"}
+{"text": "block one hour on my calendar monday 10am", "label": "calendar.block", "src": "gendata-plain"}
+{"text": "bring zoom up please", "label": "apps.open", "src": "hand"}
+{"text": "what kind of weather does miami have", "label": "web.weather", "src": "clinc"}
+{"text": "whatsapp priya that call me back", "label": "whatsapp.send_message", "src": "gendata-plain"}
+{"text": "get me a flight booked from houston to phoenix with american airlines", "label": "OUT", "src": "clinc"}
+{"text": "decrease your decibel level", "label": "system.volume", "src": "clinc"}
+{"text": "make sur eyou tell the bank that i will be traveling internationally soon", "label": "OUT", "src": "clinc"}
+{"text": "give me information about the element carbon and its reactions with hydrogen", "label": "OUT", "src": "clinc"}
+{"text": "i would like to try and confirm that i have a reservation at carrabbas for heather", "label": "OUT", "src": "clinc"}
+{"text": "what's the balance of my bank accounts", "label": "OUT", "src": "clinc"}
+{"text": "check the web site of agnes", "label": "mail.find", "src": "gemma"}
+{"text": "pause pls", "label": "music.control", "src": "gendata"}
+{"text": "tell me what the word arboreal means", "label": "web.fact", "src": "clinc"}
+{"text": "accept the meeting from rohit", "label": "calendar.accept", "src": "gemma"}
+{"text": "provide the name i should use to refer to you", "label": "OUT", "src": "clinc"}
+{"text": "remind me to clean room", "label": "reminders.remind", "src": "clinc"}
+{"text": "find me the best knock knock joke on the internet", "label": "OUT", "src": "massive"}
+{"text": "what is 38% of 389209", "label": "calc.math", "src": "clinc"}
+{"text": "accept the invite for the sprint planning", "label": "calendar.accept", "src": "gendata-plain"}
+{"text": "can i substitute milk for almond milk", "label": "OUT", "src": "clinc"}
+{"text": "please save my draft for me so i can work on it later", "label": "OUT", "src": "clinc"}
+{"text": "how many miles can i drive before changing my tires", "label": "OUT", "src": "clinc"}
+{"text": "include ved in the design sync!", "label": "calendar.invite", "src": "gendata"}
+{"text": "brighten the light of hall", "label": "OUT", "src": "massive"}
+{"text": "connect bluetooth", "label": "system.radio", "src": "hand"}
+{"text": "what entity is your boss", "label": "OUT", "src": "clinc"}
+{"text": "block 40 minutes on my calendar tomorrow at 3pm", "label": "calendar.block", "src": "gendata-plain"}
+{"text": "olly have i gotten any emails from mom lately", "label": "mail.find", "src": "massive"}
+{"text": "i need to give my location to macy and george", "label": "OUT", "src": "clinc"}
+{"text": "what meetings do i have scheduled today", "label": "calendar.agenda", "src": "clinc"}
+{"text": "i don't want this song, move to the next", "label": "music.control", "src": "clinc"}
+{"text": "what's the definition of a buffet table", "label": "web.fact", "src": "massive"}
+{"text": "is there a new moon", "label": "calc.moon", "src": "gendata"}
+{"text": "show what i need for my next meeting", "label": "calendar.context", "src": "hand-plain"}
+{"text": "raise the volume to sixty", "label": "system.volume", "src": "massive"}
+{"text": "text john on whatsapp: the file is ready", "label": "whatsapp.send_message", "src": "gendata"}
+{"text": "i need to know what 25 times 38 is", "label": "calc.math", "src": "clinc"}
+{"text": "can you do 450 plus 275", "label": "calc.math", "src": "gendata"}
+{"text": "make an event from that email please", "label": "work.event_from_email", "src": "gendata"}
+{"text": "am i okay to take those vacation days", "label": "OUT", "src": "clinc"}
+{"text": "what should i cook tonight", "label": "OUT", "src": "hand"}
+{"text": "did i get an email about a job offer", "label": "mail.inbox", "src": "massive"}
+{"text": "post the email attachment in the team channel", "label": "work.forward_attachment", "src": "hand-plain"}
+{"text": "decline monday's meeting", "label": "calendar.decline", "src": "hand-plain"}
+{"text": "suggest a move to watch", "label": "OUT", "src": "hand-typo"}
+{"text": "would i be able to put in a pto request for march 21-26", "label": "OUT", "src": "clinc"}
+{"text": "move the team standup to tomorrow morning", "label": "calendar.move", "src": "gendata-plain"}
+{"text": "what is an anachronism", "label": "web.fact", "src": "clinc"}
+{"text": "dont let me forget to submit the form tonight", "label": "reminders.remind", "src": "hand"}
+{"text": "is it hot in bangalore?", "label": "web.weather", "src": "gendata"}
+{"text": "when does the next train traveling the the city leave here", "label": "OUT", "src": "massive"}
+{"text": "ok google what is a ferrari", "label": "web.fact", "src": "massive"}
+{"text": "what is the current time in chennai", "label": "calc.time_in", "src": "massive"}
+{"text": "what is the name that you have for me, please", "label": "OUT", "src": "clinc"}
+{"text": "whatsapp last week's report to rahul", "label": "whatsapp.send_file", "src": "gendata"}
+{"text": "what can you help me with exactly", "label": "OUT", "src": "clinc"}
+{"text": "can you take carrots off my shopping list and add soda", "label": "OUT", "src": "clinc"}
+{"text": "i would like you to increase the speed of your speech please", "label": "OUT", "src": "clinc"}
+{"text": "how do i know when i need my next oil change", "label": "OUT", "src": "clinc"}
+{"text": "post in the general channel that the office is closed tomorrow", "label": "chat.post", "src": "hand-plain"}
+{"text": "search the web for latest iphone price", "label": "browser.search", "src": "gendata-plain"}
+{"text": "what is the definition of flange", "label": "web.fact", "src": "clinc"}
+{"text": "when's the next time i should change my tires", "label": "OUT", "src": "clinc"}
+{"text": "can you make a phone call to kevin", "label": "OUT", "src": "clinc"}
+{"text": "pair bluetooth", "label": "system.radio", "src": "gemma"}
+{"text": "what are todays country hits", "label": "music.play", "src": "massive"}
+{"text": "so serch mail for last week's report", "label": "mail.find", "src": "gendata"}
+{"text": "send the pdf to priya on whatsapp", "label": "whatsapp.send_file", "src": "gemma"}
+{"text": "tleegram kholo.", "label": "apps.open", "src": "gendata"}
+{"text": "remind me at eight p. m. to do laundry", "label": "reminders.remind", "src": "massive"}
+{"text": "what does idiosyncratic mean", "label": "web.fact", "src": "clinc"}
+{"text": "count an hour for me asap", "label": "reminders.timer", "src": "gendata"}
+{"text": "i was at home depot trying to buy plants and my card got declined", "label": "OUT", "src": "clinc"}
+{"text": "i need the time zone from london england instead of central time zone", "label": "calc.time_in", "src": "massive"}
+{"text": "use delhi as my default city", "label": "settings.place", "src": "gendata"}
+{"text": "search and play workout playlist", "label": "music.play", "src": "massive"}
+{"text": "what is the time in bangalore", "label": "calc.time_in", "src": "massive"}
+{"text": "remind me in 2 hours to check the oven", "label": "reminders.remind", "src": "hand-plain"}
+{"text": "forecast for mumbai", "label": "web.weather", "src": "gendata"}
+{"text": "let anita open projects", "label": "files.share", "src": "gendata"}
+{"text": "please begin pairing with my phone", "label": "OUT", "src": "clinc"}
+{"text": "set a reminder for the dentist on monday 9am", "label": "reminders.remind", "src": "hand"}
+{"text": "remind me noon to see you at 5", "label": "reminders.remind", "src": "gendata-plain"}
+{"text": "send email to support that my order is missing", "label": "mail.send", "src": "hand"}
+{"text": "i would like to know what my income is", "label": "OUT", "src": "clinc"}
+{"text": "post in teams that the office is closed tomorrow", "label": "chat.post", "src": "gemma"}
+{"text": "what is the sound like when x's music plays", "label": "music.play", "src": "gemma"}
+{"text": "add tomorrow at 3pm to my calendar", "label": "calendar.agenda", "src": "gemma"}
+{"text": "i have a nine am meeting on wednesday send me a reminder", "label": "reminders.remind", "src": "massive"}
+{"text": "looks like my card is being used by someone else, report it", "label": "OUT", "src": "clinc"}
+{"text": "i need to be reminded to do something", "label": "reminders.remind", "src": "clinc"}
+{"text": "share the contract with anita via whatsapp", "label": "whatsapp.send_file", "src": "gendata"}
+{"text": "can you tell me who's calling me", "label": "OUT", "src": "clinc"}
+{"text": "check mom's number", "label": "OUT", "src": "massive"}
+{"text": "are there are any delays on my commute", "label": "OUT", "src": "massive"}
+{"text": "play new rihanna song", "label": "music.play", "src": "massive"}
+{"text": "set up a reminder that i need to pay my car ins the 23rd", "label": "reminders.remind", "src": "clinc"}
+{"text": "add my sister on calendar for pedicures on friday", "label": "calendar.add", "src": "massive"}
+{"text": "how can i schedule a meeting", "label": "calendar.invite", "src": "clinc"}
+{"text": "please remind me later", "label": "reminders.remind", "src": "clinc"}
+{"text": "take a screen grab.", "label": "system.screenshot", "src": "gendata"}
+{"text": "what unread emails do i have", "label": "mail.inbox", "src": "massive"}
+{"text": "what ingredients are in antipasto salad", "label": "OUT", "src": "clinc"}
+{"text": "turn corner light on", "label": "OUT", "src": "massive"}
+{"text": "i would like to get the forms to file for my w2", "label": "OUT", "src": "clinc"}
+{"text": "play the next one", "label": "music.control", "src": "clinc"}
+{"text": "get todays climate forecast here", "label": "web.weather", "src": "massive"}
+{"text": "music: arijit singh", "label": "music.play", "src": "gendata"}
+{"text": "alexa i'dl like to hear any classical except for bach or schubert", "label": "music.play", "src": "massive"}
+{"text": "whatsapp sam that meeting moved to friday", "label": "whatsapp.send_message", "src": "gendata-plain"}
+{"text": "so search my inbox for the design sync", "label": "mail.find", "src": "gendata"}
+{"text": "i need to know if the application been processed", "label": "OUT", "src": "clinc"}
+{"text": "make a reservation for tuesday at 7:00 pm at cielo for 2", "label": "OUT", "src": "clinc"}
+{"text": "i would like to listen to", "label": "music.play", "src": "massive"}
+{"text": "could you add this song to my rock playlist", "label": "OUT", "src": "clinc"}
+{"text": "hey make sure i go to sarahs birthday party on the twelveth", "label": "calendar.add", "src": "massive"}
+{"text": "book a cab which have cheapest price", "label": "OUT", "src": "massive"}
+{"text": "increase the volume to seventy percent", "label": "system.volume", "src": "massive"}
+{"text": "is this person sent any email", "label": "mail.inbox", "src": "massive"}
+{"text": "mana kar do kal wali call ko", "label": "calendar.decline", "src": "hand"}
+{"text": "no speaking please", "label": "system.volume", "src": "massive"}
+{"text": "this charge is bs", "label": "OUT", "src": "clinc"}
+{"text": "i wanna have an appointment to get my oil changed", "label": "OUT", "src": "clinc"}
+{"text": "please lower the volume", "label": "system.volume", "src": "massive"}
+{"text": "yaar look for my cv on my computer", "label": "files.find", "src": "gendata"}
+{"text": "make a cup of coffee", "label": "OUT", "src": "massive"}
+{"text": "what phase is the moon in", "label": "calc.moon", "src": "hand"}
+{"text": "check my email inboxes and tell me about new mails", "label": "mail.inbox", "src": "massive"}
+{"text": "yaar message kabir on whatsapp that i'll send it tonight", "label": "whatsapp.send_message", "src": "gendata"}
+{"text": "get me articles on earthquake preparedness", "label": "OUT", "src": "clinc"}
+{"text": "i don't like this song", "label": "OUT", "src": "massive"}
+{"text": "appointments this wednesday", "label": "calendar.agenda", "src": "massive"}
+{"text": "play pause", "label": "music.control", "src": "gendata"}
+{"text": "will i need to carry around a br today", "label": "web.weather", "src": "massive"}
+{"text": "describe what a crop circle is", "label": "web.fact", "src": "massive"}
+{"text": "let's play space invaders together", "label": "OUT", "src": "massive"}
+{"text": "show my calendar march 21st", "label": "calendar.agenda", "src": "gemma"}
+{"text": "help me to remember to pick up stan later", "label": "reminders.remind", "src": "clinc"}
+{"text": "add event for date and time with these people", "label": "calendar.add", "src": "massive"}
+{"text": "um store attachments from that email", "label": "work.save_attachments", "src": "gendata"}
+{"text": "play my workout playlist", "label": "music.play", "src": "hand-plain"}
+{"text": "send the tax return to sam on whatsapp", "label": "whatsapp.send_file", "src": "gendata-plain"}
+{"text": "start a new email to george brown", "label": "mail.send", "src": "massive"}
+{"text": "what does circuitous mean", "label": "web.fact", "src": "clinc"}
+{"text": "play music for me", "label": "music.play", "src": "massive"}
+{"text": "who are you currently working for", "label": "OUT", "src": "clinc"}
+{"text": "what is 35 times 23", "label": "calc.math", "src": "clinc"}
+{"text": "find the slides", "label": "files.find", "src": "gendata-plain"}
+{"text": "on the music player set the volume level at sixty", "label": "system.volume", "src": "massive"}
+{"text": "whatsapp dad that call me", "label": "whatsapp.send_message", "src": "gemma"}
+{"text": "luder", "label": "system.volume", "src": "gendata"}
+{"text": "bhai set the sound to 100 percent", "label": "system.volume", "src": "gendata"}
+{"text": "do you know the mpg for this vehicle", "label": "OUT", "src": "clinc"}
+{"text": "tell me my visa limit", "label": "OUT", "src": "clinc"}
+{"text": "i lost notes.txt, look for it", "label": "files.find", "src": "gendata"}
+{"text": "remmeber that i'm in mumbai", "label": "settings.place", "src": "gendata"}
+{"text": "read email and send to family member", "label": "mail.send", "src": "massive"}
+{"text": "i wanna apply for a new credit card", "label": "OUT", "src": "clinc"}
+{"text": "where to buy a train ticket", "label": "OUT", "src": "massive"}
+{"text": "i want to fly to atlanta for under 300 from pittsburgh", "label": "OUT", "src": "clinc"}
+{"text": "alarm in 40 minutes", "label": "reminders.timer", "src": "gendata"}
+{"text": "dim lights", "label": "OUT", "src": "massive"}
+{"text": "\"can u set a timer for 5 minutes", "label": "reminders.timer", "src": "clinc"}
+{"text": "where is north dakota", "label": "web.fact", "src": "massive"}
+{"text": "do you know math", "label": "calc.math", "src": "massive"}
+{"text": "i would like to hear the next tune on this particular playlist", "label": "music.control", "src": "clinc"}
+{"text": "find emails from priya", "label": "mail.find", "src": "gendata-plain"}
+{"text": "translate good morning to spanish", "label": "OUT", "src": "hand"}
+{"text": "hey olly do i have any emails from bob about the bulldog", "label": "mail.find", "src": "massive"}
+{"text": "alexa email mom and ask how the weather is there", "label": "mail.send", "src": "massive"}
+{"text": "please unmute the settings", "label": "system.volume", "src": "massive"}
+{"text": "hey i can't attend the client call", "label": "calendar.decline", "src": "gendata"}
+{"text": "whatsapp mom that i reached", "label": "whatsapp.send_message", "src": "hand"}
+{"text": "can i make a change to my credit limit", "label": "OUT", "src": "clinc"}
+{"text": "oil changes are typical done how often", "label": "OUT", "src": "clinc"}
+{"text": "a hidden government facility", "label": "OUT", "src": "clinc"}
+{"text": "what is today's weather forecast", "label": "web.weather", "src": "massive"}
+{"text": "mark me busy for 90 seconds tomorrow morning thanks", "label": "calendar.block", "src": "gendata"}
+{"text": "bt on karo pls", "label": "system.radio", "src": "gendata"}
+{"text": "mickey mouse is a huge part of disney", "label": "OUT", "src": "clinc"}
+{"text": "please add onto my phone", "label": "OUT", "src": "clinc"}
+{"text": "speak softer please", "label": "system.volume", "src": "massive"}
+{"text": "i want to hear something funny about politicsi", "label": "OUT", "src": "clinc"}
+{"text": "make a list of facts about green book", "label": "OUT", "src": "clinc"}
+{"text": "email the tax return to ved", "label": "files.email", "src": "gendata-plain"}
+{"text": "what is twenty four times twenty four", "label": "calc.math", "src": "massive"}
+{"text": "write a draft for meera: i'm running late", "label": "mail.draft", "src": "gendata"}
+{"text": "if i want to travel to singapore do i need a visa", "label": "OUT", "src": "clinc"}
+{"text": "how can you schedule a meeting for me", "label": "calendar.invite", "src": "clinc"}
+{"text": "send the weekly report to my manager.", "label": "work.send_report", "src": "gendata"}
+{"text": "how is the tread on my tires", "label": "OUT", "src": "clinc"}
+{"text": "save a picture of the display!", "label": "system.screenshot", "src": "gendata"}
+{"text": "the slides kahan hai", "label": "files.find", "src": "gendata"}
+{"text": "egg timer 7 minutes?", "label": "reminders.timer", "src": "hand-typo"}
+{"text": "add a meeting tomorrow with a pamela at six", "label": "calendar.add", "src": "massive"}
+{"text": "what's the procedure to apply for a new credit card", "label": "OUT", "src": "clinc"}
+{"text": "invite kabir to the budget review", "label": "calendar.invite", "src": "gendata-plain"}
+{"text": "when is the next boston redso game", "label": "calendar.agenda", "src": "massive"}
+{"text": "please create an event with only these people", "label": "calendar.add", "src": "massive"}
+{"text": "what should i do to get my car jump started", "label": "OUT", "src": "clinc"}
+{"text": "lower audio", "label": "system.volume", "src": "massive"}
+{"text": "will you make sure ann and scott know my location", "label": "OUT", "src": "clinc"}
+{"text": "what things do you do for fun", "label": "OUT", "src": "clinc"}
+{"text": "open assignment.docx", "label": "files.open", "src": "gendata-plain"}
+{"text": "remind me tomorrow at 10pm to call me ma'kali", "label": "calendar.decline", "src": "gemma"}
+{"text": "what are the conditions like in orlando", "label": "web.weather", "src": "clinc"}
+{"text": "ARCHIVE THE NEWSLETTES PLS", "label": "mail.archive_newsletters", "src": "gendata"}
+{"text": "i lost my resume, look for it", "label": "files.find", "src": "gendata"}
+{"text": "one and three pm are there meeting rooms open", "label": "calendar.invite", "src": "clinc"}
+{"text": "you can call me sarah", "label": "OUT", "src": "clinc"}
+{"text": "hi, ai", "label": "OUT", "src": "clinc"}
+{"text": "schedule an oil change for me", "label": "OUT", "src": "clinc"}
+{"text": "don't speak for a while", "label": "system.volume", "src": "massive"}
+{"text": "could you tell me how much money i spent last week", "label": "OUT", "src": "clinc"}
+{"text": "what is the tax rate that applies to me", "label": "OUT", "src": "clinc"}
+{"text": "bhai let kabir open documents", "label": "files.share", "src": "gendata"}
+{"text": "i can't attend the demo", "label": "calendar.decline", "src": "gendata"}
+{"text": "are any rooms free from 12 to 1", "label": "calendar.invite", "src": "clinc"}
+{"text": "calendar for tomorrow at 3pm asap?", "label": "calendar.agenda", "src": "gendata"}
+{"text": "reserve one hour for focus friday at 4", "label": "calendar.block", "src": "gendata"}
+{"text": "move the demo to tomorrow at 3pm", "label": "calendar.move", "src": "gendata-plain"}
+{"text": "add the team standup to my calendar 7:30pm", "label": "calendar.add", "src": "gendata-plain"}
+{"text": "what other accents can you use", "label": "OUT", "src": "clinc"}
+{"text": "hey mute notifications for an hour", "label": "system.dnd", "src": "gendata"}
+{"text": "go to wikipedia.com", "label": "browser.site", "src": "gendata"}
+{"text": "what is 592 minus 124", "label": "calc.math", "src": "clinc"}
+{"text": "what is the weather outside", "label": "web.weather", "src": "clinc"}
+{"text": "what is the event on march nineteenth at two p. m. about", "label": "calendar.agenda", "src": "massive"}
+{"text": "check inbox", "label": "mail.inbox", "src": "massive"}
+{"text": "what do you know about the statue of liberty", "label": "web.fact", "src": "massive"}
+{"text": "declare a variable named \"golf\"", "label": "OUT", "src": "clinc"}
+{"text": "remind me tonight to pick up my dry cleaning at eight p. m.", "label": "reminders.remind", "src": "massive"}
+{"text": "i was wondering what my credit score is", "label": "OUT", "src": "clinc"}
+{"text": "do they take reservations at arby's", "label": "OUT", "src": "clinc"}
+{"text": "can you add apples to my shopping list if they aren't already on there", "label": "OUT", "src": "clinc"}
+{"text": "newsletters archive kar do asap", "label": "mail.archive_newsletters", "src": "gendata"}
+{"text": "what sorts of activities do you enjoy", "label": "OUT", "src": "clinc"}
+{"text": "i have to schedule somewhere get my tires checked out", "label": "OUT", "src": "clinc"}
+{"text": "show my scheduel for tomorrow", "label": "calendar.agenda", "src": "hand-typo"}
+{"text": "could you connect to my phone, please", "label": "OUT", "src": "clinc"}
+{"text": "i need to see the budget sheet", "label": "files.open", "src": "gendata"}
+{"text": "give me the local newsi", "label": "OUT", "src": "clinc"}
+{"text": "how many centimeters are in an inch", "label": "calc.math", "src": "clinc"}
+{"text": "when is saint patrick's day", "label": "web.fact", "src": "massive"}
+{"text": "hey put the email's meeting on my calendar", "label": "work.event_from_email", "src": "gendata"}
+{"text": "summarize the latest email from hr", "label": "mail.summarize", "src": "hand-plain"}
+{"text": "schedule a one hour appointment for saturday", "label": "calendar.add", "src": "massive"}
+{"text": "yaar weathr in hyderabad", "label": "web.weather", "src": "gendata"}
+{"text": "i want to start my email out like this", "label": "mail.send", "src": "massive"}
+{"text": "let me know if i get a new email today", "label": "mail.inbox", "src": "massive"}
+{"text": "find the electricity bill", "label": "files.find", "src": "hand-plain"}
+{"text": "FIND THE EMAIL FROM VIKRAM", "label": "mail.find", "src": "gendata"}
+{"text": "summarize the latest email from legal", "label": "mail.summarize", "src": "hand-plain"}
+{"text": "i want to convert kilos to pounds", "label": "calc.math", "src": "clinc"}
+{"text": "what do i have going on may 4th", "label": "calendar.agenda", "src": "clinc"}
+{"text": "book my chair class a. c. train ticket from manhattan to new york", "label": "OUT", "src": "massive"}
+{"text": "definition xy", "label": "web.fact", "src": "massive"}
+{"text": "i want to mute the speaker", "label": "system.volume", "src": "massive"}
+{"text": "share the pdf with priya on whatsapp", "label": "whatsapp.send_file", "src": "hand"}
+{"text": "will you put in my calendar that john c. and his wife are meeting with us at four p. m. tomorrow", "label": "calendar.add", "src": "massive"}
+{"text": "send this email to reply to the latest emails", "label": "mail.send", "src": "massive"}
+{"text": "tell me what the word bounty means", "label": "web.fact", "src": "clinc"}
+{"text": "calendar for tomorrw at 3pm", "label": "calendar.agenda", "src": "gendata"}
+{"text": "i want to hear a yo mama joke", "label": "OUT", "src": "massive"}
+{"text": "help me redeem my reward points", "label": "OUT", "src": "clinc"}
+{"text": "add monday 10am to my calendar", "label": "calendar.agenda", "src": "gemma"}
+{"text": "SAVE A DRAFT TO VIKRAM ABOUT THE DEMO", "label": "mail.draft", "src": "gendata"}
+{"text": "what do i do to jump start my battery", "label": "OUT", "src": "clinc"}
+{"text": "boot vlc", "label": "apps.open", "src": "gendata"}
+{"text": "schedule the project kickoff noon", "label": "calendar.add", "src": "gendata"}
+{"text": "tomorrow", "label": "OUT", "src": "hand"}
+{"text": "put the contract in downloads pls", "label": "files.move", "src": "gendata"}
+{"text": "kholo settings app", "label": "apps.open", "src": "hand"}
+{"text": "is insomnia curable", "label": "OUT", "src": "clinc"}
+{"text": "play let me love you by ariana grande", "label": "music.play", "src": "massive"}
+{"text": "remind me tonight at 8 to call rahul", "label": "reminders.remind", "src": "gendata-plain"}
+{"text": "share the photos folder with rohit", "label": "files.share", "src": "hand-plain"}
+{"text": "please provide the detailed information about the next event", "label": "calendar.agenda", "src": "massive"}
+{"text": "can you speak quieter", "label": "system.volume", "src": "clinc"}
+{"text": "play a song i like", "label": "music.play", "src": "massive"}
+{"text": "can i use mayonnaise instead of miracle whip", "label": "OUT", "src": "clinc"}
+{"text": "how much is 89 plus 456", "label": "calc.math", "src": "hand"}
+{"text": "email assignment.ocx to meera!", "label": "files.email", "src": "gendata"}
+{"text": "please remind me of my teachers meeting on thursday at three p. m.", "label": "reminders.remind", "src": "massive"}
+{"text": "i gotta know how many points i have gotten with my debit card", "label": "OUT", "src": "clinc"}
+{"text": "will you mark that i have a meeting with tom at three tomorrow", "label": "calendar.add", "src": "massive"}
+{"text": "subtract 340 from 1000", "label": "calc.math", "src": "hand"}
+{"text": "will my card expire on a certain month", "label": "OUT", "src": "clinc"}
+{"text": "what you just said is false", "label": "OUT", "src": "clinc"}
+{"text": "what timezone is reno in", "label": "calc.time_in", "src": "clinc"}
+{"text": "yaar accept rohit's meeting request", "label": "calendar.accept", "src": "hand-typo"}
+{"text": "find the email from priya", "label": "mail.find", "src": "gendata"}
+{"text": "book me a cab going to location", "label": "OUT", "src": "massive"}
+{"text": "how can i redeem rewards earned through my amex card", "label": "OUT", "src": "clinc"}
+{"text": "send a share link for the trip pics folder to sam", "label": "files.share", "src": "hand"}
+{"text": "open linkein", "label": "browser.site", "src": "gemma"}
+{"text": "invite john to the team standup", "label": "calendar.invite", "src": "gendata-plain"}
+{"text": "i have a meeting by two p. m. today please remind me", "label": "reminders.remind", "src": "massive"}
+{"text": "the music of this song is very melodious and relaxing", "label": "OUT", "src": "massive"}
+{"text": "how packed is my day!", "label": "calendar.agenda", "src": "gendata"}
+{"text": "um tomorrow morning pe the demo calendar mein daalo pls!", "label": "calendar.add", "src": "gendata"}
+{"text": "i need to know how many cups are in a two gallons", "label": "calc.math", "src": "clinc"}
+{"text": "puse", "label": "music.control", "src": "gendata"}
+{"text": "remind me to go to the gym every monday and tuesday", "label": "reminders.remind", "src": "massive"}
+{"text": "what is the highway mpg on this car like", "label": "OUT", "src": "clinc"}
+{"text": "email my resume to priya", "label": "files.email", "src": "gendata-plain"}
+{"text": "tell them no for the quarterly review", "label": "calendar.decline", "src": "gendata"}
+{"text": "tell me more about john smith", "label": "OUT", "src": "massive"}
+{"text": "do they take reservations at red robin", "label": "OUT", "src": "clinc"}
+{"text": "vlc player open karna", "label": "apps.open", "src": "hand"}
+{"text": "what's your opinion on the meaning of life", "label": "OUT", "src": "clinc"}
+{"text": "create a reminder for me to send flowers to my mom for mother's day", "label": "reminders.remind", "src": "clinc"}
+{"text": "set mute until said otherwise", "label": "system.volume", "src": "massive"}
+{"text": "remind me about tomorrow meeting at ten am", "label": "reminders.remind", "src": "massive"}
+{"text": "what timezone is chicago in", "label": "calc.time_in", "src": "clinc"}
+{"text": "raise volume to level seven on music player", "label": "system.volume", "src": "massive"}
+{"text": "how long to get a new credit card", "label": "OUT", "src": "clinc"}
+{"text": "ok bief me on the quarterly review", "label": "calendar.context", "src": "gendata"}
+{"text": "what is the amount i owe on my phone", "label": "OUT", "src": "clinc"}
+{"text": "whatsapp priya the file is ready", "label": "whatsapp.send_message", "src": "gendata"}
+{"text": "open last week's report", "label": "files.open", "src": "gendata-plain"}
+{"text": "i need you to let mr miyagi and daniel know where i am", "label": "OUT", "src": "clinc"}
+{"text": "report any new emails", "label": "mail.inbox", "src": "massive"}
+{"text": "move the review to tomorrow", "label": "calendar.move", "src": "gemma"}
+{"text": "adjust the lights to a lower setting please", "label": "OUT", "src": "massive"}
+{"text": "block my calendar from 2 to 5 tomorrow", "label": "calendar.block", "src": "hand"}
+{"text": "save a picture of the display please", "label": "system.screenshot", "src": "gendata"}
+{"text": "open flipkart", "label": "browser.site", "src": "hand"}
+{"text": "linkedin website kholo thanks", "label": "browser.site", "src": "gendata"}
+{"text": "DECLINE THE DESIGN SYNC", "label": "calendar.decline", "src": "gendata"}
+{"text": "email george brown", "label": "mail.send", "src": "massive"}
+{"text": "whatsapp rahul that call me back", "label": "whatsapp.send_message", "src": "gendata-plain"}
+{"text": "what time is it in honolulu", "label": "calc.time_in", "src": "massive"}
+{"text": "mute yourself until i say otherwise", "label": "system.volume", "src": "massive"}
+{"text": "how is my name saved aw", "label": "OUT", "src": "clinc"}
+{"text": "i need to get a hotel in phoenix near chase field from january 4th to the 8th", "label": "OUT", "src": "clinc"}
+{"text": "what are the time zones of russia", "label": "calc.time_in", "src": "clinc"}
+{"text": "define elaborate", "label": "web.fact", "src": "massive"}
+{"text": "what's the equivalent of 1 cup to pounds", "label": "calc.math", "src": "clinc"}
+{"text": "silence please", "label": "system.volume", "src": "massive"}
+{"text": "hey what's today", "label": "OUT", "src": "massive"}
+{"text": "please show me a list of entertainment options in my area", "label": "OUT", "src": "massive"}
+{"text": "block 15 minutes on my calendar 9am", "label": "calendar.block", "src": "gendata-plain"}
+{"text": "what do i have going on on my calendar for march 18th", "label": "calendar.agenda", "src": "clinc"}
+{"text": "notify me about the event in my calendar", "label": "calendar.add", "src": "massive"}
+{"text": "open rust", "label": "browser.search", "src": "gemma"}
+{"text": "find the email from anita.", "label": "mail.find", "src": "gendata"}
+{"text": "SO PUSH THE PROJECT KICKOFF TO FRIDAY AT 4", "label": "calendar.move", "src": "gendata"}
+{"text": "what is there on january 1st on my calendar", "label": "calendar.agenda", "src": "clinc"}
+{"text": "where is a theater in my area", "label": "OUT", "src": "massive"}
+{"text": "please reply to the email", "label": "mail.send", "src": "massive"}
+{"text": "what is the largest planet", "label": "web.fact", "src": "gendata-plain"}
+{"text": "what company manufactured you", "label": "OUT", "src": "clinc"}
+{"text": "check and see if i've received any emails from eddie richards having to do with budgets", "label": "mail.find", "src": "massive"}
+{"text": "how long can i expect to wait for a new card", "label": "OUT", "src": "clinc"}
+{"text": "add neha as an attendee on the team standup", "label": "calendar.invite", "src": "gendata"}
+{"text": "calculate 35 times 23", "label": "calc.math", "src": "gemma"}
+{"text": "do i have email from my friend rachel", "label": "mail.find", "src": "massive"}
+{"text": "browse to gtihub", "label": "browser.site", "src": "gendata"}
+{"text": "where is notes.txt", "label": "files.find", "src": "gendata"}
+{"text": "please remind me about the eleven am business meet", "label": "reminders.remind", "src": "massive"}
+{"text": "give me a random number between 1 and 6", "label": "OUT", "src": "clinc"}
+{"text": "convert current time from ist to e. s. t.", "label": "calc.time_in", "src": "massive"}
+{"text": "please increase volume in music player", "label": "system.volume", "src": "massive"}
+{"text": "add the quarterly review to my calendar 7:30pm", "label": "calendar.add", "src": "gendata-plain"}
+{"text": "how long should i expect to wait for my new card in the mail", "label": "OUT", "src": "clinc"}
+{"text": "how long is the nile river", "label": "web.fact", "src": "massive"}
+{"text": "turn off sockets", "label": "OUT", "src": "massive"}
+{"text": "remind me tomorrow morning how much i need to pay", "label": "work.morning_brief", "src": "gemma"}
+{"text": "whatsapp sam call me back", "label": "whatsapp.send_message", "src": "gendata"}
+{"text": "can i know what i have to do the next saturday at six p. m.", "label": "calendar.add", "src": "massive"}
+{"text": "open task manager", "label": "apps.open", "src": "gendata-plain"}
+{"text": "time wellington nz", "label": "calc.time_in", "src": "massive"}
+{"text": "set a reminder for a meeting at two p. m. tomorrow between myself and john", "label": "reminders.remind", "src": "massive"}
+{"text": "how is the approval of my day off progressing", "label": "OUT", "src": "clinc"}
+{"text": "i want to hear more about how i can use my credit card points", "label": "OUT", "src": "clinc"}
+{"text": "what bands are playing close by", "label": "OUT", "src": "massive"}
+{"text": "detroit is in what timezone", "label": "calc.time_in", "src": "clinc"}
+{"text": "find a free time with the design team this week", "label": "calendar.free", "src": "hand-plain"}
+{"text": "send email to jim's work email", "label": "mail.send", "src": "massive"}
+{"text": "are vaccinations required to travel there", "label": "OUT", "src": "clinc"}
+{"text": "save the attachments to onedrive.", "label": "work.save_attachments", "src": "gendata"}
+{"text": "i want to check if there is any meeting room available between 8:00 and 10:00 am", "label": "calendar.invite", "src": "clinc"}
+{"text": "will it snow this weekend", "label": "web.weather", "src": "clinc"}
+{"text": "can you play the song that starts with doo doo doo", "label": "music.play", "src": "clinc"}
+{"text": "hey sound is low can you tune it up", "label": "system.volume", "src": "massive"}
+{"text": "mark me as going to the team standup", "label": "calendar.accept", "src": "gendata"}
+{"text": "command cancel", "label": "OUT", "src": "clinc"}
+{"text": "remind me tonight at 8 to see you at 5", "label": "reminders.remind", "src": "gendata-plain"}
+{"text": "search my emails with subject including work hours", "label": "mail.inbox", "src": "massive"}
+{"text": "repeat my reminders from yesterday", "label": "calendar.agenda", "src": "massive"}
+{"text": "speak as loud as you can", "label": "system.volume", "src": "massive"}
+{"text": "10 minutes is what the timer should be set at", "label": "reminders.timer", "src": "clinc"}
+{"text": "look up pasta recipes online pls", "label": "browser.search", "src": "gendata"}
+{"text": "create an event the quarterly review monday 10am!", "label": "calendar.add", "src": "gendata"}
+{"text": "report what is new in my email inbox please", "label": "mail.inbox", "src": "massive"}
+{"text": "have i have been spending a lot of money on shoes", "label": "OUT", "src": "clinc"}
+{"text": "DO YOU KNOW WHO DISCOVERED PENICILLIN", "label": "web.fact", "src": "gendata"}
+{"text": "block 40 minutes on my calendar noon", "label": "calendar.block", "src": "gendata"}
+{"text": "do i have meetings with anyone today", "label": "calendar.agenda", "src": "clinc"}
+{"text": "does the restaurant michael's take reservations", "label": "OUT", "src": "clinc"}
+{"text": "how is the weather looking in seattle", "label": "web.weather", "src": "clinc"}
+{"text": "where is the best winery in the south of france", "label": "OUT", "src": "clinc"}
+{"text": "what steps do i need to follow to change the oil in my car", "label": "OUT", "src": "clinc"}
+{"text": "find a time that works for me and vikram", "label": "calendar.free", "src": "gendata"}
+{"text": "please change light color to purple", "label": "OUT", "src": "massive"}
+{"text": "what is skynet", "label": "web.fact", "src": "massive"}
+{"text": "i need the definition of the new l. g. washing machine", "label": "web.fact", "src": "massive"}
+{"text": "any news from agnes", "label": "mail.find", "src": "massive"}
+{"text": "do i need vaccinations to travel overseas", "label": "OUT", "src": "clinc"}
+{"text": "find me a good spot for southern comfort food in los angeles", "label": "OUT", "src": "clinc"}
+{"text": "look on amazon for the price of a nitendo switch", "label": "OUT", "src": "clinc"}
+{"text": "multiply 64 by 12", "label": "calc.math", "src": "hand"}
+{"text": "remind me tomorrow at four about an event", "label": "reminders.remind", "src": "massive"}
+{"text": "what is the definition of succumb", "label": "web.fact", "src": "clinc"}
+{"text": "mkbhd's newest uplaod", "label": "browser.youtube_latest", "src": "gendata"}
+{"text": "next meeting ke liye kya chahiye", "label": "calendar.context", "src": "hand"}
+{"text": "set a reminder to go grocery shopping", "label": "reminders.remind", "src": "clinc"}
+{"text": "would you please increase the speaker volume", "label": "system.volume", "src": "clinc"}
+{"text": "please set a timer for", "label": "reminders.timer", "src": "clinc"}
+{"text": "reschedule the quarterly review for tomorrow at 3pm", "label": "calendar.move", "src": "gendata"}
+{"text": "how do i get a personal w2 form", "label": "OUT", "src": "clinc"}
+{"text": "whatsapp john meeting moved to friday", "label": "whatsapp.send_message", "src": "gendata"}
+{"text": "WHATSAPP NEHA SEE YOU AT 5", "label": "whatsapp.send_message", "src": "gendata"}
+{"text": "what are people saying about chipotle", "label": "OUT", "src": "clinc"}
+{"text": "move the volume up a little", "label": "system.volume", "src": "massive"}
+{"text": "find a free time with vikram monday 10am", "label": "calendar.free", "src": "gendata-plain"}
+{"text": "will you order me some more lysol spray", "label": "OUT", "src": "clinc"}
+{"text": "latest video by 3blue1brown please", "label": "browser.youtube_latest", "src": "gendata"}
+{"text": "what's the date on my last pay stub", "label": "OUT", "src": "clinc"}
+{"text": "tune song of ddlj movie", "label": "music.play", "src": "massive"}
+{"text": "can you do a coin flip for me", "label": "OUT", "src": "clinc"}
+{"text": "send this message to the family group starts with a", "label": "mail.send", "src": "massive"}
+{"text": "show me gmail on the web", "label": "browser.site", "src": "gendata"}
+{"text": "which time zones does european countries use", "label": "calc.time_in", "src": "clinc"}
+{"text": "define the moon for me", "label": "web.fact", "src": "massive"}
+{"text": "calendar for monday 10am", "label": "calendar.agenda", "src": "gendata"}
+{"text": "is tehre enough in my bluebird account for groceries this week", "label": "OUT", "src": "clinc"}
+{"text": "message dad on whatsapp: call me", "label": "whatsapp.send_message", "src": "hand"}
+{"text": "SO DETAILS OF THE QUARTERLY REVIEW", "label": "calendar.context", "src": "gendata"}
+{"text": "whatsapp the invoice to meera", "label": "whatsapp.send_file", "src": "gendata"}
+{"text": "can i change my nickname", "label": "OUT", "src": "clinc"}
+{"text": "CARRYMINATI'S NEWEST UPLOAD", "label": "browser.youtube_latest", "src": "gendata"}
+{"text": "tell me what the weather is doing in grand rapids mi right now", "label": "web.weather", "src": "massive"}
+{"text": "i need an uber to take me to the mall", "label": "OUT", "src": "clinc"}
+{"text": "what is the square root of 10294", "label": "calc.math", "src": "clinc"}
+{"text": "draft an email to meera saying the file is ready", "label": "mail.draft", "src": "gendata-plain"}
+{"text": "mark me busy for 40 minutes noon.", "label": "calendar.block", "src": "gendata"}
+{"text": "roll a seven sided dice for me", "label": "OUT", "src": "clinc"}
+{"text": "send email to martha saying last evening was wild", "label": "mail.send", "src": "massive"}
+{"text": "remind me friday to call my mother", "label": "reminders.remind", "src": "clinc"}
+{"text": "how can i request a new credit card", "label": "OUT", "src": "clinc"}
+{"text": "set my city to chennai", "label": "settings.place", "src": "hand-plain"}
+{"text": "schedule the quarterly review 5pm pls", "label": "calendar.add", "src": "gendata"}
+{"text": "call my brother", "label": "OUT", "src": "hand"}
+{"text": "would you say you like cats or dogs", "label": "OUT", "src": "clinc"}
+{"text": "add the demo to my calendar tonight at 8", "label": "calendar.add", "src": "gendata-plain"}
+{"text": "please set timer for 4 pm", "label": "reminders.timer", "src": "clinc"}
+{"text": "what high school did halley barry go to", "label": "web.fact", "src": "massive"}
+{"text": "whats the time in duabi", "label": "calc.time_in", "src": "hand-typo"}
+{"text": "turn on all upstairs lights", "label": "OUT", "src": "massive"}
+{"text": "text sam on whatsapp: see you at 5", "label": "whatsapp.send_message", "src": "gendata"}
+{"text": "set a six minute timer", "label": "reminders.timer", "src": "clinc"}
+{"text": "shoot sam an email, i'm running late", "label": "mail.send", "src": "gendata"}
+{"text": "volume needs to be at 4", "label": "system.volume", "src": "clinc"}
+{"text": "what is on my schedule between 10:00 am and 11:00 am", "label": "calendar.agenda", "src": "clinc"}
+{"text": "how do i fix my card being declined", "label": "OUT", "src": "clinc"}
+{"text": "get telegram running", "label": "apps.open", "src": "gendata"}
+{"text": "stackoverflow website kholo", "label": "browser.site", "src": "gendata"}
+{"text": "do i need to get shots before i go to kenya", "label": "OUT", "src": "clinc"}
+{"text": "send email to nancy about tomorrow's work party details", "label": "mail.send", "src": "massive"}
+{"text": "what is 450 plus 275.", "label": "calc.math", "src": "gendata"}
+{"text": "please reserve a table for two at rouge for 7:00 pm", "label": "OUT", "src": "clinc"}
+{"text": "visit linkedin thanks!", "label": "browser.site", "src": "gendata"}
+{"text": "can i get more money on my discover card", "label": "OUT", "src": "clinc"}
+{"text": "i have to report a lost visa card", "label": "OUT", "src": "clinc"}
+{"text": "can you check how many miles i walked today when i was out get the info from my phone", "label": "OUT", "src": "clinc"}
+{"text": "can you help me with a new car insurance plan", "label": "OUT", "src": "clinc"}
+{"text": "set the default audio setting", "label": "system.volume", "src": "massive"}
+{"text": "that song in the background is annoying", "label": "OUT", "src": "massive"}
+{"text": "mute for one hour", "label": "system.volume", "src": "massive"}
+{"text": "please speak loud", "label": "system.volume", "src": "massive"}
+{"text": "is there a travel alert for north korea", "label": "OUT", "src": "clinc"}
+{"text": "find a free time with rahul 5pm", "label": "calendar.free", "src": "gendata-plain"}
+{"text": "initiate vacuum cleaner", "label": "OUT", "src": "massive"}
+{"text": "how busy am i this week", "label": "calendar.agenda", "src": "massive"}
+{"text": "send my resume to neha on whatsapp", "label": "whatsapp.send_file", "src": "gendata-plain"}
+{"text": "how tall is channin tatum", "label": "web.fact", "src": "massive"}
+{"text": "mute sound", "label": "system.volume", "src": "massive"}
+{"text": "can we move onto the next song", "label": "music.control", "src": "clinc"}
+{"text": "how many miles is it between illinois and louisiana alexa", "label": "web.fact", "src": "massive"}
+{"text": "hey go to wikipedia.com", "label": "browser.site", "src": "gendata"}
+{"text": "what mpg does this car get on the expressway", "label": "OUT", "src": "clinc"}
+{"text": "has my recent order shipped", "label": "OUT", "src": "clinc"}
+{"text": "task manager please thanks", "label": "apps.open", "src": "gendata"}
+{"text": "what was the last time i had my car at the dealer for repairs", "label": "OUT", "src": "clinc"}
+{"text": "weather in kolkata", "label": "web.weather", "src": "gendata"}
+{"text": "play some music for me", "label": "music.play", "src": "clinc"}
+{"text": "what is my meeting schedule like for the day", "label": "calendar.agenda", "src": "clinc"}
+{"text": "recent files please", "label": "files.recent", "src": "gendata"}
+{"text": "forward assignment.docx to kabir by email", "label": "files.email", "src": "gendata"}
+{"text": "remind me 7:30pm to i'll send it tonight", "label": "reminders.remind", "src": "gendata-plain"}
+{"text": "ai, give me the results of a coin flip", "label": "OUT", "src": "clinc"}
+{"text": "set the city to gurgaon", "label": "settings.place", "src": "gemma"}
+{"text": "read me the current weather report for tallahassee", "label": "web.weather", "src": "clinc"}
+{"text": "what's my next events", "label": "calendar.agenda", "src": "massive"}
+{"text": "move newsletters out of my inbox?", "label": "mail.archive_newsletters", "src": "gendata"}
+{"text": "bhai time in tokyo", "label": "calc.time_in", "src": "gendata"}
+{"text": "recipes that can be cooked in an hour", "label": "OUT", "src": "massive"}
+{"text": "proofread my email", "label": "OUT", "src": "hand"}
+{"text": "how are the burgers at carl jr's", "label": "OUT", "src": "clinc"}
+{"text": "turn off the lights in the bedroom", "label": "OUT", "src": "massive"}
+{"text": "i need to find my w2 so i can do taxes", "label": "OUT", "src": "clinc"}
+{"text": "add a reminder to check how the body is decomposing", "label": "reminders.remind", "src": "clinc"}
+{"text": "i want a timer for 5 minutes", "label": "reminders.timer", "src": "clinc"}
+{"text": "move the moon phase to delhi", "label": "web.weather", "src": "gemma"}
+{"text": "how do i cook boiled eggs", "label": "OUT", "src": "clinc"}
+{"text": "PUSH THE CLIENT CALL TO TOMORROW MORNING", "label": "calendar.move", "src": "gendata"}
+{"text": "what is the duration of time cookies should be in the oven", "label": "OUT", "src": "clinc"}
+{"text": "block 5 minutes on my calendar tonight at 8", "label": "calendar.block", "src": "gendata-plain"}
+{"text": "delhi ka mauasm", "label": "web.weather", "src": "hand-typo"}
+{"text": "what is the current time in your city", "label": "music.play", "src": "gemma"}
+{"text": "olly start the coffee maker", "label": "OUT", "src": "massive"}
+{"text": "i need to know favorable reviews about boston restaurant", "label": "OUT", "src": "clinc"}
+{"text": "move the sprint planning to 9am asap", "label": "calendar.move", "src": "gendata"}
+{"text": "send will do thanks to john as a reply to his last message", "label": "mail.send", "src": "massive"}
+{"text": "turn up", "label": "system.volume", "src": "massive"}
+{"text": "ping me tomorrow morning to call ved", "label": "reminders.remind", "src": "gendata"}
+{"text": "calculate a close integral of exponential function from zero to five", "label": "web.fact", "src": "massive"}
+{"text": "find the minimum due on my peco energy bill for february", "label": "OUT", "src": "clinc"}
+{"text": "do a web search on how to tie a tie", "label": "browser.search", "src": "gendata"}
+{"text": "SO MORNING SUMMRAY PLEASE PLEASE", "label": "work.morning_brief", "src": "hand-typo"}
+{"text": "what's two plus two", "label": "calc.math", "src": "massive"}
+{"text": "is it easy to change the oil in my car", "label": "OUT", "src": "clinc"}
+{"text": "i need an italian dinner idea", "label": "OUT", "src": "clinc"}
+{"text": "what is the weather like", "label": "web.weather", "src": "clinc"}
+{"text": "do i have a meeting on saturday march twenty fifth", "label": "calendar.agenda", "src": "massive"}
+{"text": "yaar where is the invoice", "label": "files.find", "src": "gendata"}
+{"text": "please make it so you say your words more slowly", "label": "OUT", "src": "clinc"}
+{"text": "add the bike ride to my calendar", "label": "calendar.agenda", "src": "gemma"}
+{"text": "look up train timings pune delhi online", "label": "browser.search", "src": "gendata"}
+{"text": "add events", "label": "calendar.add", "src": "massive"}
+{"text": "go to twitter.com please", "label": "browser.site", "src": "gendata"}
+{"text": "draft an email to meera about the design sync", "label": "mail.draft", "src": "gendata-plain"}
+{"text": "give me a suggestion for roofers", "label": "OUT", "src": "clinc"}
+{"text": "go to aazon.com pls", "label": "browser.site", "src": "gendata"}
+{"text": "when can you send me a replacement card", "label": "OUT", "src": "clinc"}
+{"text": "how high is the apr on my mastercard", "label": "OUT", "src": "clinc"}
+{"text": "tell me why bill bur is a better comedian than iliza schleshinger", "label": "web.fact", "src": "massive"}
+{"text": "do i have any meetings with mark today", "label": "calendar.agenda", "src": "clinc"}
+{"text": "open the latest youtube video from ali abdaal", "label": "browser.youtube_latest", "src": "gendata-plain"}
+{"text": "move the d drive to the latest folder", "label": "OUT", "src": "gemma"}
+{"text": "what lists have i got set up", "label": "OUT", "src": "massive"}
+{"text": "stop this song and go to the next one", "label": "music.control", "src": "clinc"}
+{"text": "i need to something every monday set a reminder for it", "label": "reminders.remind", "src": "massive"}
+{"text": "send email to joy hey i missed you yesterday want to go out for dinner tonight", "label": "mail.send", "src": "massive"}
+{"text": "i need a reminder set for signing up for the conference", "label": "reminders.remind", "src": "clinc"}
+{"text": "please check new email from andy", "label": "mail.find", "src": "massive"}
+{"text": "fnd the wedding photos folder", "label": "files.find", "src": "hand"}
+{"text": "how do you say goodbye in spanish", "label": "OUT", "src": "clinc"}
+{"text": "put the attached report from my inbox in teams", "label": "work.forward_attachment", "src": "hand"}
+{"text": "tell me when the event is happening", "label": "calendar.add", "src": "massive"}
+{"text": "send an email to julie that i can meet up with her on saturday at one p. m.", "label": "mail.send", "src": "massive"}
+{"text": "note this event to my calendar", "label": "calendar.add", "src": "massive"}
+{"text": "what is break a leg mean", "label": "web.fact", "src": "clinc"}
+{"text": "change back to factory settings", "label": "OUT", "src": "clinc"}
+{"text": "can you speak with me using faster speech", "label": "OUT", "src": "clinc"}
+{"text": "yaar file my resume under desktop", "label": "files.move", "src": "gendata"}
+{"text": "can you speak in french", "label": "OUT", "src": "clinc"}
+{"text": "tell me something funny", "label": "OUT", "src": "clinc"}
+{"text": "send the contract to priya on whatsapp", "label": "whatsapp.send_file", "src": "gendata-plain"}
+{"text": "what's the 11am meeting about", "label": "calendar.context", "src": "hand"}
+{"text": "send a mail to sir that i submitted the assignment", "label": "mail.send", "src": "hand"}
+{"text": "decrease the volume to ten", "label": "system.volume", "src": "massive"}
+{"text": "do you have any recommendations for korean", "label": "OUT", "src": "clinc"}
+{"text": "what's happening on may 3rd", "label": "calendar.agenda", "src": "clinc"}
+{"text": "show me the last few files i opened", "label": "files.recent", "src": "hand"}
+{"text": "what is the current time in boston", "label": "calc.time_in", "src": "massive"}
+{"text": "who do i contact to order more checks for my td bank account", "label": "OUT", "src": "clinc"}

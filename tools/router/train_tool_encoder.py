@@ -37,6 +37,8 @@ ap.add_argument("--seed", type=int, default=1)
 ap.add_argument("--threads", type=int, default=3)
 ap.add_argument("--score-heldout", action="store_true")
 ap.add_argument("--no-older", action="store_true", help="leave out tools/router/data/train.jsonl")
+ap.add_argument("--splits", default="", help="prefix of {train,val,test}.jsonl from build_encoder_data.py, "
+                "e.g. training/encoder: train rows are added; val picks the best epoch; test is scored at the end")
 a = ap.parse_args()
 torch.set_num_threads(a.threads)
 torch.manual_seed(a.seed)
@@ -101,6 +103,24 @@ if older.exists() and not a.no_older:
             train[r["text"]] = by_task[lab]
             added += 1
     print(f"{added} more requests from tools/router/data/train.jsonl", flush=True)
+val_rows, test_rows = [], []
+if a.splits:
+    def jl(sp):
+        return [(r["text"], r["label"]) for r in map(json.loads, open(f"{a.splits}_{sp}.jsonl", encoding="utf-8"))]
+    val_rows, test_rows = jl("val"), jl("test")
+    held = {t.lower() for t, _ in val_rows + test_rows}
+    for t in list(train):
+        if t.lower() in held:
+            del train[t]
+    zero = {t for t in zero if t.lower() not in held}
+    for t, lab in jl("train"):
+        if lab == OUT_CLASS:
+            if t not in train:
+                zero.add(t)
+        else:
+            train[t] = lab
+            zero.discard(t)
+    print(f"splits {a.splits}: val {len(val_rows)}, test {len(test_rows)}", flush=True)
 rows = [(t, s) for t, s in train.items()] + [(t, OUT_CLASS) for t in sorted(zero) if t not in train]
 classes = sorted(skills) + [OUT_CLASS]
 index = {c: i for i, c in enumerate(classes)}
@@ -153,6 +173,14 @@ opt = torch.optim.AdamW(
 )
 steps = a.epochs * (len(fit) // 32 + 1)
 sched = torch.optim.lr_scheduler.LinearLR(opt, 1.0, 0.05, steps)
+def accuracy(pairs):
+    model.eval()
+    with torch.no_grad():
+        pred = head(pooled([t for t, _ in pairs], False) * SCALE).argmax(1).tolist()
+    return sum(classes[p] == s for p, (_, s) in zip(pred, pairs)) / max(1, len(pairs))
+
+
+best = (-1.0, None)
 t0 = time.time()
 for ep in range(a.epochs):
     model.train()
@@ -167,8 +195,29 @@ for ep in range(a.epochs):
         opt.step()
         sched.step()
         total += loss.item()
-    print(f"epoch {ep + 1}/{a.epochs}  loss {total / (len(fit) / 32):.3f}  {time.time() - t0:.0f}s", flush=True)
+    msg = ""
+    if val_rows:
+        acc = accuracy(val_rows)
+        msg = f"  val {100 * acc:.1f}%"
+        if acc > best[0]:
+            best = (acc, ({k: v.clone() for k, v in model.state_dict().items()},
+                          {k: v.clone() for k, v in head.state_dict().items()}, ep + 1))
+    print(f"epoch {ep + 1}/{a.epochs}  loss {total / (len(fit) / 32):.3f}{msg}  {time.time() - t0:.0f}s", flush=True)
+if best[1]:
+    model.load_state_dict(best[1][0])
+    head.load_state_dict(best[1][1])
+    print(f"kept epoch {best[1][2]} (val {100 * best[0]:.1f}%)", flush=True)
 model.eval()
+if test_rows:
+    by = {}
+    with torch.no_grad():
+        pred = head(pooled([t for t, _ in test_rows], False) * SCALE).argmax(1).tolist()
+    for p, (_, s) in zip(pred, test_rows):
+        k = "OUT" if s == OUT_CLASS else "tool"
+        by.setdefault(k, [0, 0])
+        by[k][0] += classes[p] == s
+        by[k][1] += 1
+    print("test split (fp32): " + ", ".join(f"{k} {r}/{n} = {100 * r / n:.1f}%" for k, (r, n) in by.items()), flush=True)
 
 # One temperature, so that "0.8 sure" means about 80% right on messy requests. It is fitted on
 # the audit corpus, not on the training templates: those look far easier than real requests, and
