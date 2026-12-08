@@ -75,3 +75,20 @@ Rewrites are as good; declines drop (the model no longer knows what jitmo can't 
 
 **Combined** (old encoder on the user's words when it is sure; else Gemma JSON -> structured MiniLM): **204 right and sure**, 15 wrong runs, 23 declines. Best so far (encoder alone 174; plain rewrite 199).
 
+
+## Fine-tuned Gemma 3 270M as the rewriter (8 Dec)
+
+LoRA on `unsloth/gemma-3-270m-it`, 2 epochs on CPU (8 h), `training/rewrite_train.jsonl` (4,934 pairs: gendata templates with the same slot values on both sides, the hand-written examples, "none" for requests no tool covers). Q4_K_M, runtime inproc, `rewrite.py --tuned` (the training prompt, raw user text). Quick check after training: 58/60 exact on held-back training rows.
+
+| Held-out, old tool encoder after the rewrite | Right tool, sure | Wrong run | Declined right | p50 |
+|---|---|---|---|---|
+| Encoder alone | 174 | 11 | 17 | — |
+| Gemma 3n untuned, only when unsure | 199 | 14 | 27 | 0.7 s |
+| **270M tuned, only when unsure** | **196** | 17 | **28** | 0.46 s* |
+| 270M tuned, always | 189 | 19 | 31 | 0.46 s* |
+
+\* measured while the structured fine-tune was using 4 cores; alone it should be well under that.
+
+- The tuned 270M nearly matches the untuned Gemma 3n (8x the size) and declines better.
+- "Always" loses 7 sure-right against "only when unsure": the encoder alone is still better on the requests it is already sure about.
+- The structured 270M (JSON answers, for the structured MiniLM) is still training; results go below.
