@@ -147,3 +147,22 @@ Engine routing on held-out (225 tool / 37 decline):
 **The structured form loses.** Squeezing a request into `action what details` throws away words the encoder needs and makes it less sure (149 sure-right against 194 for the plain line). Out-of-scope requests get forced into an action ("cash my credit card points" -> "calculate my credit card points"), so OUT falls to 79% on the test split. Its one gain is 3 fewer wrong runs when gated.
 
 **Decision:** keep the plain pipeline, the new MiniLM (`models/tools-v2`) first and the tuned 270M rewriter only when it is unsure. The structured models stay in `models/tools-structured-v2` and `gemma-3-270m-structured-Q4_K_M.gguf` for reference.
+
+### Why the structured pipeline lost: the MiniLM, not Gemma
+
+Per held-out failure, which stage broke (225 tool cases):
+
+- The structured 270M picks the **right action in 206 / 225 (91.6%)**; 18 wrong actions, 1 "none".
+- The structured MiniLM then **doubts clean input**: 45 cases right but unsure ("check inbox" 0.71, "lock pc" 0.53, "do not disturb on" 0.13) and 13 wrong ("summarize email" -> mail.inbox).
+- Cause: it was trained on Gemma's answers labelled with the *true* skill, so every Gemma mistake taught it that a clean action string can mean another skill (noisy labels). Val was only 83.5% for the same reason: training was not good either.
+
+The action list maps 1:1 to skills, so the action needs no encoder at all:
+
+| Structured 270M on held-out | Right tool, sure | Wrong run | Declined right |
+|---|---|---|---|
+| Action -> skill lookup only | **206** | 19 | 25 |
+| **Lookup, run only if the plain MiniLM agrees (else ask)** | 188 | **2** | 25 |
+| Lookup + the plain MiniLM wins when it is sure | 199 | 9 | 21 |
+| (Plain pipeline, gated, for reference) | 202 | 14 | 27 |
+
+Two independent readers that must agree cut wrong runs from 14 to **2**; a disagreement becomes a question with the two candidates.
