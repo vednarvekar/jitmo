@@ -10,7 +10,7 @@ Training: training/structured_train.jsonl (answers to training requests, never h
 plus each skill's title and examples. 10% is kept back to set the confidence. --score rates the
 exported int8 model on a rewritten held-out file (structured text, right skill) once, at the end.
 """
-import argparse, glob, json, random, re, time
+import argparse, sys, glob, json, random, re, time
 from pathlib import Path
 
 import numpy as np
@@ -29,6 +29,8 @@ ap.add_argument("--epochs", type=int, default=6)
 ap.add_argument("--threads", type=int, default=2)
 ap.add_argument("--seed", type=int, default=1)
 ap.add_argument("--score", help="rewritten held-out corpus (input = structured text)")
+ap.add_argument("--gemma", help="training/encoder_structured_gemma.jsonl: Gemma's answers for every dataset row; "
+                "split by build_encoder_data.split_of (train / val / test); val sets the confidence and the best epoch")
 a = ap.parse_args()
 torch.set_num_threads(a.threads)
 torch.manual_seed(a.seed)
@@ -48,15 +50,35 @@ for f in sorted(glob.glob(str(ROOT / "skills" / "*.yaml"))):
 classes = sorted(skills) + [OUT]
 index = {c: i for i, c in enumerate(classes)}
 
+val_rows, test_rows = [], []
+if a.gemma:
+    sys.path.insert(0, str(ROOT / "training"))
+    from build_encoder_data import split_of
+    for l in open(a.gemma, encoding="utf-8"):
+        r = json.loads(l)
+        t = r["text"].strip().lower()
+        if not t or t == "none" or r["label"] not in index:
+            continue  # "none" is declined before the encoder; nothing to learn from it here
+        {"train": [], "val": val_rows, "test": test_rows}.get(split_of(r["from"]), []).append((t, r["label"]))
 rows = []
+if a.gemma:
+    for l in open(a.gemma, encoding="utf-8"):
+        r = json.loads(l)
+        t = r["text"].strip().lower()
+        if t and t != "none" and r["label"] in index and split_of(r["from"]) == "train":
+            rows.append((t, r["label"]))
+held = {t for t, _ in val_rows + test_rows}
 for l in open(a.data, encoding="utf-8"):
     r = json.loads(l)
     lab = r["label"] if r["label"] in index else None
-    if lab and r["text"].strip():
+    if lab and r["text"].strip() and r["text"].strip().lower() not in held:
         rows.append((r["text"].strip().lower(), lab))
 random.shuffle(rows)
-cut = max(1, len(rows) // 10)
-calib, fit = rows[:cut], rows[cut:]
+if a.gemma:
+    calib, fit = val_rows, rows
+else:
+    cut = max(1, len(rows) // 10)
+    calib, fit = rows[:cut], rows[cut:]
 fit += [(t.lower(), s) for s, ts in skills.items() for t in ts]
 random.shuffle(fit)
 print(f"{len(fit)} training rows, {len(calib)} kept back to set the confidence, {len(classes)} classes", flush=True)
@@ -81,6 +103,14 @@ opt = torch.optim.AdamW([{"params": model.parameters(), "lr": 5e-5}, {"params": 
                         weight_decay=0.01)
 steps = a.epochs * (len(fit) // 32 + 1)
 sched = torch.optim.lr_scheduler.LinearLR(opt, 1.0, 0.05, steps)
+def accuracy(pairs):
+    model.eval()
+    with torch.no_grad():
+        pred = head(pooled([t for t, _ in pairs], False) * SCALE).argmax(1).tolist()
+    return sum(classes[p] == y for p, (_, y) in zip(pred, pairs)) / max(1, len(pairs))
+
+
+best = (-1.0, None)
 t0 = time.time()
 for ep in range(a.epochs):
     model.train()
@@ -95,8 +125,23 @@ for ep in range(a.epochs):
         opt.step()
         sched.step()
         total += loss.item()
-    print(f"epoch {ep + 1}/{a.epochs}  loss {total / (len(fit) / 32):.3f}  {time.time() - t0:.0f}s", flush=True)
+    msg = ""
+    if a.gemma:
+        acc = accuracy(val_rows)
+        msg = f"  val {100 * acc:.1f}%"
+        if acc > best[0]:
+            best = (acc, ({k: v.clone() for k, v in model.state_dict().items()},
+                          {k: v.clone() for k, v in head.state_dict().items()}, ep + 1))
+    print(f"epoch {ep + 1}/{a.epochs}  loss {total / (len(fit) / 32):.3f}{msg}  {time.time() - t0:.0f}s", flush=True)
+if best[1]:
+    model.load_state_dict(best[1][0])
+    head.load_state_dict(best[1][1])
+    print(f"kept epoch {best[1][2]} (val {100 * best[0]:.1f}%)", flush=True)
 model.eval()
+if test_rows:
+    acc_t = accuracy([r for r in test_rows if r[1] != OUT])
+    acc_o = accuracy([r for r in test_rows if r[1] == OUT])
+    print(f"test split (fp32): tools {100 * acc_t:.1f}%, OUT {100 * acc_o:.1f}%  ({len(test_rows)} rows)", flush=True)
 
 with torch.no_grad():
     cal_logits = head(pooled([t for t, _ in calib], False) * SCALE)

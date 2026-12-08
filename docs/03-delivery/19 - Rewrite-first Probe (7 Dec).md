@@ -125,3 +125,25 @@ Engine routing on held-out (`jitmo-audit`, 225 tool / 37 decline cases):
 Best so far: new encoder with the tuned 270M rewriting only when the encoder is unsure, better than the untuned Gemma 3n (199 / 14 / 27) at a tenth of the size. The new model is in `models/tools-v2` (not yet the default `models/tools`).
 
 The structured 270M moved to Colab (`training/finetune_structured_colab.ipynb`, built by `make_structured_notebook.py`): 4 h left on CPU against ~15 min on a T4.
+
+## Structured 270M (Colab) + structured MiniLM on the same data (8 Dec)
+
+The structured 270M was trained on a Colab T4 (`finetune_structured_colab.ipynb`, same recipe, 4,263 rows), Q4_K_M: p50 **233 ms** a request. It answered every row of the encoder dataset (14,083, `gemma_rewrites.py --structured --all`); the structured MiniLM (`train_structured_encoder.py --gemma`) trained on those answers with the same hash split, 4 epochs.
+
+| | Plain MiniLM (on requests) | Structured MiniLM (on Gemma's JSON) |
+|---|---|---|
+| val | 95.2% | 83.5% |
+| test split, tools / OUT | 94.9% / 94.8% | 88.5% / 78.9% |
+
+Engine routing on held-out (225 tool / 37 decline):
+
+| Tuned 270M in front of the new MiniLM | Right tool, sure | Wrong run | Declined right |
+|---|---|---|---|
+| **Plain line, only when unsure** | **202** | 14 | 27 |
+| Plain line, always | 194 | 14 | 30 |
+| Structured, only when unsure | 194 | **11** | 25 |
+| Structured, always | 149 | 12 | 29 |
+
+**The structured form loses.** Squeezing a request into `action what details` throws away words the encoder needs and makes it less sure (149 sure-right against 194 for the plain line). Out-of-scope requests get forced into an action ("cash my credit card points" -> "calculate my credit card points"), so OUT falls to 79% on the test split. Its one gain is 3 fewer wrong runs when gated.
+
+**Decision:** keep the plain pipeline, the new MiniLM (`models/tools-v2`) first and the tuned 270M rewriter only when it is unsure. The structured models stay in `models/tools-structured-v2` and `gemma-3-270m-structured-Q4_K_M.gguf` for reference.
