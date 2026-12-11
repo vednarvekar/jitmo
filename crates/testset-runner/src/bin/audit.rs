@@ -5,7 +5,7 @@
 //!     [--worker target/release/jitmo-model-worker.exe] [--models models/tools] [--ner models/ner] \
 //!     [--rules-only] [--threads 4] [--only music.play,reminders.timer] [--kind typo] \
 //!     [--corpus testset/audit_corpus.txt] [--verbose] [--md out.md] [--strict] \
-//!     [--llm-model model.gguf [--llm-server llama-server.exe] [--llm-pick]
+//!     [--llm-model model.gguf [--llm-server llama-server.exe] [--llm-pick] [--interpret model-name]
 //!      [--llm-runtime http://127.0.0.1:8090 | --llm-runtime jitmo-runtime.exe] [--llm-runtime-config t.toml]]
 //! ```
 //!
@@ -63,6 +63,7 @@ fn go() -> Result<bool, String> {
     let mut llm_model: Option<PathBuf> = None;
     let mut llm_server: Option<PathBuf> = None;
     let mut llm_picks = false;
+    let mut interpret: Option<String> = None;
     let mut llm_runtime: Option<String> = None;
     let mut llm_runtime_config: Option<PathBuf> = None;
     let mut args = std::env::args().skip(1);
@@ -88,6 +89,7 @@ fn go() -> Result<bool, String> {
             "--llm-model" => llm_model = Some(val("--llm-model")?.into()),
             "--llm-server" => llm_server = Some(val("--llm-server")?.into()),
             "--llm-pick" => llm_picks = true,
+            "--interpret" => interpret = Some(val("--interpret")?),
             "--llm-runtime" => llm_runtime = Some(val("--llm-runtime")?),
             "--llm-runtime-config" => {
                 llm_runtime_config = Some(val("--llm-runtime-config")?.into())
@@ -175,7 +177,11 @@ fn go() -> Result<bool, String> {
         };
         c.model_file = llm_model;
         c.llama_server = llm_server;
-        Some(jitmo_llm::LocalLlm::new(c))
+        let l = jitmo_llm::LocalLlm::new(c);
+        Some(match &interpret {
+            Some(m) => l.with_interpreter(m.clone()),
+            None => l,
+        })
     } else {
         if llm_server.is_some() {
             return Err("--llm-server needs --llm-model or --llm-runtime".into());
@@ -186,6 +192,7 @@ fn go() -> Result<bool, String> {
         root: root.clone(),
         worker: launcher,
         threads,
+        interpret: interpret.is_some() && llm.is_some(),
         llm,
         llm_picks,
     };

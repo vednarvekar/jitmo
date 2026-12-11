@@ -166,3 +166,27 @@ The action list maps 1:1 to skills, so the action needs no encoder at all:
 | (Plain pipeline, gated, for reference) | 202 | 14 | 27 |
 
 Two independent readers that must agree cut wrong runs from 14 to **2**; a disagreement becomes a question with the two candidates.
+
+## The agreement rule in the real engine (11 Dec)
+
+`Flow::with_interpreter` (`crates/core/src/interpret.rs`), off by default; `jitmo-audit --interpret jitmo-interpreter`. The app does not turn it on yet. The structured 270M names an action; its skill runs when the tool encoder's best pick is the same, the user chooses when they differ, "none" declines. A keyword rule (`direct_skill`) stands unless both readers agree on another skill.
+
+Held-out through the engine, value model on (225 tool, 37 decline):
+
+| | Right tool, sure | Wrong tool | Out-of-scope request that ran | Declined right | Passed end to end |
+|---|---|---|---|---|---|
+| Old MiniLM | 180 | 16 | 4 | 14 | 175 / 262 |
+| New MiniLM | 184 | 15 | 6 | 17 | 180 |
+| Old MiniLM + rule | 192 | **4** | 5 | 18 | 176 |
+| **New MiniLM + rule** | **197** | 5 | 7 | 18 | **181** |
+
+- Wrong tools drop by two thirds. End-to-end passes barely move: 10 cases gained, 9 lost. Most losses are right routes that became a question ("push my 3pm to 4"), and two out-of-scope requests now get a question instead of a decline ("format my hard drive").
+- The rule does not help out-of-scope requests: 7 still ran, mostly general questions to web.fact.
+- About 0.3 s more per request in the audit.
+- **These numbers are optimistic.** "Both readers beat a keyword rule" was added after reading held-out failures, so held-out is no longer unseen for it. Check it on fresh requests before trusting the size of the gain.
+- The offline "2 wrong runs" above left out the engine's keyword rules.
+
+Two bugs found on the way:
+
+- **jitmo's request put the JSON keys in the wrong order** (`serde_json` sorts them): `details` before `what`, unlike training, so the model rambled and some answers were cut off. The engine now asks for the action only, under a grammar.
+- **jitmo-runtime could restore another request's prompt cache** (`engine.rs` `best_prefix`: an index read after an eviction). Rare: 1 clearly wrong answer in 786 requests before the fix, none after. The 8 Dec structured held-out answers are identical on the fixed runtime; the plain rewriter's were not rechecked.

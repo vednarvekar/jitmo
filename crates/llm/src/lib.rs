@@ -76,6 +76,8 @@ pub struct LocalLlm {
     in_flight: InFlight,
     /// Set when a call ends cancelled; read (and cleared) by [`Llm::take_cancelled`].
     cancelled: Arc<AtomicBool>,
+    /// The runtime's name for the interpreter model (doc 19), when there is one.
+    interpreter: Option<String>,
 }
 
 impl LocalLlm {
@@ -90,7 +92,14 @@ impl LocalLlm {
             priority: Priority::Interactive,
             in_flight: Arc::new(Mutex::new(HashMap::new())),
             cancelled: Arc::new(AtomicBool::new(false)),
+            interpreter: None,
         }
+    }
+
+    /// Also ask `model` (a `[[models]]` name on the same runtime) to interpret each request.
+    pub fn with_interpreter(mut self, model: impl Into<String>) -> LocalLlm {
+        self.interpreter = Some(model.into());
+        self
     }
 
     /// The same model, with the calls made through this handle sent at `priority`
@@ -515,11 +524,59 @@ Question: {question}"
     fn take_cancelled(&mut self) -> bool {
         self.cancelled.swap(false, Ordering::SeqCst)
     }
+
+    /// The interpreter's action. Routing needs nothing else, so the grammar ends the answer
+    /// after it: `{"action":"..."`, the first key of the answers it was trained on. (A JSON
+    /// schema will not do: `serde_json` sorts the keys, and asking for `details` before `what`
+    /// made the model ramble until its answer was cut off.)
+    fn interpret(&mut self, request: &str) -> Option<String> {
+        let model = self.interpreter.clone()?;
+        let body = json!({
+            "model": model,
+            "messages": [
+                { "role": "system", "content": jitmo_core::interpret::system() },
+                { "role": "user", "content": request }
+            ],
+            "temperature": 0,
+            "max_tokens": 24,
+            "cache_prompt": true,
+            "grammar": interpret_grammar(),
+        });
+        interpret_action(&self.post(body).ok()?)
+    }
+}
+
+/// GBNF for the start of the interpreter's answer: one of the known actions, or "none".
+fn interpret_grammar() -> String {
+    let names: Vec<String> = std::iter::once("none")
+        .chain(jitmo_core::interpret::ACTIONS.iter().map(|(a, _)| *a))
+        .map(|a| format!("\"{a}\""))
+        .collect();
+    format!(
+        r#"root ::= "{{\"action\":\"" ( {} ) "\"""#,
+        names.join(" | ")
+    )
+}
+
+/// The action in `{"action":"check inbox"` (the rest of the JSON is not asked for).
+fn interpret_action(answer: &str) -> Option<String> {
+    let rest = answer.trim().strip_prefix(r#"{"action":""#)?;
+    rest.split('"').next().map(str::to_string)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_interpreter_answers_one_known_action() {
+        let g = interpret_grammar();
+        assert!(g.starts_with(r#"root ::= "{\"action\":\"" ( "none" | "open app" | "#));
+        assert!(g.ends_with(r#""weekly report" ) "\"""#));
+        let a = interpret_action("{\"action\":\"check inbox\"");
+        assert_eq!(a.as_deref(), Some("check inbox"));
+        assert_eq!(interpret_action("check inbox"), None);
+    }
 
     fn tools() -> Vec<ToolBrief> {
         vec![

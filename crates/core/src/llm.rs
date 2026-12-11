@@ -73,4 +73,10 @@ pub trait Llm: Send {
     fn take_cancelled(&mut self) -> bool {
         false
     }
+
+    /// The interpreter's action for a request (see [`crate::interpret`]), or `None` when there
+    /// is no interpreter or it did not answer.
+    fn interpret(&mut self, _request: &str) -> Option<String> {
+        None
+    }
 }

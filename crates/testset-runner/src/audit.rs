@@ -607,6 +607,8 @@ pub struct Observed {
     pub score: f32,
     pub out_of_scope: f32,
     pub decision: String,
+    /// What the engine itself decided (after the interpreter, if any), e.g. "RUN:mail.inbox".
+    pub flow_route: String,
     pub spans: Vec<(String, String)>,
     pub prompts: Vec<Prompt>,
     pub calls: Vec<CallRec>,
@@ -651,8 +653,8 @@ impl Observed {
     /// One compact line of what happened.
     pub fn summary(&self) -> String {
         let mut parts = vec![format!(
-            "route={}@{:.2} oos={:.2} -> {}",
-            self.label, self.score, self.out_of_scope, self.decision
+            "route={}@{:.2} oos={:.2} -> {} flow={}",
+            self.label, self.score, self.out_of_scope, self.decision, self.flow_route
         )];
         for p in &self.prompts {
             parts.push(match p {
@@ -964,6 +966,8 @@ pub struct Config {
     pub llm: Option<jitmo_llm::LocalLlm>,
     /// With `llm`: may the model also pick tools when the router is unsure? (The app: off.)
     pub llm_picks: bool,
+    /// With `llm`: the interpreter reads each request and the encoder must agree (doc 19).
+    pub interpret: bool,
 }
 
 static NEXT: AtomicUsize = AtomicUsize::new(0);
@@ -1179,6 +1183,7 @@ pub struct Lane {
     diag: Router,
     llm: Option<jitmo_llm::LocalLlm>,
     llm_picks: bool,
+    interpret: bool,
 }
 
 impl Lane {
@@ -1190,7 +1195,14 @@ impl Lane {
             diag,
             llm: None,
             llm_picks: true,
+            interpret: false,
         }
+    }
+
+    /// The interpreter reads each request (needs `with_llm`).
+    pub fn with_interpret(mut self, on: bool) -> Self {
+        self.interpret = on;
+        self
     }
 
     /// The same lane with a language model behind the engine.
@@ -1215,7 +1227,8 @@ impl Lane {
         if let Some(l) = &self.llm {
             flow = flow
                 .with_llm(Box::new(l.clone()))
-                .with_llm_picks(self.llm_picks);
+                .with_llm_picks(self.llm_picks)
+                .with_interpreter(self.interpret);
         }
 
         // Diagnostics: what the router thinks (same call the flow makes).
@@ -1264,6 +1277,11 @@ impl Lane {
             Ok(other) => (false, format!("{other:?}"), false),
             Err(_) => (false, "PANIC: the engine crashed".to_string(), false),
         };
+        let flow_route = match flow.last_route() {
+            Some((d, Some(s))) => format!("{d}:{s}"),
+            Some((d, None)) => d,
+            None => "-".to_string(),
+        };
         let logged_skill = flow
             .store()
             .recent_actions(1)
@@ -1286,6 +1304,7 @@ impl Lane {
             score,
             out_of_scope: u.out_of_scope,
             decision,
+            flow_route,
             spans,
             prompts: user.prompts,
             calls,
@@ -1328,7 +1347,8 @@ pub fn run_all(cfg: &Config, skills: &[Skill], cases: &[Case]) -> Vec<Observed> 
             let results = results.clone();
             scope.spawn(move || {
                 let mut lane = Lane::new(skills.to_vec(), cfg.worker.clone())
-                    .with_llm(cfg.llm.clone(), cfg.llm_picks);
+                    .with_llm(cfg.llm.clone(), cfg.llm_picks)
+                    .with_interpret(cfg.interpret);
                 loop {
                     let i = next.fetch_add(1, Ordering::SeqCst);
                     let Some(case) = cases.get(i) else { break };

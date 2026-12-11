@@ -87,6 +87,11 @@ pub struct Flow {
     /// Ask the model for a tool when the router is unsure. Off by default: on the day-in-the-life
     /// set it turned questions the router would have asked into wrong actions (doc 16).
     llm_picks: bool,
+    /// The interpreter reads each request and the tool encoder must agree (doc 19).
+    interpreter: bool,
+    /// What routing decided for the last request: "RUN", "CONFIRM", "ASK", "DECLINE",
+    /// "CHAINED", and the skill it ran or offered first. For the audit.
+    last_route: Option<(String, Option<String>)>,
 }
 
 impl Flow {
@@ -115,7 +120,22 @@ impl Flow {
             pending_typed: None,
             llm_on_decline: false,
             llm_picks: false,
+            interpreter: false,
+            last_route: None,
         }
+    }
+
+    /// Let the interpreter model read each request: its action names a skill, which runs only
+    /// when the tool encoder's best pick agrees; otherwise the user chooses between the two,
+    /// and "none" declines (doc 19). Needs a model plugged in with [`Flow::with_llm`].
+    pub fn with_interpreter(mut self, on: bool) -> Self {
+        self.interpreter = on;
+        self
+    }
+
+    /// What routing decided for the last request (see the field).
+    pub fn last_route(&self) -> Option<(String, Option<String>)> {
+        self.last_route.clone()
     }
 
     /// Plug in a local language model: it picks a tool when the router is unsure or has
@@ -194,6 +214,7 @@ impl Flow {
 
     /// Handle one request and return its final event.
     pub fn handle(&mut self, id: RequestId, text: &str, prompter: &mut dyn Prompter) -> CoreEvent {
+        self.last_route = None;
         // A short follow-up becomes a full sentence from the last request that worked
         // (for ten minutes); everything after that sees only the full sentence.
         let rewritten = self
@@ -879,16 +900,72 @@ impl Flow {
         // A sum typed with no words ("2+2") or a percentage of a number ("18% of 2450") is
         // the calculator, not a guess between skills.
         let forced = self.forced_skill.take();
+        let was_forced = forced.is_some();
         let direct = match forced {
             Some(id) if self.router.skill(&id).is_some() => Some(id),
             _ => crate::normalize::direct_skill(said, text)
                 .filter(|id| self.router.skill(id).is_some())
                 .map(str::to_string),
         };
-        let mut decision = match direct {
+        let is_direct = direct.is_some();
+        let mut decision = match direct.clone() {
             Some(id) => RouteDecision::Run { skill_id: id },
             None => decide(&understanding),
         };
+        // The interpreter (doc 19): two independent readers. The model's action names one
+        // skill; it runs only when the tool encoder's best pick is the same skill. When they
+        // differ the user picks between the two; "none" declines. A chain, a skill forced by an
+        // earlier step or a model that did not answer keeps the router's decision. A keyword
+        // rule (`direct_skill`) stands unless both readers agree on another skill.
+        if self.interpreter && !was_forced && !matches!(decision, RouteDecision::Chained) {
+            let action = self.llm.as_mut().and_then(|m| m.interpret(text));
+            if self.llm_cancelled() {
+                return self.cancelled(id, text, None);
+            }
+            let encoder_top = understanding
+                .tasks
+                .iter()
+                .map(|t| t.id.clone())
+                .find(|s| self.router.skill(s).is_some());
+            let reading = action.as_deref().and_then(crate::interpret::reading);
+            if is_direct {
+                if let (Some(crate::interpret::Reading::Skill(s)), Some(top)) =
+                    (&reading, &encoder_top)
+                {
+                    if *s == top.as_str()
+                        && direct.as_deref() != Some(*s)
+                        && self.router.skill(s).is_some()
+                    {
+                        decision = RouteDecision::Run {
+                            skill_id: top.clone(),
+                        };
+                    }
+                }
+            } else {
+                match reading {
+                    Some(crate::interpret::Reading::None) => decision = RouteDecision::Decline,
+                    Some(crate::interpret::Reading::Skill(s)) if self.router.skill(s).is_some() => {
+                        decision = match encoder_top {
+                            Some(top) if top == s => RouteDecision::Run { skill_id: top },
+                            Some(top) => RouteDecision::Ask {
+                                skill_ids: vec![s.to_string(), top],
+                            },
+                            None => RouteDecision::ConfirmTask {
+                                skill_id: s.to_string(),
+                            },
+                        };
+                    }
+                    _ => {}
+                }
+            }
+        }
+        self.last_route = Some(match &decision {
+            RouteDecision::Run { skill_id } => ("RUN".into(), Some(skill_id.clone())),
+            RouteDecision::ConfirmTask { skill_id } => ("CONFIRM".into(), Some(skill_id.clone())),
+            RouteDecision::Ask { skill_ids } => ("ASK".into(), skill_ids.first().cloned()),
+            RouteDecision::Decline => ("DECLINE".into(), None),
+            RouteDecision::Chained => ("CHAINED".into(), None),
+        });
         // The router is unsure: a language model gets the router's best three tools (a short
         // prompt is what keeps it fast) and may pick one. Sure routes (and chains) never wait
         // for it. Nor does a decline: when the tool encoder says no tool fits, a small model
