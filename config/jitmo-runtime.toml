@@ -2,9 +2,10 @@
 # jitmo starts the runtime with: --config <this> --port 0 --parent-pid <jitmo> --port-file ...
 # and passes --model / --llama-server when it knows better paths (app data folder).
 #
-# One model: the fine-tuned Gemma 3 270M, on the runtime's own engine (inproc: same results as
-# llama-server, 3.3x faster). The tool encoder picks the tool (the model picks only with the
-# setting llm_picks = on); the model fills typed values and writes grounded answers.
+# Two fine-tuned Gemma 3 270M models on the runtime's own engine (inproc: same results as
+# llama-server, 3.3x faster). jitmo-interpreter names the action, which runs only when the tool
+# encoder agrees (doc 19, 13 Dec; setting interpreter = off turns it off). jitmo-router fills
+# typed values and writes grounded answers (it picks tools only with the setting llm_picks = on).
 #
 # Granite 4.0-H Micro was tried as the value-filler (doc 18, 2 Dec): same scores on all three test
 # sets (175/262, 81/119, 583/712), 3-4x slower, ~2 GB. To try it again, set
@@ -18,11 +19,13 @@ port = 0
 max_queue = 8
 max_concurrent = 1
 
-[model]
+# inproc needs the llama.cpp b12606 DLLs next to this exe. No chat_template_kwargs: inproc uses
+# the built-in chat template. Each 270M uses ~330 MB; the runtime's own estimate (~1.2 GB) is
+# fixed overhead, so load_estimate_mb is set per model.
+[[models]]
 name = "jitmo-router"
 kind = "chat"
 path = 'C:\V\jitmo-sandbox\models\gemma-3-270m-it-router-Q4_K_M.gguf'
-# inproc needs the llama.cpp b12606 DLLs next to this exe.
 llama_server = 'C:\V\jitmo-sandbox\llama-b12606-bin-win-cpu-x64\llama-server.exe'
 engine = "inproc"
 ctx_size = 2048
@@ -30,10 +33,22 @@ threads = 0
 flash_attn = "auto"
 no_repack = false
 low_priority = true
-# No chat_template_kwargs: inproc uses the built-in chat template.
+load_estimate_mb = 400
+
+[[models]]
+name = "jitmo-interpreter"
+kind = "chat"
+path = 'C:\V\jitmo-sandbox\models\gemma-3-270m-structured-Q4_K_M.gguf'
+llama_server = 'C:\V\jitmo-sandbox\llama-b12606-bin-win-cpu-x64\llama-server.exe'
+engine = "inproc"
+ctx_size = 2048
+threads = 0
+flash_attn = "auto"
+no_repack = false
+low_priority = true
+load_estimate_mb = 400
 
 [budget]
 memory_cap_mb = "auto"
-# The runtime's estimate for a 270M model is ~1.2 GB (fixed overhead); real use is ~330 MB.
-load_estimate_mb = 400
+pool_budget_mb = 1500
 idle_unload_secs = 90

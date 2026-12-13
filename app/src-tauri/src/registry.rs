@@ -624,6 +624,8 @@ pub(crate) fn calendar_connector(
 /// - `runtime_model`: the model name sent in requests (default `jitmo-router`).
 /// - `llm_prompt` = `long`: the long prompt, for a model that was not fine-tuned on jitmo's
 ///   tools; `llm_grammar` = `off`: no digit grammar.
+/// - `interpreter_model`: the runtime's name for the interpreter (default `jitmo-interpreter`,
+///   doc 19). A runtime without that model just answers nothing and the router decides alone.
 ///
 /// Without a runtime or a model the engine runs on its rules, exactly as before.
 pub(crate) fn local_llm(
@@ -709,7 +711,8 @@ pub(crate) fn local_llm(
                 .display()
                 .to_string())
     );
-    let llm = LocalLlm::new(rc);
+    let interpreter = setting("interpreter_model").unwrap_or_else(|| "jitmo-interpreter".into());
+    let llm = LocalLlm::new(rc).with_interpreter(interpreter);
     crate::llm_host::install(llm.clone());
     Some(Box::new(llm))
 }

@@ -122,6 +122,11 @@ fn main() {
                     .is_some_and(|v| v.eq_ignore_ascii_case("on")))
             };
             let llm_picks = on("llm_picks")?;
+            // The interpreter reads each request and the tool encoder must agree (doc 19). On
+            // unless the setting `interpreter` = `off`.
+            let interpreter = !store
+                .get_setting("interpreter")?
+                .is_some_and(|v| v.eq_ignore_ascii_case("off"));
             let llm_on_decline = on("llm_on_decline")?;
             let mut flow = Flow::new(
                 registry::router(),
@@ -133,7 +138,8 @@ fn main() {
                 flow = flow
                     .with_llm(llm)
                     .with_llm_picks(llm_picks)
-                    .with_llm_on_decline(llm_on_decline);
+                    .with_llm_on_decline(llm_on_decline)
+                    .with_interpreter(interpreter);
             }
             // Installed apps are a closed list for understanding and resolving requests.
             #[cfg(windows)]
