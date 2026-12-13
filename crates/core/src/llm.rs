@@ -66,6 +66,13 @@ pub trait Llm: Send {
         None
     }
 
+    /// The model's own reading of which skill the request wants, from the words alone:
+    /// `Some(Some(id))`, `Some(None)` for "no skill fits", `None` when this model gives no
+    /// second opinion. The engine runs a route without asking only when it agrees.
+    fn second_opinion(&mut self, _request: &str) -> Option<Option<String>> {
+        None
+    }
+
     /// `true` once after a call was cancelled by the user (Esc, or the bar was put away), then
     /// `false` until the next cancel. The call itself answered `Nothing` / `None`; the engine
     /// then ends the request as cancelled instead of falling back to its rules, so nothing

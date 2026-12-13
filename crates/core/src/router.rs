@@ -24,6 +24,8 @@ pub const DECLINE_AT: f32 = 0.60;
 /// Below this the best guess is too weak to even ask about (V1 has no planner to
 /// hand it to), so the request is declined instead of showing three random options.
 pub const TOO_WEAK_TO_ASK: f32 = 0.30;
+/// From this score on, the model router is trusted alone: no second opinion is asked for.
+pub const SURE_ALONE: f32 = 0.95;
 
 /// What the flow should do after routing (LLD 07, "Confidence rules").
 #[derive(Debug, Clone, PartialEq)]
@@ -69,6 +71,12 @@ pub fn decide(u: &Understanding) -> RouteDecision {
     }
 }
 
+/// The route would run, and its score is high enough to need no second opinion.
+pub fn sure_alone(u: &Understanding) -> bool {
+    matches!(decide(u), RouteDecision::Run { .. })
+        && u.tasks.first().is_some_and(|t| t.score >= SURE_ALONE)
+}
+
 /// Router over a fixed set of skills. With a model worker attached it scores
 /// tasks with the Tier 0 encoder; without one (or when the worker is down) it
 /// falls back to the rule-based example matching.
@@ -100,6 +108,11 @@ impl Router {
     pub fn with_worker(mut self, worker: WorkerClient) -> Self {
         self.worker = Some(Mutex::new(worker));
         self
+    }
+
+    /// `true` when a model scores requests. Example-match scores are not confidences.
+    pub fn has_model(&self) -> bool {
+        self.worker.is_some()
     }
 
     pub fn skills(&self) -> &[Skill] {
@@ -713,6 +726,21 @@ mod tests {
         let u = router().route("open spotify and then pause the music");
         assert!(u.chained);
         assert_eq!(decide(&u), RouteDecision::Chained);
+    }
+
+    #[test]
+    fn only_a_very_high_score_is_trusted_alone() {
+        let mk = |score: f32| Understanding {
+            tasks: vec![TaskScore {
+                id: "a".into(),
+                score,
+            }],
+            out_of_scope: 0.0,
+            chained: false,
+            spans: Vec::new(),
+        };
+        assert!(sure_alone(&mk(0.97)));
+        assert!(!sure_alone(&mk(0.90)));
     }
 
     #[test]

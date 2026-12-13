@@ -15,6 +15,7 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 mod runtime;
+pub mod structured;
 use runtime::Runtime;
 pub use runtime::RuntimeConfig;
 
@@ -72,6 +73,9 @@ pub struct LocalLlm {
     rt: Arc<Mutex<Runtime>>,
     grammar: bool,
     compact: bool,
+    /// The model is the structured reader (see [`structured`]): it only gives a second
+    /// opinion on the tool, since it was not tuned for picks, values or answers.
+    structured: bool,
     priority: Priority,
     in_flight: InFlight,
     /// Set when a call ends cancelled; read (and cleared) by [`Llm::take_cancelled`].
@@ -83,10 +87,16 @@ impl LocalLlm {
     pub fn new(cfg: RuntimeConfig) -> LocalLlm {
         let grammar = cfg.grammar;
         let compact = cfg.compact;
+        let structured = cfg
+            .model_file
+            .as_deref()
+            .and_then(|p| p.file_name())
+            .is_some_and(|n| n.to_string_lossy().contains("structured"));
         LocalLlm {
             rt: Arc::new(Mutex::new(Runtime::new(cfg))),
             grammar,
             compact,
+            structured,
             priority: Priority::Interactive,
             in_flight: Arc::new(Mutex::new(HashMap::new())),
             cancelled: Arc::new(AtomicBool::new(false)),
@@ -199,6 +209,19 @@ impl LocalLlm {
             .trim()
             .parse::<usize>()
             .map_err(|_| "the model did not answer with a number".to_string())
+    }
+
+    /// The structured reader's reply to one request.
+    fn read(&self, request: &str) -> Result<String, String> {
+        self.post(json!({
+            "messages": [
+                { "role": "system", "content": structured::system() },
+                { "role": "user", "content": request }
+            ],
+            "temperature": 0,
+            "max_tokens": 96,
+            "cache_prompt": true,
+        }))
     }
 
     /// One chat completion with its own request id, so [`LocalLlm::cancel`] can stop it.
@@ -449,7 +472,17 @@ pub fn parse_args(
 // answer only from retrieved text. Until then "none" means "I can't do that yet".
 
 impl Llm for LocalLlm {
+    fn second_opinion(&mut self, request: &str) -> Option<Option<String>> {
+        if !self.structured {
+            return None;
+        }
+        structured::skill_of(&self.read(request).ok()?)
+    }
+
     fn answer_from(&mut self, question: &str, passage: &str) -> Option<String> {
+        if self.structured {
+            return None;
+        }
         let system = "Answer the question using ONLY the passage. Write at most three short sentences in plain words. If the passage does not answer the question, reply exactly: I'm not sure.";
         let user = format!(
             "Passage:
@@ -463,6 +496,9 @@ Question: {question}"
     }
 
     fn route(&mut self, request: &str, tools: &[ToolBrief], recent: Option<&str>) -> Pick {
+        if self.structured {
+            return Pick::Nothing;
+        }
         let tool = if self.compact {
             // Exactly what the picker is trained on and measured with: the numbered titles, the
             // request alone as the user message (a follow-up is already a full sentence by the
@@ -503,7 +539,7 @@ Question: {question}"
         request: &str,
         tool: &ToolBrief,
     ) -> Option<std::collections::BTreeMap<String, String>> {
-        if tool.args.is_empty() {
+        if self.structured || tool.args.is_empty() {
             return None;
         }
         let text = self

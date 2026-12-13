@@ -14,7 +14,7 @@
 use crate::known::Known;
 use crate::policy::{self, Outcome, StepFacts};
 use crate::resolver::{self, ContextSource, NoContext, Resolution, SlotValue};
-use crate::router::{decide, RouteDecision, Router};
+use crate::router::{decide, sure_alone, RouteDecision, Router};
 use crate::verifier::{verify, Verdict};
 use jitmo_connectors::{Args, ConnError, Connector, Health, Output};
 use jitmo_ipc::{Choice, CoreEvent, RequestId, Span};
@@ -885,10 +885,31 @@ impl Flow {
                 .filter(|id| self.router.skill(id).is_some())
                 .map(str::to_string),
         };
+        let by_rules = direct.is_some();
         let mut decision = match direct {
             Some(id) => RouteDecision::Run { skill_id: id },
             None => decide(&understanding),
         };
+        // A model that reads requests on its own gives a second opinion on the router's tool.
+        // Chains, tools the rules are sure of and very high router scores do not wait for it.
+        let sure = self.router.has_model() && sure_alone(&understanding);
+        if !by_rules && !sure && !matches!(decision, RouteDecision::Chained) {
+            let theirs = self.llm.as_mut().and_then(|m| m.second_opinion(text));
+            if self.llm_cancelled() {
+                return self.cancelled(id, text, None);
+            }
+            if let Some(theirs) = theirs {
+                let mine = match decision {
+                    RouteDecision::Decline => None,
+                    _ => understanding
+                        .tasks
+                        .iter()
+                        .find(|t| self.router.skill(&t.id).is_some())
+                        .map(|t| t.id.clone()),
+                };
+                decision = agree(mine, theirs.filter(|s| self.router.skill(s).is_some()));
+            }
+        }
         // The router is unsure: a language model gets the router's best three tools (a short
         // prompt is what keeps it fast) and may pick one. Sure routes (and chains) never wait
         // for it. Nor does a decline: when the tool encoder says no tool fits, a small model
@@ -2176,6 +2197,19 @@ fn is_question(text: &str) -> bool {
     t.ends_with('?') || STARTS.iter().any(|s| t.starts_with(s))
 }
 
+/// The router's tool and the model's: the same one runs, two different ones become a choice,
+/// and a tool only one of them sees is confirmed first.
+fn agree(mine: Option<String>, theirs: Option<String>) -> RouteDecision {
+    match (mine, theirs) {
+        (Some(a), Some(b)) if a == b => RouteDecision::Run { skill_id: a },
+        (Some(a), Some(b)) => RouteDecision::Ask {
+            skill_ids: vec![a, b],
+        },
+        (Some(skill_id), None) | (None, Some(skill_id)) => RouteDecision::ConfirmTask { skill_id },
+        (None, None) => RouteDecision::Decline,
+    }
+}
+
 /// One skill as the model sees it.
 fn tool_brief(s: &Skill) -> crate::llm::ToolBrief {
     crate::llm::ToolBrief {
@@ -2870,6 +2904,61 @@ mod tests {
             "Cancelled."
         );
         assert_eq!(sp.execute_count(), 1);
+    }
+
+    // --- second opinion ------------------------------------------------------------
+
+    struct Opinion(Option<&'static str>);
+    impl crate::llm::Llm for Opinion {
+        fn route(
+            &mut self,
+            _request: &str,
+            _tools: &[crate::llm::ToolBrief],
+            _recent: Option<&str>,
+        ) -> crate::llm::Pick {
+            crate::llm::Pick::Nothing
+        }
+        fn second_opinion(&mut self, _request: &str) -> Option<Option<String>> {
+            Some(self.0.map(str::to_string))
+        }
+    }
+
+    fn opinion_flow(model: Option<&'static str>) -> (Flow, Arc<FakeConnector>) {
+        let sys = Arc::new(FakeConnector::new("windows_system"));
+        let sp = Arc::new(FakeConnector::new("spotify"));
+        let flow = flow_with(
+            &[OPEN, PAUSE],
+            vec![("windows_system", sys.clone()), ("spotify", sp)],
+        )
+        .with_llm(Box::new(Opinion(model)));
+        (flow, sys)
+    }
+
+    #[test]
+    fn two_readings_that_agree_run_without_a_question() {
+        let (mut flow, sys) = opinion_flow(Some("apps.open"));
+        let mut u = user(&[]);
+        flow.handle(1, "open spotify", &mut u);
+        assert!(u.choices_seen.is_empty() && u.shown.is_empty());
+        assert_eq!(sys.execute_count(), 1);
+    }
+
+    #[test]
+    fn two_readings_that_differ_ask_which_one() {
+        let (mut flow, sys) = opinion_flow(Some("music.control"));
+        let mut u = TestUser::default();
+        flow.handle(1, "open spotify", &mut u);
+        assert_eq!(u.choices_seen, vec!["apps.open", "music.control"]);
+        assert_eq!(sys.execute_count(), 0, "dismissed: nothing runs");
+    }
+
+    #[test]
+    fn a_tool_only_the_router_sees_is_confirmed_first() {
+        let (mut flow, sys) = opinion_flow(None);
+        let mut u = user(&[false]);
+        flow.handle(1, "open spotify", &mut u);
+        assert_eq!(u.shown.len(), 1);
+        assert_eq!(sys.execute_count(), 0);
     }
 
     // --- undo --------------------------------------------------------------------
