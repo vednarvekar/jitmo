@@ -3,6 +3,7 @@
 One line per change: **what** changed, then **why**. Newest first. Details: the doc named in brackets.
 
 ## 13 Dec 2026
+- **Fresh blind test set `testset/fresh_dec.txt` (218 tool + 35 decline) and doc 19 results.** Why: held-out was no longer unseen for the rule. On it the rule cuts wrong tools 12 → 8 (about half the held-out gain) but passes fall 154 → 149 and right declines 27 → 20; default left on for now, pending the owner's call. [doc 19]
 - **Default routing is now "Gemma interpreter + new MiniLM must agree".** Why: on held-out it cut wrong tools from 15 to 5 (right 184 → 197; with the shipped dev config 195 right, 6 wrong, 179 passes); the owner chose it for now. A fresh, blind test set is still owed. [doc 19]
 - **New MiniLM tool encoder is the default `models/tools`** (old one kept as `models/tools-v1`, not in git). Why: 87.4% on held-out against 84%, fewer wrong runs alone (15 vs 16).
 - **Runtime config has two models:** `jitmo-router` (fills values) and `jitmo-interpreter` (names the action). Why: the agreement rule needs both; each ~330 MB, both unload after 90 s idle.
