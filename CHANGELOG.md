@@ -13,7 +13,7 @@ One line per change: **what** changed, then **why**. Newest first. Details: the 
 - **Agreement rule in the engine** (`crates/core/src/interpret.rs`, `Flow::with_interpreter`, `jitmo-audit --interpret`). Why: two independent readers that must agree make fewer wrong runs; a disagreement becomes a question. [doc 19]
 - **A keyword rule loses when Gemma and the MiniLM agree on another skill.** Why: rules like "question → web search" overrode both readers ("when is rahul free" went to Wikipedia). Designed after reading held-out failures, so held-out numbers for it are optimistic.
 - **The interpreter answers the action only, under a grammar.** Why: `serde_json` sorted the JSON keys (`details` before `what`), unlike training; the model rambled and answers were cut off. Faster too.
-- **jitmo-runtime: fixed a prompt-cache restore bug** (branch `fix-prompt-cache-restore`, not merged). Why: after an eviction it could restore another request's state, so the model answered an earlier request (1 in 786 requests).
+- **jitmo-runtime: fixed a prompt-cache restore bug** (merged into jitmo-runtime main 13 Dec). Why: after an eviction it could restore another request's state, so the model answered an earlier request (1 in 786 requests).
 
 ## 8 Dec 2026
 - **Structured MiniLM dropped; the interpreter's action maps 1:1 to a skill.** Why: the MiniLM trained on Gemma's answers with true labels learned that clean actions are unreliable (val 83.5%); Gemma itself picked the right action 91.6%. [doc 19]
