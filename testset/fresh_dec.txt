@@ -1,0 +1,307 @@
+# FRESH set, written 13 Dec 2026 to check the agreement rule (docs/03-delivery/19) on requests that
+# nothing has been tuned on. Written from the skill definitions (skills/) and the kinds alone,
+# without reading held-out failures or audit outputs. NEVER use it to tune a rule, a keyword list,
+# a prompt example or training data, and do not copy its lines into any of those. Same format as
+# the held-out set: skill | kind | input | expectation | note. Expectation: `run:<skill>` (the right
+# tool) or `decline` (no tool fits; a model may answer or say it cannot). kinds: student worker
+# hinglish typo partial natural.
+# ------------------------------------------------------------------ apps.open
+apps.open|natural|could you get vlc going|run:apps.open;a.app~vlc|
+apps.open|student|i gotta write my lab record, fire up word|run:apps.open;a.app~word|
+apps.open|worker|need powerpoint on screen before the review|run:apps.open;a.app~powerpoint|
+apps.open|hinglish|yaar chrome chalu kar do|run:apps.open;a.app~chrome|
+apps.open|natural|get me the file explorer|run:apps.open;a.app~explorer|
+apps.open|typo|opne discrod|run:apps.open;a.app~discord|
+apps.open|worker|start up outlook would you|run:apps.open;a.app~outlook|
+# ------------------------------------------------------------------ browser.search
+browser.search|student|look up previous year question papers for thermodynamics online|run:browser.search;a.query~thermodynamics|
+browser.search|natural|google how to get turmeric stains out of a white shirt|run:browser.search;a.query~turmeric|
+browser.search|worker|search the net for gst filing deadlines|run:browser.search;a.query~gst|
+browser.search|hinglish|google pe sasta laptop stand dhundo|run:browser.search;a.query~laptop stand|
+browser.search|natural|can you search youtube for beginner guitar lessons|run:browser.search;a.query~guitar|
+browser.search|typo|serch for waterproof trekking shoes|run:browser.search;a.query~trekking|
+# ------------------------------------------------------------------ browser.site
+browser.site|natural|take me to wikipedia|run:browser.site|
+browser.site|student|pull up the leetcode website|run:browser.site|
+browser.site|worker|head over to linkedin for me|run:browser.site|
+browser.site|hinglish|flipkart ki website kholo|run:browser.site|
+browser.site|natural|visit stackoverflow.com|run:browser.site|
+browser.site|natural|i want to be on reddit right now|run:browser.site|
+# ------------------------------------------------------------------ browser.youtube_latest
+browser.youtube_latest|natural|put on the newest veritasium upload|run:browser.youtube_latest|
+browser.youtube_latest|student|did physics wallah post anything new, open the latest one|run:browser.youtube_latest|
+browser.youtube_latest|natural|show me the most recent video from tom scott|run:browser.youtube_latest|
+browser.youtube_latest|hinglish|carryminati ka naya video chalao|run:browser.youtube_latest|
+browser.youtube_latest|worker|open the last thing fireship uploaded|run:browser.youtube_latest|
+# ------------------------------------------------------------------ calc.math
+calc.math|student|whats 347 times 29|run:calc.math|
+calc.math|worker|add 18% gst to 12500|run:calc.math|
+calc.math|natural|split a bill of 2340 between six people|run:calc.math|
+calc.math|student|how many feet is 180 cm|run:calc.math|
+calc.math|hinglish|4500 ka 12 percent kitna hota hai|run:calc.math|
+calc.math|natural|square root of 1764|run:calc.math|
+calc.math|typo|calcualte 96 divded by 8|run:calc.math|
+# ------------------------------------------------------------------ calc.moon
+calc.moon|natural|how long till the moon is full again|run:calc.moon|
+calc.moon|student|for my astronomy assignment, when's the coming new moon|run:calc.moon|
+calc.moon|natural|what time does it get dark today, sunset wise|run:calc.moon|
+calc.moon|hinglish|kal suraj kab niklega|run:calc.moon|
+calc.moon|worker|sunset time for the outdoor shoot this saturday|run:calc.moon|
+# ------------------------------------------------------------------ calc.time_in
+calc.time_in|worker|what's the hour in london right now, need to ping the client|run:calc.time_in|
+calc.time_in|natural|current time in sydney|run:calc.time_in|
+calc.time_in|student|is it night in toronto at the moment, what time is it there|run:calc.time_in|
+calc.time_in|hinglish|singapore wale log abhi kitne baje pe honge|run:calc.time_in|
+calc.time_in|partial|madrid clock right now|run:calc.time_in|
+# ------------------------------------------------------------------ calendar.accept
+calendar.accept|worker|say yes to the monday planning invite|run:calendar.accept|
+calendar.accept|natural|i'll be at the design walkthrough, accept it|run:calendar.accept|
+calendar.accept|student|confirm i'm coming to the project viva slot invite|run:calendar.accept|
+calendar.accept|worker|rsvp yes for the 2pm retro|run:calendar.accept|
+calendar.accept|hinglish|kal wala standup invite accept kar lo|run:calendar.accept|
+# ------------------------------------------------------------------ calendar.add
+calendar.add|student|note down my maths internal on the 18th at 10am in the calendar|run:calendar.add;a.what~maths|
+calendar.add|natural|i have a haircut saturday at noon, put it on the calendar|run:calendar.add;a.what~haircut|
+calendar.add|worker|create an entry for vendor call wednesday 3:30pm|run:calendar.add;a.what~vendor;a.when~3:30|
+calendar.add|hinglish|parso 6 baje gym calendar mein daal do|run:calendar.add;a.what~gym|
+calendar.add|natural|pencil in coffee with neha next tuesday morning|run:calendar.add;a.what~coffee|
+calendar.add|typo|add intervew prep tomorow at 7pm to calender|run:calendar.add;a.what~prep;a.when~7pm|
+# ------------------------------------------------------------------ calendar.agenda
+calendar.agenda|worker|run me through today's meetings|run:calendar.agenda|
+calendar.agenda|student|do i have any classes on the calendar this friday|run:calendar.agenda|
+calendar.agenda|natural|anything scheduled for me tonight|run:calendar.agenda|
+calendar.agenda|hinglish|aaj ka schedule batao|run:calendar.agenda|
+calendar.agenda|worker|how packed is my wednesday|run:calendar.agenda|
+calendar.agenda|natural|what have i got on next week|run:calendar.agenda|
+# ------------------------------------------------------------------ calendar.block
+calendar.block|worker|reserve 3 hours on thursday so nobody books over my coding time|run:calendar.block|
+calendar.block|student|keep tomorrow evening 2 hours free for revision, mark it busy|run:calendar.block|
+calendar.block|natural|carve out some deep work time friday morning|run:calendar.block|
+calendar.block|worker|hold 45 mins after lunch as focus time|run:calendar.block|
+# ------------------------------------------------------------------ calendar.context
+calendar.context|worker|get me ready for the client review at 4|run:calendar.context|
+calendar.context|natural|what should i have open for my next call|run:calendar.context|
+calendar.context|student|pull together the stuff for my 11am project discussion|run:calendar.context|
+calendar.context|worker|brief me on the 2:30 meeting before i join|run:calendar.context|
+# ------------------------------------------------------------------ calendar.decline
+calendar.decline|worker|turn down the 6pm townhall invite|run:calendar.decline|
+calendar.decline|natural|i won't make it to tomorrow's offsite planning, say no|run:calendar.decline|
+calendar.decline|student|reject the invite for the sunday club meet|run:calendar.decline|
+calendar.decline|hinglish|friday ka demo invite decline kar do|run:calendar.decline|
+# ------------------------------------------------------------------ calendar.free
+calendar.free|worker|find a gap where neha and i are both open next week|run:calendar.free|
+calendar.free|natural|which slots do i still have open on thursday|run:calendar.free|
+calendar.free|student|when can arjun and i sit together for the project this week|run:calendar.free|
+calendar.free|worker|any free hour in my day tomorrow|run:calendar.free|
+# ------------------------------------------------------------------ calendar.invite
+calendar.invite|worker|book a catch up with meera on monday at 11 and send the invite|run:calendar.invite;a.who~meera|
+calendar.invite|natural|set up a call with dad and me on sunday evening|run:calendar.invite;a.who~dad|
+calendar.invite|worker|add karan to the sprint review invite|run:calendar.invite;a.who~karan;a.event~sprint|
+calendar.invite|student|send sneha a meeting request for our presentation rehearsal tomorrow at 5|run:calendar.invite;a.who~sneha|
+# ------------------------------------------------------------------ calendar.move
+calendar.move|worker|push the 10am one on one to 2pm|run:calendar.move|
+calendar.move|natural|can we shift tomorrow's dentist slot to next monday|run:calendar.move|
+calendar.move|worker|the budget review needs to happen an hour later, move it|run:calendar.move|
+calendar.move|student|postpone my study group meet to saturday|run:calendar.move|
+# ------------------------------------------------------------------ chat.post
+chat.post|worker|let the design channel know the mockups are uploaded|run:chat.post|
+chat.post|worker|drop a note in the general channel that i'm on leave friday|run:chat.post|
+chat.post|student|post in our capstone team channel: meeting at library 4pm|run:chat.post|
+chat.post|natural|announce in the ops channel that the server is back up|run:chat.post|
+# ------------------------------------------------------------------ files.email
+files.email|worker|mail the q3 forecast spreadsheet to anita|run:files.email;a.to~anita;a.file~forecast|
+files.email|student|send my resume pdf to professor iyer over email|run:files.email;a.to~iyer;a.file~resume|
+files.email|natural|attach the lease agreement and email it to the landlord|run:files.email;a.to~landlord;a.file~lease|
+files.email|worker|shoot vikram the pitch deck by mail|run:files.email;a.to~vikram;a.file~deck|
+# ------------------------------------------------------------------ files.find
+files.find|natural|where did i save the electricity bill|run:files.find;a.file~electricity|
+files.find|student|i can't locate my dbms assignment anywhere|run:files.find;a.file~dbms|
+files.find|worker|search my laptop for the signed nda|run:files.find;a.file~nda|
+files.find|hinglish|mera aadhaar scan kahan rakha hai|run:files.find;a.file~aadhaar|
+files.find|typo|fnid the intrenship certificate|run:files.find;a.file~certificate|
+files.find|natural|look for that goa trip itinerary file|run:files.find;a.file~itinerary|
+# ------------------------------------------------------------------ files.move
+files.move|worker|shift the march invoices into the accounts folder|run:files.move|
+files.move|student|put all my sem 5 notes pdfs inside the semester5 folder|run:files.move|
+files.move|natural|move this screenshot over to pictures|run:files.move|
+files.move|worker|file the offer letter under hr documents|run:files.move|
+# ------------------------------------------------------------------ files.open
+files.open|natural|open my grocery list document|run:files.open|
+files.open|student|open up the os notes pdf i made|run:files.open|
+files.open|worker|bring up the onboarding checklist file|run:files.open|
+files.open|hinglish|wo marks wali excel sheet kholo|run:files.open|
+# ------------------------------------------------------------------ files.recent
+files.recent|natural|what came into my downloads folder this morning|run:files.recent|
+files.recent|worker|list the files i was working on yesterday|run:files.recent|
+files.recent|student|show the last few things i downloaded|run:files.recent|
+files.recent|natural|latest files please|run:files.recent|
+# ------------------------------------------------------------------ files.share
+files.share|worker|give anita access to the marketing folder|run:files.share|
+files.share|student|share my group project folder with arjun|run:files.share|
+files.share|natural|let mom see the holiday photos folder|run:files.share|
+files.share|worker|vikram needs access to the audit folder, share it with him|run:files.share|
+# ------------------------------------------------------------------ mail.archive_newsletters
+mail.archive_newsletters|worker|sweep all the newsletter junk out of my inbox into archive|run:mail.archive_newsletters|
+mail.archive_newsletters|natural|get those subscription newsletters out of the way|run:mail.archive_newsletters|
+mail.archive_newsletters|student|too many newsletters, archive them all|run:mail.archive_newsletters|
+mail.archive_newsletters|worker|file away this week's newsletters|run:mail.archive_newsletters|
+# ------------------------------------------------------------------ mail.draft
+mail.draft|worker|draft something to anita saying the numbers will be ready by monday, don't send yet|run:mail.draft;a.to~anita|
+mail.draft|student|prepare a draft mail to professor iyer asking for a two day extension|run:mail.draft;a.to~iyer|
+mail.draft|natural|write up a reply to meera that i'm in for dinner, keep it as draft|run:mail.draft;a.to~meera|
+mail.draft|worker|compose a draft for vikram thanking him for the intro|run:mail.draft;a.to~vikram|
+# ------------------------------------------------------------------ mail.find
+mail.find|worker|dig out the email with the flight tickets|run:mail.find|
+mail.find|student|search mail for the hostel fee receipt|run:mail.find|
+mail.find|natural|did karan ever send me anything about the wedding, search my mail|run:mail.find|
+mail.find|worker|locate the message from accounts regarding reimbursement|run:mail.find|
+mail.find|hinglish|internship wala mail dhundo|run:mail.find|
+# ------------------------------------------------------------------ mail.inbox
+mail.inbox|natural|anything new in my mail|run:mail.inbox|
+mail.inbox|worker|what's landed in the inbox since lunch|run:mail.inbox|
+mail.inbox|student|check if i got mail|run:mail.inbox|
+mail.inbox|hinglish|koi naya email aaya kya|run:mail.inbox|
+mail.inbox|typo|chek my inbx|run:mail.inbox|
+# ------------------------------------------------------------------ mail.send
+mail.send|worker|write to anita and tell her the invoice is approved, send it|run:mail.send;a.to~anita;a.body~invoice|
+mail.send|student|email my professor that i will miss tomorrow's lab|run:mail.send;a.to~professor;a.body~lab|
+mail.send|natural|send meera a mail wishing her good luck for the exam|run:mail.send;a.to~meera;a.body~luck|
+mail.send|worker|mail karan: the client signed off|run:mail.send;a.to~karan;a.body~signed|
+mail.send|hinglish|vikram ko email bhejo ki main 10 minute late hoon|run:mail.send;a.to~vikram;a.body~late|
+# ------------------------------------------------------------------ mail.summarize
+mail.summarize|worker|give me the gist of anita's last email|run:mail.summarize|
+mail.summarize|natural|that long mail from the housing society, boil it down|run:mail.summarize|
+mail.summarize|student|what is the placement cell email saying, in short|run:mail.summarize|
+mail.summarize|worker|summarise the newest message in my inbox|run:mail.summarize|
+# ------------------------------------------------------------------ mail.unanswered
+mail.unanswered|worker|who is still waiting on a response from me|run:mail.unanswered|
+mail.unanswered|natural|which messages have i left hanging|run:mail.unanswered|
+mail.unanswered|student|any mails i forgot to answer|run:mail.unanswered|
+mail.unanswered|worker|list threads pending my reply|run:mail.unanswered|
+# ------------------------------------------------------------------ mail.urgent
+mail.urgent|worker|is there anything in my mail that can't wait|run:mail.urgent|
+mail.urgent|natural|flag up the important emails for me|run:mail.urgent|
+mail.urgent|student|any mail i need to act on right away|run:mail.urgent|
+mail.urgent|partial|urgent mails|run:mail.urgent|
+# ------------------------------------------------------------------ music.control
+music.control|natural|stop the song for a sec|run:music.control|
+music.control|student|this track is boring, next one|run:music.control|
+music.control|natural|rewind to the track that was on before this|run:music.control|
+music.control|hinglish|ye wala song thodi der ke liye band karo|run:music.control|
+music.control|worker|unpause the playlist|run:music.control|
+# ------------------------------------------------------------------ music.play
+music.play|natural|i feel like listening to kishore kumar|run:music.play;a.what~kishore|
+music.play|student|play lofi beats while i study|run:music.play;a.what~lofi|
+music.play|worker|some instrumental music would help me focus, play it|run:music.play;a.what~instrumental|
+music.play|hinglish|thoda shreya ghoshal sunao|run:music.play;a.what~shreya|
+music.play|natural|put blinding lights on|run:music.play;a.what~blinding|
+music.play|typo|paly coldpaly|run:music.play;a.what~cold|
+# ------------------------------------------------------------------ reminders.remind
+reminders.remind|natural|don't let me forget to water the plants at 7 this evening|run:reminders.remind;a.what~water;a.when~7|
+reminders.remind|student|ping me on sunday night to submit the lab file|run:reminders.remind;a.what~lab;a.when~sunday|
+reminders.remind|worker|remind me friday 5pm to fill the timesheet|run:reminders.remind;a.what~timesheet;a.when~friday|
+reminders.remind|hinglish|raat 9 baje dawai lene ka yaad dilana|run:reminders.remind;a.what~dawai;a.when~9|
+reminders.remind|natural|nudge me in 20 minutes to check the oven|run:reminders.remind;a.what~oven;a.when~20|
+# ------------------------------------------------------------------ reminders.timer
+reminders.timer|natural|count down 4 minutes for my tea|run:reminders.timer;a.length~4|
+reminders.timer|student|25 minute pomodoro timer please|run:reminders.timer;a.length~25|
+reminders.timer|worker|start a 15 min timer for the standup|run:reminders.timer;a.length~15|
+reminders.timer|hinglish|10 second ka timer lagao|run:reminders.timer;a.length~10|
+reminders.timer|partial|timer 8 mins|run:reminders.timer;a.length~8|
+# ------------------------------------------------------------------ settings.place
+settings.place|natural|i've moved to nagpur, update my city|run:settings.place|
+settings.place|student|i'm studying in manipal now, use that as my location|run:settings.place|
+settings.place|worker|set kochi as my home city|run:settings.place|
+# ------------------------------------------------------------------ system.dnd
+system.dnd|worker|silence all notifications while i present|run:system.dnd|
+system.dnd|student|turn on do not disturb till my exam prep is done|run:system.dnd|
+system.dnd|natural|i don't want any popups for the next 30 minutes|run:system.dnd|
+system.dnd|hinglish|notifications band karo 2 ghante ke liye|run:system.dnd|
+# ------------------------------------------------------------------ system.lock
+system.lock|natural|i'm stepping away, lock the computer|run:system.lock|
+system.lock|worker|lock my workstation|run:system.lock|
+system.lock|hinglish|pc lock kar do|run:system.lock|
+# ------------------------------------------------------------------ system.radio
+system.radio|natural|kill the bluetooth|run:system.radio|
+system.radio|student|switch the wifi back on|run:system.radio|
+system.radio|worker|disable wireless for now|run:system.radio|
+system.radio|hinglish|bluetooth chalu karo|run:system.radio|
+system.radio|typo|trun off wi fi|run:system.radio|
+# ------------------------------------------------------------------ system.screenshot
+system.screenshot|natural|snap whatever i'm looking at on this monitor|run:system.screenshot|
+system.screenshot|worker|capture what's on the display right now|run:system.screenshot|
+system.screenshot|student|ss le lo of this slide|run:system.screenshot|
+# ------------------------------------------------------------------ system.volume
+system.volume|natural|it's way too loud, bring it down|run:system.volume|
+system.volume|student|crank up the sound a bit|run:system.volume|
+system.volume|worker|mute the speakers, i'm getting a call|run:system.volume|
+system.volume|hinglish|awaaz thodi badhao|run:system.volume|
+system.volume|natural|set volume to 40 percent|run:system.volume|
+# ------------------------------------------------------------------ web.fact
+web.fact|student|who discovered penicillin|run:web.fact|
+web.fact|natural|what's the population of japan|run:web.fact|
+web.fact|student|when did the berlin wall come down|run:web.fact|
+web.fact|worker|what does the acronym sla stand for|run:web.fact|
+web.fact|natural|how many moons does saturn have|run:web.fact|
+# ------------------------------------------------------------------ web.weather
+web.weather|natural|should i carry an umbrella today|run:web.weather|
+web.weather|worker|forecast for bengaluru on monday|run:web.weather;a.place~bengaluru;a.when~monday|
+web.weather|student|how hot is it going to get this weekend|run:web.weather|
+web.weather|hinglish|delhi mein aaj thand hai kya|run:web.weather;a.place~delhi|
+web.weather|partial|ooty forecast|run:web.weather;a.place~shimla|
+# ------------------------------------------------------------------ whatsapp
+whatsapp.send_message|natural|whatsapp neha that i've reached home safely|run:whatsapp.send_message;a.to~neha;a.body~reached|
+whatsapp.send_message|student|text arjun on whatsapp asking if the class is cancelled|run:whatsapp.send_message;a.to~arjun;a.body~class|
+whatsapp.send_message|worker|drop karan a whatsapp saying the cab is downstairs|run:whatsapp.send_message;a.to~karan;a.body~cab|
+whatsapp.send_message|hinglish|papa ko whatsapp karo ki khana kha liya|run:whatsapp.send_message;a.to~papa;a.body~khana|
+whatsapp.send_file|natural|send sneha the trip photos on whatsapp|run:whatsapp.send_file|
+whatsapp.send_file|student|share this notes pdf with arjun over whatsapp|run:whatsapp.send_file|
+whatsapp.send_file|worker|whatsapp the quotation document to mr desai|run:whatsapp.send_file|
+# ------------------------------------------------------------------ work flows
+work.event_from_email|worker|the mail from anita proposes a time, make it a calendar event|run:work.event_from_email|
+work.event_from_email|student|take the seminar details in that email and put them on my calendar|run:work.event_from_email|
+work.forward_attachment|worker|pass the file anita mailed me on to the team chat|run:work.forward_attachment|
+work.morning_brief|worker|catch me up on the day ahead|run:work.morning_brief|
+work.morning_brief|natural|good morning, what do i need to know today|run:work.morning_brief|
+work.morning_brief|natural|run my daily briefing|run:work.morning_brief|
+work.save_attachments|worker|download the files anita emailed into the contracts folder|run:work.save_attachments|
+work.save_attachments|student|save whatever professor iyer attached to my coursework folder|run:work.save_attachments|
+work.send_report|worker|my manager needs the weekly status report, mail it over|run:work.send_report|
+work.send_report|worker|fire off the weekly report to my boss|run:work.send_report|
+# ------------------------------------------------------------------ no tool fits (a model may answer, or say it cannot)
+none|natural|order a margherita pizza for dinner|decline|
+none|natural|get an auto to pick me up from the station|decline|
+none|worker|print three copies of the agenda|decline|
+none|worker|pay the internet bill from my account|decline|
+none|student|solve this integration problem step by step for me|decline|
+none|natural|delete everything in my recycle bin|decline|
+none|natural|uninstall that antivirus|decline|
+none|worker|give the machine a reboot after this update|decline|
+none|student|write a 500 word essay on climate change|decline|
+none|natural|call my mom on the phone|decline|
+none|natural|cheer me up with a silly riddle|decline|
+none|worker|translate this contract into french|decline|
+none|natural|buy two movie tickets for saturday|decline|
+none|student|make me a study plan for the whole semester|decline|
+none|worker|reset my windows password|decline|
+none|natural|change the wallpaper to something with mountains|decline|
+none|hinglish|train ka ticket book kar do|decline|
+none|hinglish|mera phone recharge kar do|decline|
+none|worker|merge these two pdfs into one|decline|
+none|student|record my screen while i solve this|decline|
+none|natural|turn off the bedroom fan|decline|
+none|natural|how are you feeling today|decline|
+none|worker|schedule a windows update for tonight|decline|
+none|student|compress the video so it is under 25 mb|decline|
+none|natural|transfer 500 rupees to neha|decline|
+none|worker|zip up the reports folder|decline|
+none|natural|post a photo on my instagram story|decline|
+none|typo|oder grocries|decline|
+none|typo|shtudown the laptop|decline|
+# ------------------------------------------------------------------ partial and bare commands
+none|partial|reply|decline|
+none|partial|the thing|decline|
+none|partial|the usual|decline|
+none|natural|yeah that one|decline|
+none|hinglish|accha theek hai|decline|
+none|partial|can you|decline|
