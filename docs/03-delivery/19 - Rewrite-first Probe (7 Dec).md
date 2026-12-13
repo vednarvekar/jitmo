@@ -190,3 +190,45 @@ Two bugs found on the way:
 
 - **jitmo's request put the JSON keys in the wrong order** (`serde_json` sorts them): `details` before `what`, unlike training, so the model rambled and some answers were cut off. The engine now asks for the action only, under a grammar.
 - **jitmo-runtime could restore another request's prompt cache** (`engine.rs` `best_prefix`: an index read after an eviction). Rare: 1 clearly wrong answer in 786 requests before the fix, none after. The 8 Dec structured held-out answers are identical on the fixed runtime; the plain rewriter's were not rechecked.
+
+## Fresh set check (13 Dec)
+
+`testset/fresh_dec.txt`: 218 tool and 35 decline cases, written by Claude from the skill definitions alone and committed (89441a7) before any run. None of its inputs appears in the held-out set, the audit corpus or any training file. Never tune on it.
+
+Same setup as 11 Dec: value model on, jitmo-runtime with both 270M models, four runs. Re-running held-out first gave the 11 Dec table exactly, every column. One change: on 13 Dec `models/tools` was overwritten with the new encoder, so "old MiniLM" here is `models/tools-v1`.
+
+| | Right tool, sure | Wrong tool | Out-of-scope request that ran | Declined right | Passed end to end |
+|---|---|---|---|---|---|
+| Old MiniLM | 162 | 11 | 2 | 27 | 154 / 253 |
+| New MiniLM | 168 | 12 | 1 | 27 | 154 |
+| Old MiniLM + rule | 175 | **5** | 4 | 20 | 147 |
+| New MiniLM + rule | **176** | 8 | 4 | 20 | 149 |
+
+**Verdict: the drop in wrong tools holds, but it is about half the size, and it costs more than held-out showed.**
+
+- Wrong tools: 11 to 5 with the old encoder, 12 to 8 with the new one. Held-out said 16 to 4 and 15 to 5.
+- End-to-end passes go down. Old: 11 cases gained, 18 lost. New: 11 gained, 16 lost.
+- Declines suffer most: 27 right becomes 20. Nine out-of-scope requests that were declined now get a question, and more of them run a tool (1 to 4 with the new encoder). Held-out showed no such loss.
+- Right routes turned into questions: 10 (old), 13 (new). The right tool was one of the two choices every time. The rule also removes many "did you mean" confirmations, so questions overall rise less: 33 to 41 out of 253 with the new encoder, 40 to 45 with the old.
+- With the new encoder, 4 of the 8 wrong runs are the rule's own: the request got a question or a decline before.
+- Latency: about 0.2 to 0.3 s more per request (audit wall time divided by cases, not a per-request timing).
+- The new encoder is not clearly better than the old one here: 6 more sure and right, 1 more wrong, the same passes.
+
+Recommendation: do not turn the rule on as it stands.
+
+Telling failures (new MiniLM + rule unless it says otherwise):
+
+| Request | What happened |
+|---|---|
+| "how are you feeling today" (decline) | Ran the morning brief. The encoder alone declined it (score 0.01). |
+| "shtudown the laptop" (decline), old + rule | Locked the PC. Declined without the rule. |
+| "is there anything in my mail that can't wait" | Asked before; now runs unanswered emails instead of urgent. |
+| "turn down the 6pm townhall invite" | Ran the decline before (0.98); now asks, with block time as the other choice. |
+| "push the 10am one on one to 2pm" | Ran the move before (0.99); now asks, with invite as the other choice. |
+| "too many newsletters, archive them all" | Ran before (0.96); now declines. The interpreter said "none". |
+| "compress the video so it is under 25 mb" (decline) | Declined before; now asks: move files or change volume. |
+| "my manager needs the weekly status report, mail it over" | Emails a file instead of the weekly report, with or without the rule. |
+
+Why declines suffer: when the interpreter names a skill, the encoder's top pick counts even if the encoder was ready to decline. Agreement then runs the tool, and disagreement asks. This is how the rule is written, not a bug. Requiring the encoder not to decline before the rule may run or ask would be worth a try, but on a new fresh set, since these failures have now been read.
+
+Limits: one author wrote all the requests (Claude, which also wrote part of the training data), so they are not real user text. Differences of a few cases are noise. Some labels are arguable: "any free hour in my day tomorrow" is marked find-free-time, but the agenda skill's examples cover it. The audit does not load `whatsapp.send_file`, so its 3 cases fail in every row. The set was left as committed.
