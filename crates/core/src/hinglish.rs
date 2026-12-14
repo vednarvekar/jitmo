@@ -118,6 +118,8 @@ fn number(word: &str) -> Option<&'static str> {
         "aath" => "8",
         "nau" => "9",
         "das" => "10",
+        "gyarah" => "11",
+        "barah" | "baarah" => "12",
         "pandrah" => "15",
         "bees" => "20",
         "tees" => "30",
@@ -130,64 +132,115 @@ fn clean(w: &str) -> String {
         .to_lowercase()
 }
 
+/// Words for the part of the day, which settle am or pm.
+const PERIODS: &[&str] = &["subah", "shaam", "raat", "dopahar"];
+
+/// A clock time said in Hindi, and the tokens (`start..end`) that said it.
+struct Clock {
+    start: usize,
+    end: usize,
+    /// "6", "6:30am".
+    text: String,
+}
+
+/// "6 baje", "saade 6 baje", "dedh baje", "subah 6". The am or pm comes only from a
+/// part-of-day word; with none, the reminder code asks which was meant.
+fn clock_in(tokens: &[String]) -> Option<Clock> {
+    let at = |i: usize| tokens.get(i).map_or("", String::as_str);
+    let digits = |t: &str| !t.is_empty() && t.chars().all(|c| c.is_ascii_digit() || c == ':');
+    let i = (0..tokens.len()).find(|&i| match at(i) {
+        "dedh" | "dhai" => at(i + 1) == "baje",
+        t if at(i + 1) == "baje" => number(t).is_some() || digits(t),
+        // "subah 6": the part of the day marks the number as an hour.
+        t => i > 0 && PERIODS.contains(&at(i - 1)) && digits(t),
+    })?;
+    let said = match at(i) {
+        "dedh" => "1:30",
+        "dhai" => "2:30",
+        t => number(t).unwrap_or(t),
+    };
+    let (hour, minutes) = match said.split_once(':') {
+        Some((h, m)) => (h.parse::<u32>().ok()?, Some(m.to_string())),
+        None => (said.parse::<u32>().ok()?, None),
+    };
+    // "saade 6" is 6:30, "sava 6" is 6:15, "paune 6" is 5:45.
+    let before = if i > 0 { at(i - 1) } else { "" };
+    let (hour, minutes, start) = match before {
+        "saade" | "sade" | "sadhe" => (hour, Some("30".to_string()), i - 1),
+        "sava" | "sawa" => (hour, Some("15".to_string()), i - 1),
+        "paune" | "pone" => {
+            let earlier = if hour == 1 {
+                12
+            } else {
+                hour.saturating_sub(1)
+            };
+            (earlier, Some("45".to_string()), i - 1)
+        }
+        _ => (hour, minutes, i),
+    };
+    let period = tokens.iter().find(|t| PERIODS.contains(&t.as_str()));
+    let suffix = match period.map(String::as_str) {
+        _ if !(1..=12).contains(&hour) => "",
+        // "subah 12" and "dopahar 11" are around noon; "raat 2" is after midnight.
+        Some("subah") if hour == 12 => "pm",
+        Some("subah") => "am",
+        Some("dopahar") if (9..=11).contains(&hour) => "am",
+        Some("raat") if hour == 12 || hour <= 4 => "am",
+        Some(_) => "pm",
+        None => "",
+    };
+    let text = match minutes {
+        Some(m) => format!("{hour}:{m}{suffix}"),
+        None => format!("{hour}{suffix}"),
+    };
+    let end = if at(i + 1) == "baje" { i + 2 } else { i + 1 };
+    Some(Clock { start, end, text })
+}
+
 /// "kal subah 9 baje" -> "tomorrow at 9am".
 fn time_phrase(tokens: &[String]) -> String {
     let mut day = "";
     let mut period = "";
     let mut hour = String::new();
-    let mut i = 0;
-    while i < tokens.len() {
-        let t = tokens[i].as_str();
-        match t {
+    for t in tokens {
+        match t.as_str() {
             "kal" => day = "tomorrow",
             "aaj" => day = "today",
             "parso" => day = "day after tomorrow",
-            "subah" => period = "am",
-            "shaam" | "raat" | "dopahar" => period = "pm",
-            "baje" => {}
-            _ => {
-                let next_is_baje = tokens.get(i + 1).is_some_and(|n| n == "baje");
-                if next_is_baje || t.chars().all(|c| c.is_ascii_digit()) {
-                    hour = number(t).map_or_else(|| t.to_string(), str::to_string);
-                }
-            }
+            "subah" => period = "morning",
+            "shaam" | "raat" | "dopahar" => period = "evening",
+            t if t.chars().all(|c| c.is_ascii_digit()) => hour = t.to_string(),
+            _ => {}
         }
-        i += 1;
     }
-    let mut out = String::new();
+    if let Some(c) = clock_in(tokens) {
+        hour = c.text;
+    }
+    let mut out: Vec<String> = Vec::new();
     if !day.is_empty() {
-        out.push_str(day);
+        out.push(day.to_string());
     }
     if !hour.is_empty() {
-        if !out.is_empty() {
-            out.push(' ');
-        }
-        out.push_str(&format!("at {hour}{period}"));
+        out.push(format!("at {hour}"));
     } else if !period.is_empty() {
-        if !out.is_empty() {
-            out.push(' ');
-        }
-        out.push_str(if period == "am" { "morning" } else { "evening" });
+        out.push(period.to_string());
     }
-    out
+    out.join(" ")
 }
 
 /// The words that only say when ("9 baje", "kal", "subah"), with their numbers, removed.
 fn without_time(tokens: &[String]) -> Vec<String> {
-    let mut out = Vec::new();
-    for (i, t) in tokens.iter().enumerate() {
-        let before_baje = tokens.get(i + 1).is_some_and(|n| n == "baje");
-        if before_baje
-            || [
-                "baje", "kal", "aaj", "parso", "subah", "shaam", "raat", "dopahar",
-            ]
-            .contains(&t.as_str())
-        {
-            continue;
-        }
-        out.push(t.clone());
-    }
-    out
+    let clock = clock_in(tokens);
+    tokens
+        .iter()
+        .enumerate()
+        .filter(|(i, t)| {
+            !clock.as_ref().is_some_and(|c| (c.start..c.end).contains(i))
+                && !["baje", "kal", "aaj", "parso"].contains(&t.as_str())
+                && !PERIODS.contains(&t.as_str())
+        })
+        .map(|(_, t)| t.clone())
+        .collect()
 }
 
 /// "mom ko call karna" -> "call mom"; otherwise the words as they are, minus filler.
@@ -246,6 +299,12 @@ pub fn to_english(text: &str) -> Option<String> {
             String::new()
         };
         let when = if when.is_empty() { when_after } else { when };
+        // "kal yaad dila do 6 baje …": the day is before "yaad" and the hour after it.
+        let when = if clock_in(&tokens[..p]).is_none() && clock_in(&rest).is_some() {
+            time_phrase(&tokens)
+        } else {
+            when
+        };
         return Some(match (when.is_empty(), what.is_empty()) {
             (true, true) => "remind me".to_string(),
             (false, true) => format!("remind me {when}"),
@@ -257,8 +316,22 @@ pub fn to_english(text: &str) -> Option<String> {
     // Everything else: translate word by word, then put the verb first.
     let mut words: Vec<String> = Vec::new();
     let mut verb_first: Option<&str> = None;
+    let clock = clock_in(&tokens);
+    let alarm = tokens.iter().any(|t| t == "alarm");
     for (i, t) in tokens.iter().enumerate() {
         let t = t.as_str();
+        if let Some(c) = &clock {
+            // The time stays where it was said, as "at 6am".
+            if i == c.start {
+                if words.last().is_none_or(|w| w != "at") {
+                    words.push("at".into());
+                }
+                words.push(c.text.clone());
+            }
+            if (c.start..c.end).contains(&i) || PERIODS.contains(&t) {
+                continue;
+            }
+        }
         let next_is_unit = tokens
             .get(i + 1)
             .is_some_and(|n| UNITS.contains(&n.as_str()));
@@ -278,6 +351,10 @@ pub fn to_english(text: &str) -> Option<String> {
             "pichla" | "pehle" => words.push("previous".into()),
             "kal" => words.push("tomorrow".into()),
             "aaj" => words.push("today".into()),
+            "parso" => words.push("day after tomorrow".into()),
+            // An alarm "kal shaam" with no hour still says which part of the day.
+            "subah" if alarm => words.push("morning".into()),
+            "shaam" if alarm => words.push("evening".into()),
             // "ek" and "do" are a count only right before a unit; elsewhere they are
             // filler ("do" also means "give": "timer laga do").
             "ek" | "do" => {
@@ -348,6 +425,40 @@ mod tests {
             ),
             ("bharat ki rajdhani kya hai", "what is the capital of india"),
             ("chand kab nikalega", "when is moonrise today"),
+        ] {
+            assert_eq!(to_english(said).as_deref(), Some(want), "{said}");
+        }
+    }
+
+    #[test]
+    fn the_said_hour_is_kept() {
+        for (said, want) in [
+            ("6 baje alarm lagao", "at 6 alarm"),
+            ("kal 6 baje alarm lagao", "tomorrow at 6 alarm"),
+            ("kal subah 6 baje alarm lagao", "tomorrow at 6am alarm"),
+            ("shaam 6 baje alarm lagao", "at 6pm alarm"),
+            ("kal subah 6 alarm lagao", "tomorrow at 6am alarm"),
+            ("alarm lagao 6 baje kal", "alarm at 6 tomorrow"),
+            ("parso 6 baje alarm", "day after tomorrow at 6 alarm"),
+            ("do baje alarm lagao", "at 2 alarm"),
+            ("barah baje alarm", "at 12 alarm"),
+            ("raat 12 baje alarm", "at 12am alarm"),
+            ("raat 2 baje alarm", "at 2am alarm"),
+            ("raat 9 baje alarm", "at 9pm alarm"),
+            ("dopahar 11 baje alarm", "at 11am alarm"),
+            ("saade 6 baje alarm", "at 6:30 alarm"),
+            ("sava 6 baje alarm", "at 6:15 alarm"),
+            ("subah paune 6 baje alarm", "at 5:45am alarm"),
+            ("dedh baje alarm", "at 1:30 alarm"),
+            ("kal shaam alarm lagao", "tomorrow evening alarm"),
+            (
+                "kal saade 6 baje yaad dila do mom ko call karna",
+                "remind me tomorrow at 6:30 to call mom",
+            ),
+            (
+                "kal yaad dila do 6 baje mom ko call karna",
+                "remind me tomorrow at 6 to call mom",
+            ),
         ] {
             assert_eq!(to_english(said).as_deref(), Some(want), "{said}");
         }
