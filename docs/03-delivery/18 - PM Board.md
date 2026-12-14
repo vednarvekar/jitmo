@@ -14,7 +14,7 @@ The working plan for building jitmo end to end. The lead session keeps it up to 
 |---|---|
 | Hinglish alarm time, then other Hinglish rewrites | No new failures in the four test sets |
 | Fill missing details from the structured Gemma | Wrong actions not up, passes not down |
-| Misspelled app-open requests | One recommendation, with numbers |
+| Typo-trained MiniLM ([19](19%20-%20Messy%20Requests%20%2814%20Dec%29.md)): full-engine check, then fewer wrong actions when no tool fits | No more wrong actions than the current model |
 
 ## Next, in this order
 
