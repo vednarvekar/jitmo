@@ -163,4 +163,4 @@ for nm, fn in [("A head", lambda t: int(get(t)["A head"].argmax())), ("F char", 
 print("\nper kind (n, right, ask, wrong) over heldout+messy_typo")
 for nm in kinds:
     print(nm, {k: tuple(v) for k, v in sorted(kinds[nm].items())})
-json.dump(dict(res=res, kinds={k: dict(v) for k, v in kinds.items()}), open("/exp/results/e1_routing.json", "w"), indent=1)
+json.dump(dict(res=res, kinds={k: dict(v) for k, v in kinds.items()}), open("/exp/results/e1_routing_en.json", "w"), indent=1)

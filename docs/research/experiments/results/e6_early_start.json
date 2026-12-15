@@ -1,21 +1,21 @@
 {
  "summary": {
-  "n": 415,
-  "avg_chars": 27.16867469879518,
-  "median_chars": 27.0,
-  "final_right": 333,
-  "sure_and_right": 282,
-  "sure_and_right_with_early_stable_point": 217,
+  "n": 344,
+  "avg_chars": 27.822674418604652,
+  "median_chars": 28.0,
+  "final_right": 293,
+  "sure_and_right": 257,
+  "sure_and_right_with_early_stable_point": 192,
   "median_chars_left_when_early": 14.0,
-  "share_of_chars_left_when_early": 0.5116643432880827,
+  "share_of_chars_left_when_early": 0.5132816047169255,
   "typing_ms_per_char_20wpm": 600.0,
   "median_ms_of_typing_left_when_pick_is_sure_20wpm": 8400.0,
-  "median_total_typing_ms_20wpm": 16200.0,
+  "median_total_typing_ms_20wpm": 16800.0,
   "typing_ms_per_char_40wpm": 300.0,
   "median_ms_of_typing_left_when_pick_is_sure_40wpm": 4200.0,
-  "median_total_typing_ms_40wpm": 8100.0,
-  "sure_prefix_events": 570,
-  "sure_prefix_events_where_pick_differs_from_gold": 63
+  "median_total_typing_ms_40wpm": 8400.0,
+  "sure_prefix_events": 507,
+  "sure_prefix_events_where_pick_differs_from_gold": 59
  },
  "rows": [
   {
@@ -50,17 +50,6 @@
    "stable_word": 2,
    "chars_left": 0,
    "final_p": 0.9982501864433289
-  },
-  {
-   "text": "bhai notepad kholo",
-   "gold": "apps.open",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 3,
-   "chars": 18,
-   "stable_word": 1,
-   "chars_left": 6,
-   "final_p": 0.9659042358398438
   },
   {
    "text": "opn chrom",
@@ -129,17 +118,6 @@
    "final_p": 0.9891515970230103
   },
   {
-   "text": "search karo ved narvekar",
-   "gold": "browser.search",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 4,
-   "chars": 24,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.4490077495574951
-  },
-  {
    "text": "can you search for python tutorials",
    "gold": "browser.search",
    "kind": "natural",
@@ -206,17 +184,6 @@
    "final_p": 0.9862361550331116
   },
   {
-   "text": "youtube kholo",
-   "gold": "browser.site",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 2,
-   "chars": 13,
-   "stable_word": 0,
-   "chars_left": 6,
-   "final_p": 0.9829260110855103
-  },
-  {
    "text": "pull up amazon in the browser",
    "gold": "browser.site",
    "kind": "natural",
@@ -270,17 +237,6 @@
    "stable_word": 3,
    "chars_left": 14,
    "final_p": 0.9949157238006592
-  },
-  {
-   "text": "carryminati ka latest video lagao",
-   "gold": "browser.youtube_latest",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 5,
-   "chars": 33,
-   "stable_word": 2,
-   "chars_left": 12,
-   "final_p": 0.997921884059906
   },
   {
    "text": "open the most recent video from kurzgesagt",
@@ -415,17 +371,6 @@
    "final_p": 0.9886847138404846
   },
   {
-   "text": "aaj chand kaisa hai",
-   "gold": "calc.moon",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 4,
-   "chars": 19,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.5200711488723755
-  },
-  {
    "text": "when does the moon rise today",
    "gold": "calc.moon",
    "kind": "natural",
@@ -468,17 +413,6 @@
    "stable_word": 2,
    "chars_left": 12,
    "final_p": 0.9939996004104614
-  },
-  {
-   "text": "dubai mein abhi kitne baje hain",
-   "gold": "calc.time_in",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 6,
-   "chars": 31,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.5121554136276245
   },
   {
    "text": "if it's 3pm here what is it in singapore",
@@ -591,17 +525,6 @@
    "final_p": 0.8622886538505554
   },
   {
-   "text": "kal 6 baje gym ka event daal do",
-   "gold": "calendar.add",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 8,
-   "chars": 31,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.45915108919143677
-  },
-  {
    "text": "create a calendar entry for the client call at 2:30 on wednesday",
    "gold": "calendar.add",
    "kind": "worker",
@@ -655,17 +578,6 @@
    "stable_word": 2,
    "chars_left": 10,
    "final_p": 0.9876745343208313
-  },
-  {
-   "text": "aaj ka schedule dikhao",
-   "gold": "calendar.agenda",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 4,
-   "chars": 22,
-   "stable_word": 2,
-   "chars_left": 7,
-   "final_p": 0.5666706562042236
   },
   {
    "text": "how does my week look",
@@ -1075,17 +987,6 @@
    "final_p": 0.9911296367645264
   },
   {
-   "text": "mera tax return wala pdf dhundo",
-   "gold": "files.find",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 6,
-   "chars": 31,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.5348155498504639
-  },
-  {
    "text": "fnd my invoise",
    "gold": "files.find",
    "kind": "typo",
@@ -1460,17 +1361,6 @@
    "final_p": 0.7116937637329102
   },
   {
-   "text": "mere mails dikhao",
-   "gold": "mail.inbox",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 3,
-   "chars": 17,
-   "stable_word": 2,
-   "chars_left": 0,
-   "final_p": 0.8169549703598022
-  },
-  {
    "text": "check my email please",
    "gold": "mail.inbox",
    "kind": "natural",
@@ -1713,17 +1603,6 @@
    "final_p": 0.9945188164710999
   },
   {
-   "text": "gaana band karo",
-   "gold": "music.control",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 3,
-   "chars": 15,
-   "stable_word": 1,
-   "chars_left": 5,
-   "final_p": 0.9722031354904175
-  },
-  {
    "text": "resume playing",
    "gold": "music.control",
    "kind": "natural",
@@ -1755,17 +1634,6 @@
    "stable_word": 1,
    "chars_left": 7,
    "final_p": 0.9956620335578918
-  },
-  {
-   "text": "arijit singh ke gaane lagao",
-   "gold": "music.play",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 5,
-   "chars": 27,
-   "stable_word": 1,
-   "chars_left": 15,
-   "final_p": 0.8226416707038879
   },
   {
    "text": "play something to focus while i study",
@@ -1832,17 +1700,6 @@
    "stable_word": 1,
    "chars_left": 31,
    "final_p": 0.9910767078399658
-  },
-  {
-   "text": "mujhe kal subah dawai yaad dilana",
-   "gold": "reminders.remind",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 6,
-   "chars": 33,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.2435779720544815
   },
   {
    "text": "don't let me forget the dentist on friday",
@@ -1920,17 +1777,6 @@
    "stable_word": 3,
    "chars_left": 6,
    "final_p": 0.995814859867096
-  },
-  {
-   "text": "20 minute ka timer laga do",
-   "gold": "reminders.timer",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 6,
-   "chars": 26,
-   "stable_word": 1,
-   "chars_left": 17,
-   "final_p": 0.9878865480422974
   },
   {
    "text": "set my city to pune",
@@ -2076,17 +1922,6 @@
    "final_p": 0.9803598523139954
   },
   {
-   "text": "wifi band kar do",
-   "gold": "system.radio",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 4,
-   "chars": 16,
-   "stable_word": 0,
-   "chars_left": 12,
-   "final_p": 0.9331585168838501
-  },
-  {
    "text": "turn of the bluetoth",
    "gold": "system.radio",
    "kind": "typo",
@@ -2173,17 +2008,6 @@
    "stable_word": 1,
    "chars_left": 15,
    "final_p": 0.9948760867118835
-  },
-  {
-   "text": "awaaz kam karo",
-   "gold": "system.volume",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 3,
-   "chars": 14,
-   "stable_word": 0,
-   "chars_left": 9,
-   "final_p": 0.6296799182891846
   },
   {
    "text": "what's the capital of canada",
@@ -2285,17 +2109,6 @@
    "final_p": 0.9419887661933899
   },
   {
-   "text": "aaj mausam kaisa hai",
-   "gold": "web.weather",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 4,
-   "chars": 20,
-   "stable_word": 2,
-   "chars_left": 4,
-   "final_p": 0.8747772574424744
-  },
-  {
    "text": "how hot will it be this weekend in delhi",
    "gold": "web.weather",
    "kind": "natural",
@@ -2360,17 +2173,6 @@
    "stable_word": 2,
    "chars_left": 18,
    "final_p": 0.9414058923721313
-  },
-  {
-   "text": "rahul ko whatsapp pe bolo main aa raha hu",
-   "gold": "whatsapp.send_message",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 9,
-   "chars": 41,
-   "stable_word": 2,
-   "chars_left": 24,
-   "final_p": 0.9641388654708862
   },
   {
    "text": "message priya on whatsapp happy birthday",
@@ -3033,83 +2835,6 @@
    "final_p": 0.6727221608161926
   },
   {
-   "text": "chrome khol do",
-   "gold": "apps.open",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 3,
-   "chars": 14,
-   "stable_word": 0,
-   "chars_left": 8,
-   "final_p": 0.97099369764328
-  },
-  {
-   "text": "yaar notepad chalu kar",
-   "gold": "apps.open",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 4,
-   "chars": 22,
-   "stable_word": 1,
-   "chars_left": 10,
-   "final_p": 0.7309218049049377
-  },
-  {
-   "text": "zara excel kholna",
-   "gold": "apps.open",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 3,
-   "chars": 17,
-   "stable_word": 1,
-   "chars_left": 7,
-   "final_p": 0.5787175297737122
-  },
-  {
-   "text": "paint khol de bhai",
-   "gold": "apps.open",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 4,
-   "chars": 18,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.2359006404876709
-  },
-  {
-   "text": "spotify start karo na",
-   "gold": "apps.open",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 4,
-   "chars": 21,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.7786789536476135
-  },
-  {
-   "text": "mera calculator open kar do",
-   "gold": "apps.open",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 5,
-   "chars": 27,
-   "stable_word": 1,
-   "chars_left": 12,
-   "final_p": 0.9486626386642456
-  },
-  {
-   "text": "word kholiye",
-   "gold": "apps.open",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 2,
-   "chars": 12,
-   "stable_word": 0,
-   "chars_left": 8,
-   "final_p": 0.6501878499984741
-  },
-  {
    "text": "chrome open plz",
    "gold": "apps.open",
    "kind": "messy",
@@ -3154,17 +2879,6 @@
    "final_p": 0.8491454720497131
   },
   {
-   "text": "github website kholo",
-   "gold": "browser.site",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 3,
-   "chars": 20,
-   "stable_word": 0,
-   "chars_left": 14,
-   "final_p": 0.9945634007453918
-  },
-  {
    "text": "serach for cheap flihgts to goa",
    "gold": "browser.search",
    "kind": "typo",
@@ -3198,28 +2912,6 @@
    "final_p": 0.98784339427948
   },
   {
-   "text": "google pe biryani recipe search karo",
-   "gold": "browser.search",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 6,
-   "chars": 36,
-   "stable_word": 4,
-   "chars_left": 5,
-   "final_p": 0.8886085748672485
-  },
-  {
-   "text": "net par java jobs dhundo",
-   "gold": "browser.search",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 5,
-   "chars": 24,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.16099576652050018
-  },
-  {
    "text": "latst video from mkbhd",
    "gold": "browser.youtube_latest",
    "kind": "typo",
@@ -3229,17 +2921,6 @@
    "stable_word": 1,
    "chars_left": 11,
    "final_p": 0.9820153713226318
-  },
-  {
-   "text": "technical guruji ka naya video dikhao",
-   "gold": "browser.youtube_latest",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 6,
-   "chars": 37,
-   "stable_word": 4,
-   "chars_left": 7,
-   "final_p": 0.9593009352684021
   },
   {
    "text": "calcualte 45 times 19",
@@ -3264,28 +2945,6 @@
    "final_p": 0.9508535861968994
   },
   {
-   "text": "250 aur 375 jodo",
-   "gold": "calc.math",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 4,
-   "chars": 16,
-   "stable_word": 0,
-   "chars_left": 13,
-   "final_p": 0.9768106937408447
-  },
-  {
-   "text": "1200 ka 15 percent kitna hoga",
-   "gold": "calc.math",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 6,
-   "chars": 29,
-   "stable_word": 0,
-   "chars_left": 25,
-   "final_p": 0.938271701335907
-  },
-  {
    "text": "wen is the next ful moon",
    "gold": "calc.moon",
    "kind": "typo",
@@ -3308,17 +2967,6 @@
    "final_p": 0.610459566116333
   },
   {
-   "text": "tokyo mein abhi kya time hai",
-   "gold": "calc.time_in",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 6,
-   "chars": 28,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.31242308020591736
-  },
-  {
    "text": "shwo my calender for tmrw",
    "gold": "calendar.agenda",
    "kind": "typo",
@@ -3328,17 +2976,6 @@
    "stable_word": 3,
    "chars_left": 5,
    "final_p": 0.6642007231712341
-  },
-  {
-   "text": "aaj meri kaunsi meetings hai",
-   "gold": "calendar.agenda",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 5,
-   "chars": 28,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.3114817440509796
   },
   {
    "text": "ad lunch with sam on frday to my calender",
@@ -3361,17 +2998,6 @@
    "stable_word": null,
    "chars_left": 0,
    "final_p": 0.7989683151245117
-  },
-  {
-   "text": "3 baje wali meeting ko 4 baje kar do",
-   "gold": "calendar.move",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 9,
-   "chars": 36,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.44756171107292175
   },
   {
    "text": "am i fre thursday aftrnoon",
@@ -3440,17 +3066,6 @@
    "final_p": 0.680149495601654
   },
   {
-   "text": "koi naya mail aaya kya",
-   "gold": "mail.inbox",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 5,
-   "chars": 22,
-   "stable_word": 3,
-   "chars_left": 4,
-   "final_p": 0.8969504237174988
-  },
-  {
    "text": "send emial to ved saying hello",
    "gold": "mail.send",
    "kind": "typo",
@@ -3460,17 +3075,6 @@
    "stable_word": null,
    "chars_left": 0,
    "final_p": 0.7140824198722839
-  },
-  {
-   "text": "rahul ko mail bhejo ki meeting cancel hai",
-   "gold": "mail.send",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 8,
-   "chars": 41,
-   "stable_word": 5,
-   "chars_left": 11,
-   "final_p": 0.9646435976028442
   },
   {
    "text": "fnd the email from amazon",
@@ -3550,17 +3154,6 @@
    "final_p": 0.3228093087673187
   },
   {
-   "text": "mera resume kahan rakha hai",
-   "gold": "files.find",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 5,
-   "chars": 27,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.5698257684707642
-  },
-  {
    "text": "opne the report.pdf file",
    "gold": "files.open",
    "kind": "typo",
@@ -3570,17 +3163,6 @@
    "stable_word": 2,
    "chars_left": 5,
    "final_p": 0.700456440448761
-  },
-  {
-   "text": "notes.txt file kholo",
-   "gold": "files.open",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 3,
-   "chars": 20,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.6683043241500854
   },
   {
    "text": "mvoe report.pdf to documnts",
@@ -3660,39 +3242,6 @@
    "final_p": 0.9617520570755005
   },
   {
-   "text": "koi accha gaana bajao",
-   "gold": "music.play",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 4,
-   "chars": 21,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.6712507605552673
-  },
-  {
-   "text": "kishore kumar ke gaane sunao",
-   "gold": "music.play",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 5,
-   "chars": 28,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.690200686454773
-  },
-  {
-   "text": "thoda lofi chala do",
-   "gold": "music.play",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 4,
-   "chars": 19,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.40664270520210266
-  },
-  {
    "text": "paus the music",
    "gold": "music.control",
    "kind": "typo",
@@ -3726,28 +3275,6 @@
    "final_p": 0.24814419448375702
   },
   {
-   "text": "gaana roko",
-   "gold": "music.control",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 2,
-   "chars": 10,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.4050541818141937
-  },
-  {
-   "text": "agla gana lagao",
-   "gold": "music.control",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 3,
-   "chars": 15,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.599209725856781
-  },
-  {
    "text": "remid me to drink watr at 4pm",
    "gold": "reminders.remind",
    "kind": "typo",
@@ -3768,28 +3295,6 @@
    "stable_word": 0,
    "chars_left": 30,
    "final_p": 0.9947232007980347
-  },
-  {
-   "text": "mujhe 5 baje dawai lene ki yaad dilana",
-   "gold": "reminders.remind",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 8,
-   "chars": 38,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.1889771968126297
-  },
-  {
-   "text": "kal subah gym jaana yaad dila dena",
-   "gold": "reminders.remind",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 7,
-   "chars": 34,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.332085520029068
   },
   {
    "text": "set a tmer for 20 minuts",
@@ -3814,28 +3319,6 @@
    "final_p": 0.9824476838111877
   },
   {
-   "text": "10 minute ka timer lagao",
-   "gold": "reminders.timer",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 5,
-   "chars": 24,
-   "stable_word": 1,
-   "chars_left": 15,
-   "final_p": 0.9934751391410828
-  },
-  {
-   "text": "aadhe ghante ka timer laga do",
-   "gold": "reminders.timer",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 6,
-   "chars": 29,
-   "stable_word": 3,
-   "chars_left": 8,
-   "final_p": 0.4904381334781647
-  },
-  {
    "text": "set my ctiy to mumbai",
    "gold": "settings.place",
    "kind": "typo",
@@ -3845,17 +3328,6 @@
    "stable_word": 4,
    "chars_left": 0,
    "final_p": 0.9330201745033264
-  },
-  {
-   "text": "mera sheher pune set karo",
-   "gold": "settings.place",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 5,
-   "chars": 25,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.4087548553943634
   },
   {
    "text": "turn on do not distrub",
@@ -3869,17 +3341,6 @@
    "final_p": 0.9902976155281067
   },
   {
-   "text": "dnd chalu karo",
-   "gold": "system.dnd",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 3,
-   "chars": 14,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.7355762720108032
-  },
-  {
    "text": "lok my pc",
    "gold": "system.lock",
    "kind": "typo",
@@ -3889,17 +3350,6 @@
    "stable_word": 0,
    "chars_left": 6,
    "final_p": 0.9896091222763062
-  },
-  {
-   "text": "computer lock kardo",
-   "gold": "system.lock",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 3,
-   "chars": 19,
-   "stable_word": 1,
-   "chars_left": 6,
-   "final_p": 0.9894646406173706
   },
   {
    "text": "trun off wfi",
@@ -3924,28 +3374,6 @@
    "final_p": 0.9878045320510864
   },
   {
-   "text": "wifi band karo",
-   "gold": "system.radio",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 3,
-   "chars": 14,
-   "stable_word": 0,
-   "chars_left": 10,
-   "final_p": 0.9766932129859924
-  },
-  {
-   "text": "bluetooth chalu kar do",
-   "gold": "system.radio",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 4,
-   "chars": 22,
-   "stable_word": 0,
-   "chars_left": 13,
-   "final_p": 0.9848433136940002
-  },
-  {
    "text": "take a screnshoot",
    "gold": "system.screenshot",
    "kind": "typo",
@@ -3955,17 +3383,6 @@
    "stable_word": 2,
    "chars_left": 0,
    "final_p": 0.9127578735351562
-  },
-  {
-   "text": "screen ka photo le lo",
-   "gold": "system.screenshot",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 5,
-   "chars": 21,
-   "stable_word": 0,
-   "chars_left": 15,
-   "final_p": 0.8719757199287415
   },
   {
    "text": "volum up",
@@ -3990,28 +3407,6 @@
    "final_p": 0.9811825156211853
   },
   {
-   "text": "awaz badhao thodi",
-   "gold": "system.volume",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 3,
-   "chars": 17,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.21888601779937744
-  },
-  {
-   "text": "sound band kar",
-   "gold": "system.volume",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 3,
-   "chars": 14,
-   "stable_word": 1,
-   "chars_left": 4,
-   "final_p": 0.8735761046409607
-  },
-  {
    "text": "wether in delhi tomorow",
    "gold": "web.weather",
    "kind": "typo",
@@ -4032,28 +3427,6 @@
    "stable_word": null,
    "chars_left": 0,
    "final_p": 0.35988807678222656
-  },
-  {
-   "text": "aaj barish hogi kya",
-   "gold": "web.weather",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 4,
-   "chars": 19,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.6672633290290833
-  },
-  {
-   "text": "pune ka mausam batao",
-   "gold": "web.weather",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 4,
-   "chars": 20,
-   "stable_word": 1,
-   "chars_left": 13,
-   "final_p": 0.663878321647644
   },
   {
    "text": "who is the presdent of france",
@@ -4078,17 +3451,6 @@
    "final_p": 0.9781428575515747
   },
   {
-   "text": "taj mahal kisne banaya tha",
-   "gold": "web.fact",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 5,
-   "chars": 26,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.2700076997280121
-  },
-  {
    "text": "post in teams that im runing late",
    "gold": "chat.post",
    "kind": "typo",
@@ -4098,17 +3460,6 @@
    "stable_word": 2,
    "chars_left": 20,
    "final_p": 0.97385174036026
-  },
-  {
-   "text": "teams pe likh do ki build ho gaya",
-   "gold": "chat.post",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 8,
-   "chars": 33,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.17913134396076202
   },
   {
    "text": "whatsap mom that i reached",
@@ -4133,17 +3484,6 @@
    "final_p": 0.7871528267860413
   },
   {
-   "text": "papa ko whatsapp pe bolo main nikal gaya",
-   "gold": "whatsapp.send_message",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 8,
-   "chars": 40,
-   "stable_word": 4,
-   "chars_left": 16,
-   "final_p": 0.8361326456069946
-  },
-  {
    "text": "send the resme to priya on watsapp",
    "gold": "whatsapp.send_file",
    "kind": "typo",
@@ -4153,17 +3493,6 @@
    "stable_word": 6,
    "chars_left": 0,
    "final_p": 0.9786433577537537
-  },
-  {
-   "text": "rahul ko whatsapp pe report file bhej do",
-   "gold": "whatsapp.send_file",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 8,
-   "chars": 40,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.44782596826553345
   },
   {
    "text": "mornign brief",
@@ -4276,28 +3605,6 @@
    "final_p": 0.9844735860824585
   },
   {
-   "text": "mere liye chai bana do",
-   "gold": "OUT",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 5,
-   "chars": 22,
-   "stable_word": 3,
-   "chars_left": 3,
-   "final_p": 0.9849641919136047
-  },
-  {
-   "text": "mujhe ek kahani sunao",
-   "gold": "OUT",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 4,
-   "chars": 21,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.5433239936828613
-  },
-  {
    "text": "wirte me an esay on polution",
    "gold": "OUT",
    "kind": "typo",
@@ -4307,17 +3614,6 @@
    "stable_word": 5,
    "chars_left": 0,
    "final_p": 0.8374040722846985
-  },
-  {
-   "text": "bijli ka bill bhar do",
-   "gold": "OUT",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 5,
-   "chars": 21,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.4199317991733551
   },
   {
    "text": "opn chrom",
@@ -4340,17 +3636,6 @@
    "stable_word": null,
    "chars_left": 0,
    "final_p": 0.4679679870605469
-  },
-  {
-   "text": "yaar calculator chalu karo",
-   "gold": "apps.open",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 4,
-   "chars": 26,
-   "stable_word": 1,
-   "chars_left": 11,
-   "final_p": 0.7142577171325684
   },
   {
    "text": "open notepad and type hello world",
@@ -4386,17 +3671,6 @@
    "final_p": 0.9701651930809021
   },
   {
-   "text": "kal 6 baje alarm lagao",
-   "gold": "reminders.remind",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 5,
-   "chars": 22,
-   "stable_word": 3,
-   "chars_left": 6,
-   "final_p": 0.8689966201782227
-  },
-  {
    "text": "remnd me to cal mom tmrw at 5",
    "gold": "reminders.remind",
    "kind": "typo",
@@ -4419,17 +3693,6 @@
    "final_p": 0.976934552192688
   },
   {
-   "text": "arijit ke gaane chalao",
-   "gold": "music.play",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 4,
-   "chars": 22,
-   "stable_word": 2,
-   "chars_left": 7,
-   "final_p": 0.9399809241294861
-  },
-  {
    "text": "puase the sonng",
    "gold": "music.control",
    "kind": "typo",
@@ -4441,17 +3704,6 @@
    "final_p": 0.6422824859619141
   },
   {
-   "text": "awaaz thoda kam karo",
-   "gold": "system.volume",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 4,
-   "chars": 20,
-   "stable_word": 0,
-   "chars_left": 15,
-   "final_p": 0.7157177329063416
-  },
-  {
    "text": "tak a screnshot",
    "gold": "system.screenshot",
    "kind": "typo",
@@ -4461,28 +3713,6 @@
    "stable_word": 2,
    "chars_left": 0,
    "final_p": 0.9888239502906799
-  },
-  {
-   "text": "pc lock kar do",
-   "gold": "system.lock",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 4,
-   "chars": 14,
-   "stable_word": 1,
-   "chars_left": 7,
-   "final_p": 0.9879619479179382
-  },
-  {
-   "text": "mumbai ka mausam kaisa hai",
-   "gold": "web.weather",
-   "kind": "hinglish",
-   "final_right": false,
-   "words": 5,
-   "chars": 26,
-   "stable_word": null,
-   "chars_left": 0,
-   "final_p": 0.39660683274269104
   },
   {
    "text": "wats 18 persent of 2450",
@@ -4516,17 +3746,6 @@
    "stable_word": null,
    "chars_left": 0,
    "final_p": 0.4787019193172455
-  },
-  {
-   "text": "mummy ko whatsapp karo ki main late aaunga",
-   "gold": "whatsapp.send_message",
-   "kind": "hinglish",
-   "final_right": true,
-   "words": 8,
-   "chars": 42,
-   "stable_word": 3,
-   "chars_left": 20,
-   "final_p": 0.9200001358985901
   },
   {
    "text": "send the report to my manager",

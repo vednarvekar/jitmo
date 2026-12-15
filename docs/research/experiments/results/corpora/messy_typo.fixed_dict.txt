@@ -1,0 +1,148 @@
+# Messy set: typos, texting spellings and Hinglish across the tools. Written 14 Dec 2026 to
+# measure how often such requests end in a needless question or the wrong tool. NOT the
+# held-out set (testset/heldout.txt), and never used as training data.
+# Same format: skill | kind | input | expectation | note.
+# ------------------------------------------------------------------ apps.open
+apps.open|typo|opne notepad|run:apps.open|
+apps.open|typo|opn chrome pls|run:apps.open|
+apps.open|typo|launch spotify|run:apps.open|
+apps.open|typo|open excel|run:apps.open|
+apps.open|typo|oepn calculator|run:apps.open|
+apps.open|typo|start vs cod|run:apps.open|
+apps.open|typo|can u opn paint|run:apps.open|
+apps.open|typo|opn teh settings app|run:apps.open|
+apps.open|typo|pls launch discord|run:apps.open|
+apps.open|typo|open notepad|run:apps.open|
+apps.open|typo|opn file explorer|run:apps.open|
+apps.open|typo|start outlook|run:apps.open|
+apps.open|hinglish|chrome kholo do|run:apps.open|
+apps.open|hinglish|yaar notepad chalu kar|run:apps.open|
+apps.open|hinglish|zara excel kholna|run:apps.open|
+apps.open|hinglish|paint kholo de bhai|run:apps.open|
+apps.open|hinglish|spotify start karo na|run:apps.open|
+apps.open|hinglish|meera calculator open kar do|run:apps.open|
+apps.open|hinglish|word kholiye|run:apps.open|
+apps.open|messy|chrome open plz|run:apps.open|
+# ------------------------------------------------------------------ browser.site
+browser.site|typo|go to github|run:browser.site|
+browser.site|typo|opn youtube.com|run:browser.site|
+browser.site|typo|tak me to linkedin|run:browser.site|
+browser.site|hinglish|github website kholo|run:browser.site|
+# ------------------------------------------------------------------ browser.search
+browser.search|typo|search for cheap flights to goa|run:browser.search|
+browser.search|typo|google best phons under 20000|run:browser.search|
+browser.search|typo|searh python tutoral|run:browser.search|
+browser.search|hinglish|google pe biryani recipe search karo|run:browser.search|
+browser.search|hinglish|net par java jobs dhundo|run:browser.search|
+# ------------------------------------------------------------------ browser.youtube_latest
+browser.youtube_latest|typo|latst video from mkbhd|run:browser.youtube_latest|
+browser.youtube_latest|hinglish|technical guruji ka naya video dikhao|run:browser.youtube_latest|
+# ------------------------------------------------------------------ calc
+calc.math|typo|calculate 45 times 19|run:calc.math|
+calc.math|typo|whats teh square root of 625|run:calc.math|
+calc.math|hinglish|250 aur 375 jodo|run:calc.math|
+calc.math|hinglish|1200 ka 15 percent kitna yoga|run:calc.math|
+calc.moon|typo|wen is the next ful moon|run:calc.moon|
+calc.time_in|typo|wat tiem is it in london|run:calc.time_in|
+calc.time_in|hinglish|tokyo mein abhi kya time hai|run:calc.time_in|
+# ------------------------------------------------------------------ calendar
+calendar.agenda|typo|shwo my calender for tmrw|run:calendar.agenda|
+calendar.agenda|hinglish|aaj mere kaunsi meetings hai|run:calendar.agenda|
+calendar.add|typo|ad lunch with sam on frday to my calender|run:calendar.add|
+calendar.move|typo|mov my 3pm meting to 5|run:calendar.move|
+calendar.move|hinglish|3 baje ali meeting ko 4 baje kar do|run:calendar.move|
+calendar.free|typo|am i fre thursday afternoon|run:calendar.free|
+calendar.block|typo|blok 2 hours tomorow for focus|run:calendar.block|
+calendar.accept|typo|accept the invite from priya|run:calendar.accept|
+calendar.decline|typo|decline the 4pm invite|run:calendar.decline|
+calendar.invite|typo|invte rahul to the standup|run:calendar.invite|
+# ------------------------------------------------------------------ mail
+mail.inbox|typo|chek my inbox|run:mail.inbox|
+mail.inbox|hinglish|koi naya mail naya kya|run:mail.inbox|
+mail.send|typo|send emial to ved saying hello|run:mail.send|
+mail.send|hinglish|rahul ko mail bhejo ki meeting cancel hai|run:mail.send|
+mail.find|typo|fnd the email from amazon|run:mail.find|
+mail.summarize|typo|summarize the last email from boss|run:mail.summarize|
+mail.draft|typo|draft a reply to priya|run:mail.draft|
+mail.urgent|typo|any urgent mails|run:mail.urgent|
+mail.unanswered|typo|which emails havent i replyed to|run:mail.unanswered|
+mail.archive_newsletters|typo|archive all newsletters|run:mail.archive_newsletters|
+# ------------------------------------------------------------------ files
+files.find|typo|fnd the budget spreadsheet|run:files.find|
+files.find|hinglish|meera resume kahan rakha hai|run:files.find|
+files.open|typo|opne the report.pdf file|run:files.open|
+files.open|hinglish|notes.txt file kholo|run:files.open|
+files.move|typo|move report.pdf to documents|run:files.move|
+files.recent|typo|show my recent files|run:files.recent|
+files.email|typo|emial the invoice pdf to anita|run:files.email|
+files.share|typo|share the project folder with rahul|run:files.share|
+# ------------------------------------------------------------------ music
+music.play|typo|paly kesariya|run:music.play|
+music.play|typo|ply some lofi beats|run:music.play|
+music.play|typo|play believer by imagin dragons|run:music.play|
+music.play|hinglish|koi accha gaana bajao|run:music.play|
+music.play|hinglish|kishore kumar ke gaane sunao|run:music.play|
+music.play|hinglish|thoda lofi chala do|run:music.play|
+music.control|typo|paus the music|run:music.control|
+music.control|typo|nxt song|run:music.control|
+music.control|typo|skp this track|run:music.control|
+music.control|hinglish|gaana roko|run:music.control|
+music.control|hinglish|agla gana lagao|run:music.control|
+# ------------------------------------------------------------------ reminders
+reminders.remind|typo|remind me to drink watr at 4pm|run:reminders.remind|
+reminders.remind|typo|remind me tmrw to pay electricity bil|run:reminders.remind|
+reminders.remind|hinglish|mujhe 5 baje dawai lene ki yaad dilana|run:reminders.remind|
+reminders.remind|hinglish|kal subah gym jaana yaad dial dena|run:reminders.remind|
+reminders.timer|typo|set a timer for 20 minuts|run:reminders.timer|
+reminders.timer|typo|start 5 min timr|run:reminders.timer|
+reminders.timer|hinglish|10 minute ka timer lagao|run:reminders.timer|
+reminders.timer|hinglish|aadhe ghante ka timer lagao do|run:reminders.timer|
+# ------------------------------------------------------------------ system and settings
+settings.place|typo|set my city to mumbai|run:settings.place|
+settings.place|hinglish|meera sheher pune set karo|run:settings.place|
+system.dnd|typo|turn on do not distrub|run:system.dnd|
+system.dnd|hinglish|dnd chalu karo|run:system.dnd|
+system.lock|typo|lok my pc|run:system.lock|
+system.lock|hinglish|computer lock karo|run:system.lock|
+system.radio|typo|turn off wfi|run:system.radio|
+system.radio|typo|bluetoth on|run:system.radio|
+system.radio|hinglish|wifi band karo|run:system.radio|
+system.radio|hinglish|bluetooth chalu kar do|run:system.radio|
+system.screenshot|typo|take a screenshot|run:system.screenshot|
+system.screenshot|hinglish|screen ka photo le lo|run:system.screenshot|
+system.volume|typo|volume up|run:system.volume|
+system.volume|typo|mue the volume|run:system.volume|
+system.volume|hinglish|awaz badhao thodi|run:system.volume|
+system.volume|hinglish|sound band kar|run:system.volume|
+# ------------------------------------------------------------------ web
+web.weather|typo|wether in delhi tomorow|run:web.weather|
+web.weather|typo|wil it rian today|run:web.weather|
+web.weather|hinglish|aaj barish hogi kya|run:web.weather|
+web.weather|hinglish|pune ka mausam batao|run:web.weather|
+web.fact|typo|who is the president of france|run:web.fact|
+web.fact|typo|wat is teh capital of japn|run:web.fact|
+web.fact|hinglish|taj mahal kisne banaya tha|run:web.fact|
+# ------------------------------------------------------------------ chat, whatsapp
+chat.post|typo|post in teams that im running late|run:chat.post|
+chat.post|hinglish|teams pe like do ki build ho gaya|run:chat.post|
+whatsapp.send_message|typo|whatsapp mom that i reached|run:whatsapp.send_message|
+whatsapp.send_message|typo|snd a watsapp to rahul saying call me|run:whatsapp.send_message|
+whatsapp.send_message|hinglish|papa ko whatsapp pe bolo main nikal gaya|run:whatsapp.send_message|
+whatsapp.send_file|typo|send the resume to priya on watsapp|run:whatsapp.send_file|
+whatsapp.send_file|hinglish|rahul ko whatsapp pe report file bhej do|run:whatsapp.send_file|
+# ------------------------------------------------------------------ work
+work.morning_brief|typo|morning brief|run:work.morning_brief|
+work.morning_brief|typo|give me my daly briefing|run:work.morning_brief|
+work.send_report|typo|snd the weekly report to my manger|run:work.send_report|
+work.save_attachments|typo|save al attachmnts from todays mail|run:work.save_attachments|
+work.forward_attachment|typo|forward the atachment to anita|run:work.forward_attachment|
+work.event_from_email|typo|make a calender event from that emial|run:work.event_from_email|
+# ------------------------------------------------------------------ nothing fits
+none|typo|bok me a cab to the airport|decline|
+none|typo|order a pizza|decline|
+none|typo|shutdwn the computer|decline|
+none|typo|delete all my fiels|decline|
+none|hinglish|mere like chai bank do|decline|
+none|hinglish|mujhe ek kahan sunao|decline|
+none|typo|write me an say on polution|decline|
+none|hinglish|bijli ka bill bhai do|decline|

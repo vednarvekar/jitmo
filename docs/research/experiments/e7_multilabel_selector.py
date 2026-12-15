@@ -45,4 +45,4 @@ for mname, (m, feat) in models.items():
                 else: c["ask_has_gold" if g in S else "ask_no_gold"] += 1
             out[f"{mname} t={thr} {n}"] = c
             print(f"{mname:18s} t={thr} {n:10s} n={len(P[n]):3d} " + " ".join(f"{k}={v}" for k, v in c.items()), flush=True)
-json.dump(out, open("/exp/results/e7_multilabel.json", "w"), indent=1)
+json.dump(out, open("/exp/results/e7_multilabel_en.json", "w"), indent=1)

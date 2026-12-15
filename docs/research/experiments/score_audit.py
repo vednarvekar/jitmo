@@ -4,7 +4,7 @@ needless_ask     = failed, decision ASK (a question instead of the action)
 declined         = failed, decision DECLINE ("I can't do that")
 wrong_tool_ran   = failed, a tool ran (RUN/CONFIRM) and the routed skill is not the expected one (or the expected is 'none')
 right_tool_bad   = failed, the right tool was picked but its values/wording/outcome failed the check"""
-import re, sys
+import os, re, sys
 def load(path):
     rows = []
     for l in open(path, encoding="utf-8"):
@@ -12,6 +12,7 @@ def load(path):
         c = [x.strip() for x in re.split(r"(?<!\\)\|", l.strip().strip("|"))]
         if len(c) < 7: continue
         m = re.search(r"route=(\S+?)@", c[6])
+        if os.environ.get("ENGLISH") == "1" and c[1] == "hinglish": continue
         rows.append(dict(skill=c[0], kind=c[1], text=c[2].strip("`"), decision=c[4], what=c[5], verdict=c[6], route=m.group(1) if m else c[3].split("@")[0]))
     return rows
 def summarise(rows):

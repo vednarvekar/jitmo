@@ -1,0 +1,17 @@
+e2-messy_typo.md {'n': 83, 'right': 52, 'pct': 62.7, 'needless_ask': 4, 'declined': 4, 'wrong_tool_ran': 7, 'right_tool_bad': 16} 
+e2-messy_typo.fixed.md {'n': 83, 'right': 60, 'pct': 72.3, 'needless_ask': 3, 'declined': 1, 'wrong_tool_ran': 5, 'right_tool_bad': 14} 
+e2-messy_typo.fixed_guard_dict.md {'n': 83, 'right': 59, 'pct': 71.1, 'needless_ask': 4, 'declined': 1, 'wrong_tool_ran': 5, 'right_tool_bad': 14} 
+e2-heldout.md {'n': 244, 'right': 151, 'pct': 61.9, 'needless_ask': 8, 'declined': 10, 'wrong_tool_ran': 24, 'right_tool_bad': 51} 
+e2-heldout.fixed.md {'n': 244, 'right': 150, 'pct': 61.5, 'needless_ask': 8, 'declined': 10, 'wrong_tool_ran': 25, 'right_tool_bad': 51} 
+e2-heldout.fixed_guard_dict.md {'n': 244, 'right': 152, 'pct': 62.3, 'needless_ask': 8, 'declined': 9, 'wrong_tool_ran': 24, 'right_tool_bad': 51} 
+e2-messy24.md {'n': 17, 'right': 12, 'pct': 70.6, 'needless_ask': 3, 'declined': 0, 'wrong_tool_ran': 1, 'right_tool_bad': 1} 
+e2-messy24.fixed_guard_dict.md {'n': 17, 'right': 13, 'pct': 76.5, 'needless_ask': 3, 'declined': 0, 'wrong_tool_ran': 0, 'right_tool_bad': 1} 
+e2-audit_corpus.md {'n': 712, 'right': 575, 'pct': 80.8, 'needless_ask': 4, 'declined': 9, 'wrong_tool_ran': 26, 'right_tool_bad': 95} 
+e2-audit_corpus.fixed.md {'n': 712, 'right': 570, 'pct': 80.1, 'needless_ask': 6, 'declined': 11, 'wrong_tool_ran': 26, 'right_tool_bad': 97} 
+e2-audit_corpus.fixed_guard_dict.md {'n': 712, 'right': 579, 'pct': 81.3, 'needless_ask': 4, 'declined': 9, 'wrong_tool_ran': 26, 'right_tool_bad': 91} 
+e2-messy_typo.fixed_dict.md {'n': 83, 'right': 59, 'pct': 71.1, 'needless_ask': 4, 'declined': 1, 'wrong_tool_ran': 4, 'right_tool_bad': 15} 
+e2-heldout.fixed_dict.md {'n': 244, 'right': 152, 'pct': 62.3, 'needless_ask': 8, 'declined': 9, 'wrong_tool_ran': 24, 'right_tool_bad': 51} 
+e2-messy24.fixed_dict.md {'n': 17, 'right': 13, 'pct': 76.5, 'needless_ask': 3, 'declined': 0, 'wrong_tool_ran': 0, 'right_tool_bad': 1} 
+e2-messy_typo.fixed_dict.md {'n': 83, 'right': 59, 'pct': 71.1, 'needless_ask': 4, 'declined': 1, 'wrong_tool_ran': 4, 'right_tool_bad': 15} 
+e2-heldout.fixed_dict.md {'n': 244, 'right': 152, 'pct': 62.3, 'needless_ask': 8, 'declined': 9, 'wrong_tool_ran': 24, 'right_tool_bad': 51} 
+e2-messy24.fixed_dict.md {'n': 17, 'right': 13, 'pct': 76.5, 'needless_ask': 3, 'declined': 0, 'wrong_tool_ran': 0, 'right_tool_bad': 1} 

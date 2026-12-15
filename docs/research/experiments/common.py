@@ -53,12 +53,18 @@ def load_train(skills):
     return rows
 
 
+import os
+ENGLISH = os.environ.get("ENGLISH", "1") == "1"
+
+
 def load_set(path, skills):
     """Rows (text, gold, kind, source) for plain `run:<skill>` and `decline` lines."""
     out = []
     for line in open(path, encoding="utf-8"):
         p = line.rstrip("\n").split("|")
         if not line.strip() or line.startswith("#") or len(p) < 4 or "&&" in p[2] or p[2].startswith("<") or not p[2].strip():
+            continue
+        if ENGLISH and p[1] == "hinglish":
             continue
         first = p[3].split(";")[0]
         if first.startswith("run:") and first[4:].split("/")[0] in skills:
