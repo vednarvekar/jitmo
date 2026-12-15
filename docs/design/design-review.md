@@ -136,7 +136,7 @@ flowchart LR
   0. Option A's step 1-2 first (typed `Call`).
   1. *Shadow mode*: the reader runs next to the rules in the audit and the app log; nothing changes for the user.
   2. For one skill at a time, the reader's value is used when the rules fail or when both agree; the rules still win on a conflict.
-  3. Delete a rule block only after the reader beats it on its own rows (cleanup is net +31/−1 today, so it must be beaten, not assumed bad). One block per commit.
+  3. Delete a rule block only after the reader beats it on its own rows (the English cleanup is net +11/−0 today, so it must be beaten, not assumed bad). One block per commit.
   4. Drop the Gemma agree rule when the reader replaces the second opinion.
 - **Risk.** Medium-high: (a) latency, because every request with arguments needs a decode (about 12-25 tokens; **not measured cleanly**); mitigate with early start on a typing pause and the MiniLM ≥0.95 fast path for argument-free skills; (b) 270M may not hold on messy typing; (c) small-model, no-fit detection is weak in the literature; keep MiniLM's vote for "none".
 - **One-day experiment** (Colab T4 about 20 min to train + Docker to score). Fine-tune Gemma 270M on the typed-call format, score on e2e, heldout and messy. **Pass line, all of: tool accuracy on English e2e tool requests ≥ 90% (MiniLM today); value match ≥ 85% on the 43 English value-checked e2e requests (engine 74%, raw Gemma 81%); zero new wrong actions when combined with the grounding check; warm p50 ≤ 600 ms for a 25-token reply on 2 CPUs.** Kill line: value match < 74% or tool accuracy < 87%. A zero-cost pre-check is done: raw Gemma already reaches 81% on values.
