@@ -292,10 +292,10 @@ Shape: a single 270M model, fine-tuned on our rows, emits the whole call `call:<
 FunctionGemma: same size as ours, already knows the format, Google reports 58% to 85% on its Mobile Actions set after tuning, VENDOR).
 It would replace the picker, the second opinion and the value rules with one model, so it is the biggest possible simplification, and the one the research gives the least proof for on **typos** (no published test).
 Notebook: `experiments/colab_single_call_finetune.ipynb` (self-contained: our 4,263 rows are embedded; T4 GPU; pinned versions from the structured notebook that ran).
-It trains two models one after the other and **saves each (Drive copy and zip download) before starting the next**: `fg-clean` (our rows) and `fg-typo` (rows plus one noised copy each),
-and prints action and action+what accuracy on 80 held-back rows, clean and typo-noised. Needs a Hugging Face read token typed by the owner (the base model is gated by the Gemma terms).
+It trains two models one after the other and **downloads each zip before starting the next** (no Drive, no login): `fg-clean` (our English rows, 3,675 kept of 4,263; Hindi-marker rows dropped) and `fg-typo` (rows plus one noised copy each),
+and prints action and action+what accuracy on 80 held-back rows (clean and typo-noised) and action accuracy on 22 hand-written misspelt English requests. **No token needed**: the base is the ungated copy `unsloth/functiongemma-270m-it` (page checked: exists, no gate text; download not tried), with a fallback to `unsloth/gemma-3-270m-it` that the earlier notebook used.
 Written without a GPU, so it is **untested**; the notebook it reuses did run. After the run, the real test is `heldout.txt` and `messy_typo.txt` in Docker with the merged model through `llama-server` (scripts exist: `Jitmo-sandbox/tools/score_gemma.py`).
-Pass rule I would use: on `messy_typo` it must beat 80 of 83 (the typo head, E1) on tool pick **and** have at most 3 wrong tools, else keep the two-reader design.
+Pass rule: on `messy_typo` English requests it must pick the right tool on **more than 80 of 83** and have **at most 3 wrong tools**, else keep the two-reader design.
 
 ### Three different shapes, and the code each would let us delete
 
