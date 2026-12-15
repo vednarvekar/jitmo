@@ -1,0 +1,498 @@
+{
+ "res": {
+  "A head": {
+   "heldout": {
+    "n": 262,
+    "right": 218,
+    "wrong": 37,
+    "ask": 0
+   },
+   "messy_typo": {
+    "n": 129,
+    "right": 97,
+    "wrong": 23,
+    "ask": 0
+   },
+   "messy24": {
+    "n": 24,
+    "right": 18,
+    "wrong": 4,
+    "ask": 0
+   }
+  },
+  "B typo head": {
+   "heldout": {
+    "n": 262,
+    "right": 231,
+    "wrong": 25,
+    "ask": 0
+   },
+   "messy_typo": {
+    "n": 129,
+    "right": 106,
+    "wrong": 7,
+    "ask": 0
+   },
+   "messy24": {
+    "n": 24,
+    "right": 21,
+    "wrong": 2,
+    "ask": 0
+   }
+  },
+  "C kNN ft-emb": {
+   "heldout": {
+    "n": 262,
+    "right": 219,
+    "wrong": 42,
+    "ask": 0
+   },
+   "messy_typo": {
+    "n": 129,
+    "right": 104,
+    "wrong": 23,
+    "ask": 0
+   },
+   "messy24": {
+    "n": 24,
+    "right": 21,
+    "wrong": 3,
+    "ask": 0
+   }
+  },
+  "D base kNN skill-examples": {
+   "heldout": {
+    "n": 262,
+    "right": 135,
+    "wrong": 127,
+    "ask": 0
+   },
+   "messy_typo": {
+    "n": 129,
+    "right": 53,
+    "wrong": 76,
+    "ask": 0
+   },
+   "messy24": {
+    "n": 24,
+    "right": 12,
+    "wrong": 12,
+    "ask": 0
+   }
+  },
+  "D2 base kNN all-train": {
+   "heldout": {
+    "n": 262,
+    "right": 202,
+    "wrong": 56,
+    "ask": 0
+   },
+   "messy_typo": {
+    "n": 129,
+    "right": 93,
+    "wrong": 33,
+    "ask": 0
+   },
+   "messy24": {
+    "n": 24,
+    "right": 18,
+    "wrong": 6,
+    "ask": 0
+   }
+  },
+  "E char-ngram LR": {
+   "heldout": {
+    "n": 262,
+    "right": 219,
+    "wrong": 34,
+    "ask": 0
+   },
+   "messy_typo": {
+    "n": 129,
+    "right": 112,
+    "wrong": 8,
+    "ask": 0
+   },
+   "messy24": {
+    "n": 24,
+    "right": 21,
+    "wrong": 3,
+    "ask": 0
+   }
+  },
+  "F char-ngram LR +typo aug": {
+   "heldout": {
+    "n": 262,
+    "right": 219,
+    "wrong": 34,
+    "ask": 0
+   },
+   "messy_typo": {
+    "n": 129,
+    "right": 113,
+    "wrong": 9,
+    "ask": 0
+   },
+   "messy24": {
+    "n": 24,
+    "right": 21,
+    "wrong": 3,
+    "ask": 0
+   }
+  },
+  "A+E agree else ask": {
+   "heldout": {
+    "n": 262,
+    "right": 202,
+    "wrong": 16,
+    "ask": 42
+   },
+   "messy_typo": {
+    "n": 129,
+    "right": 93,
+    "wrong": 3,
+    "ask": 29
+   },
+   "messy24": {
+    "n": 24,
+    "right": 17,
+    "wrong": 0,
+    "ask": 7
+   }
+  },
+  "A+F agree else ask": {
+   "heldout": {
+    "n": 262,
+    "right": 203,
+    "wrong": 15,
+    "ask": 41
+   },
+   "messy_typo": {
+    "n": 129,
+    "right": 94,
+    "wrong": 5,
+    "ask": 27
+   },
+   "messy24": {
+    "n": 24,
+    "right": 17,
+    "wrong": 1,
+    "ask": 6
+   }
+  },
+  "A+C agree else ask": {
+   "heldout": {
+    "n": 262,
+    "right": 214,
+    "wrong": 28,
+    "ask": 19
+   },
+   "messy_typo": {
+    "n": 129,
+    "right": 93,
+    "wrong": 12,
+    "ask": 23
+   },
+   "messy24": {
+    "n": 24,
+    "right": 18,
+    "wrong": 2,
+    "ask": 4
+   }
+  },
+  "A+D agree else ask": {
+   "heldout": {
+    "n": 262,
+    "right": 129,
+    "wrong": 8,
+    "ask": 125
+   },
+   "messy_typo": {
+    "n": 129,
+    "right": 50,
+    "wrong": 4,
+    "ask": 75
+   },
+   "messy24": {
+    "n": 24,
+    "right": 12,
+    "wrong": 1,
+    "ask": 11
+   }
+  },
+  "B+F agree else ask": {
+   "heldout": {
+    "n": 262,
+    "right": 212,
+    "wrong": 14,
+    "ask": 33
+   },
+   "messy_typo": {
+    "n": 129,
+    "right": 103,
+    "wrong": 4,
+    "ask": 16
+   },
+   "messy24": {
+    "n": 24,
+    "right": 19,
+    "wrong": 1,
+    "ask": 4
+   }
+  },
+  "vote 3 of (A,B,F)": {
+   "heldout": {
+    "n": 262,
+    "right": 201,
+    "wrong": 13,
+    "ask": 46
+   },
+   "messy_typo": {
+    "n": 129,
+    "right": 91,
+    "wrong": 2,
+    "ask": 34
+   },
+   "messy24": {
+    "n": 24,
+    "right": 16,
+    "wrong": 1,
+    "ask": 7
+   }
+  },
+  "vote 2 of (A,F,C)": {
+   "heldout": {
+    "n": 262,
+    "right": 220,
+    "wrong": 31,
+    "ask": 7
+   },
+   "messy_typo": {
+    "n": 129,
+    "right": 104,
+    "wrong": 14,
+    "ask": 7
+   },
+   "messy24": {
+    "n": 24,
+    "right": 21,
+    "wrong": 2,
+    "ask": 1
+   }
+  },
+  "A head act if p>=0.79 (cal wrong<= 0.02)": {
+   "heldout": {
+    "n": 262,
+    "right": 198,
+    "wrong": 16,
+    "ask": 46
+   },
+   "messy_typo": {
+    "n": 129,
+    "right": 73,
+    "wrong": 6,
+    "ask": 50
+   },
+   "messy24": {
+    "n": 24,
+    "right": 14,
+    "wrong": 1,
+    "ask": 9
+   }
+  },
+  "A head act if p>=0.33 (cal wrong<= 0.05)": {
+   "heldout": {
+    "n": 262,
+    "right": 216,
+    "wrong": 33,
+    "ask": 6
+   },
+   "messy_typo": {
+    "n": 129,
+    "right": 92,
+    "wrong": 14,
+    "ask": 16
+   },
+   "messy24": {
+    "n": 24,
+    "right": 17,
+    "wrong": 4,
+    "ask": 1
+   }
+  },
+  "B typo head act if p>=0.83 (cal wrong<= 0.02)": {
+   "heldout": {
+    "n": 262,
+    "right": 196,
+    "wrong": 12,
+    "ask": 51
+   },
+   "messy_typo": {
+    "n": 129,
+    "right": 94,
+    "wrong": 2,
+    "ask": 28
+   },
+   "messy24": {
+    "n": 24,
+    "right": 18,
+    "wrong": 1,
+    "ask": 4
+   }
+  },
+  "B typo head act if p>=0.30 (cal wrong<= 0.05)": {
+   "heldout": {
+    "n": 262,
+    "right": 230,
+    "wrong": 24,
+    "ask": 2
+   },
+   "messy_typo": {
+    "n": 129,
+    "right": 105,
+    "wrong": 6,
+    "ask": 4
+   },
+   "messy24": {
+    "n": 24,
+    "right": 21,
+    "wrong": 2,
+    "ask": 0
+   }
+  }
+ },
+ "kinds": {
+  "A head": {
+   "natural": [
+    102,
+    90,
+    0,
+    11
+   ],
+   "student": [
+    40,
+    34,
+    0,
+    6
+   ],
+   "worker": [
+    86,
+    78,
+    0,
+    7
+   ],
+   "hinglish": [
+    64,
+    36,
+    0,
+    16
+   ],
+   "typo": [
+    91,
+    74,
+    0,
+    15
+   ],
+   "partial": [
+    7,
+    2,
+    0,
+    5
+   ],
+   "messy": [
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "F char": {
+   "natural": [
+    102,
+    88,
+    0,
+    13
+   ],
+   "student": [
+    40,
+    36,
+    0,
+    4
+   ],
+   "worker": [
+    86,
+    74,
+    0,
+    9
+   ],
+   "hinglish": [
+    64,
+    45,
+    0,
+    7
+   ],
+   "typo": [
+    91,
+    86,
+    0,
+    5
+   ],
+   "partial": [
+    7,
+    2,
+    0,
+    5
+   ],
+   "messy": [
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "A+F agree": {
+   "natural": [
+    102,
+    85,
+    10,
+    7
+   ],
+   "student": [
+    40,
+    33,
+    6,
+    1
+   ],
+   "worker": [
+    86,
+    71,
+    10,
+    4
+   ],
+   "hinglish": [
+    64,
+    32,
+    24,
+    3
+   ],
+   "typo": [
+    91,
+    73,
+    16,
+    2
+   ],
+   "partial": [
+    7,
+    2,
+    2,
+    3
+   ],
+   "messy": [
+    1,
+    1,
+    0,
+    0
+   ]
+  }
+ }
+}

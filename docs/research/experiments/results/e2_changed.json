@@ -1,0 +1,31 @@
+{
+ "messy_typo": {
+  "hinglish": "16/46 changed",
+  "messy": "0/1 changed",
+  "typo": "49/82 changed"
+ },
+ "heldout": {
+  "hinglish": "5/18 changed",
+  "natural": "0/102 changed",
+  "partial": "0/7 changed",
+  "student": "0/40 changed",
+  "typo": "4/9 changed",
+  "worker": "0/86 changed"
+ },
+ "messy24": {
+  "chain": "0/1 changed",
+  "hinglish": "0/7 changed",
+  "notes": "0/1 changed",
+  "outofscope": "0/2 changed",
+  "plain": "0/1 changed",
+  "typo": "8/12 changed"
+ },
+ "audit_corpus": {
+  "adversarial": "1/118 changed",
+  "ambiguous": "0/117 changed",
+  "clean": "0/207 changed",
+  "partial": "0/99 changed",
+  "slang": "3/93 changed",
+  "typo": "41/78 changed"
+ }
+}

@@ -1,0 +1,226 @@
+[
+ {
+  "text": "hold friday 3 to 5 so nobody books me",
+  "engine_today": "asked 'for how long?'",
+  "gold": "Fri 15:00-17:00",
+  "recognizers": [
+   {
+    "text": "friday 3 to 5",
+    "type": "datetimeV2.datetimerange",
+    "value": null
+   }
+  ]
+ },
+ {
+  "text": "push my 3pm to 4",
+  "engine_today": "asked 'to when?'",
+  "gold": "15:00 -> 16:00",
+  "recognizers": [
+   {
+    "text": "3pm to 4",
+    "type": "datetimeV2.timerange",
+    "value": {
+     "timex": "(T15,T16,PT1H)",
+     "type": "timerange",
+     "start": "15:00:00",
+     "end": "16:00:00"
+    }
+   }
+  ]
+ },
+ {
+  "text": "mov my 3pm meting to 5",
+  "engine_today": "failed 'say move my 3pm to tomorrow'",
+  "gold": "15:00 -> 17:00 (pm by context)",
+  "recognizers": [
+   {
+    "text": "3pm",
+    "type": "datetimeV2.time",
+    "value": {
+     "timex": "T15",
+     "type": "time",
+     "value": "15:00:00"
+    }
+   }
+  ]
+ },
+ {
+  "text": "shift tomorrow's standup an hour later",
+  "engine_today": "asked 'which meeting and to when?'",
+  "gold": "tomorrow, +1 hour",
+  "recognizers": [
+   {
+    "text": "tomorrow",
+    "type": "datetimeV2.date",
+    "value": {
+     "timex": "2026-11-10",
+     "type": "date",
+     "value": "2026-11-10"
+    }
+   },
+   {
+    "text": "an hour later",
+    "type": "datetimeV2.datetime",
+    "value": {
+     "timex": "2026-11-09T11:00:00",
+     "type": "datetime",
+     "value": "2026-11-09 11:00:00"
+    }
+   }
+  ]
+ },
+ {
+  "text": "count down 10 minutes",
+  "engine_today": "asked 'when should I remind you?'",
+  "gold": "duration 10 min (timer)",
+  "recognizers": [
+   {
+    "text": "10 minutes",
+    "type": "datetimeV2.duration",
+    "value": {
+     "timex": "PT10M",
+     "type": "duration",
+     "value": "600"
+    }
+   }
+  ]
+ },
+ {
+  "text": "set a tmer for 20 minuts",
+  "engine_today": "asked 'when should I remind you?'",
+  "gold": "duration 20 min (typo)",
+  "recognizers": []
+ },
+ {
+  "text": "reserve a study slot on sunday afternoon",
+  "engine_today": "asked 'for how long?'",
+  "gold": "Sun afternoon (part of day)",
+  "recognizers": [
+   {
+    "text": "sunday afternoon",
+    "type": "datetimeV2.datetimerange",
+    "value": {
+     "timex": "XXXX-WXX-7TAF",
+     "type": "datetimerange",
+     "start": "2026-11-08 12:00:00",
+     "end": "2026-11-08 16:00:00"
+    }
+   }
+  ]
+ },
+ {
+  "text": "reschedule the review to friday morning",
+  "engine_today": "asked 'which meeting and to when?'",
+  "gold": "Fri morning",
+  "recognizers": [
+   {
+    "text": "friday morning",
+    "type": "datetimeV2.datetimerange",
+    "value": {
+     "timex": "XXXX-WXX-5TMO",
+     "type": "datetimerange",
+     "start": "2026-11-06 08:00:00",
+     "end": "2026-11-06 12:00:00"
+    }
+   }
+  ]
+ },
+ {
+  "text": "create a calendar entry for the client call at 2:30 on wednesday",
+  "engine_today": "asked 'which time? 2:30 in the afternoon'",
+  "gold": "Wed 14:30 (am/pm by context)",
+  "recognizers": [
+   {
+    "text": "2:30 on wednesday",
+    "type": "datetimeV2.datetime",
+    "value": {
+     "timex": "XXXX-WXX-3T02:30",
+     "type": "datetime",
+     "value": "2026-11-04 02:30:00"
+    }
+   }
+  ]
+ },
+ {
+  "text": "schedule lunch with priya tomorrow at 1",
+  "engine_today": "asked 'which time? 1 in the afternoon'",
+  "gold": "tomorrow 13:00",
+  "recognizers": [
+   {
+    "text": "tomorrow at 1",
+    "type": "datetimeV2.datetime",
+    "value": {
+     "timex": "2026-11-10T01",
+     "type": "datetime",
+     "value": "2026-11-10 01:00:00"
+    }
+   }
+  ]
+ },
+ {
+  "text": "kal 6 baje alarm lagao",
+  "engine_today": "asked 'morning or evening'",
+  "gold": "tomorrow 06:00 (alarm)",
+  "recognizers": []
+ },
+ {
+  "text": "3 baje wali meeting ko 4 baje kar do",
+  "engine_today": "asked 'what would you like to do?'",
+  "gold": "15:00 -> 16:00",
+  "recognizers": []
+ },
+ {
+  "text": "aadhe ghante ka timer laga do",
+  "engine_today": "30 minutes (correct)",
+  "gold": "30 min",
+  "recognizers": []
+ },
+ {
+  "text": "wake me in half an hour",
+  "engine_today": "10:30 today (correct)",
+  "gold": "+30 min",
+  "recognizers": []
+ },
+ {
+  "text": "block two hours tomorrow morning for deep work",
+  "engine_today": "09:00-11:00 (correct)",
+  "gold": "tomorrow morning, 2 h",
+  "recognizers": [
+   {
+    "text": "two hours",
+    "type": "datetimeV2.duration",
+    "value": {
+     "timex": "PT2H",
+     "type": "duration",
+     "value": "7200"
+    }
+   },
+   {
+    "text": "tomorrow morning",
+    "type": "datetimeV2.datetimerange",
+    "value": {
+     "timex": "2026-11-10TMO",
+     "type": "datetimerange",
+     "start": "2026-11-10 08:00:00",
+     "end": "2026-11-10 12:00:00"
+    }
+   }
+  ]
+ },
+ {
+  "text": "set a 90 second timer",
+  "engine_today": "1 min 30 s (correct)",
+  "gold": "90 s",
+  "recognizers": [
+   {
+    "text": "90 second",
+    "type": "datetimeV2.duration",
+    "value": {
+     "timex": "PT90S",
+     "type": "duration",
+     "value": "90"
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,674 @@
+{
+ "free": {
+  "right": 337,
+  "n": 408,
+  "wrong": 70,
+  "bad_output": 1,
+  "p50_ms": 862.1418476104736,
+  "p95_ms": 2378.3886432647705,
+  "mean_tokens": 16.21078431372549,
+  "by_kind": {
+   "chain": "1/1",
+   "hinglish": "53/70",
+   "messy": "1/1",
+   "natural": "89/102",
+   "notes": "1/1",
+   "outofscope": "2/2",
+   "partial": "1/2",
+   "plain": "1/1",
+   "student": "34/40",
+   "typo": "81/102",
+   "worker": "73/86"
+  },
+  "samples": [
+   {
+    "text": "opne notepad",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"notepad\",\"details\":\"\"}"
+   },
+   {
+    "text": "opn chrome pls",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"chrome\",\"details\":\"\"}"
+   },
+   {
+    "text": "lanch spotfy",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"flashlight\",\"details\":\"\"}"
+   },
+   {
+    "text": "opem excel",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"excel\",\"details\":\"\"}"
+   },
+   {
+    "text": "oepn calculator",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"calculator\",\"details\":\"\"}"
+   },
+   {
+    "text": "stat vs cod",
+    "gold": "apps.open",
+    "out": "{\"action\":\"calculate\",\"what\":\"stat\",\"details\":\"\"}"
+   },
+   {
+    "text": "can u opn paint",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"paint\",\"details\":\"\"}"
+   },
+   {
+    "text": "opn teh settings app",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"settings\",\"details\":\"\"}"
+   },
+   {
+    "text": "pls lauch discrod",
+    "gold": "apps.open",
+    "out": "{\"action\":\"volume\",\"what\":\"down\",\"details\":\"\"}"
+   },
+   {
+    "text": "open notpad",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"notpad\",\"details\":\"\"}"
+   },
+   {
+    "text": "opn file explrer",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open file\",\"what\":\"expression\",\"details\":\"\"}"
+   },
+   {
+    "text": "strat outlok",
+    "gold": "apps.open",
+    "out": "{\"action\":\"control music\",\"what\":\"pause\",\"details\":\"\"}"
+   },
+   {
+    "text": "chrome khol do",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"chrome\",\"details\":\"\"}"
+   },
+   {
+    "text": "yaar notepad chalu kar",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"notepad\",\"details\":\"\"}"
+   },
+   {
+    "text": "zara excel kholna",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"excel\",\"details\":\"\"}"
+   },
+   {
+    "text": "paint khol de bhai",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"paint\",\"details\":\"\"}"
+   },
+   {
+    "text": "spotify start karo na",
+    "gold": "apps.open",
+    "out": "{\"action\":\"play music\",\"what\":\"spotify\",\"details\":\"\"}"
+   },
+   {
+    "text": "mera calculator open kar do",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"calculator\",\"details\":\"\"}"
+   },
+   {
+    "text": "word kholiye",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"word\",\"details\":\"\"}"
+   },
+   {
+    "text": "chrome open plz",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"chrome\",\"details\":\"\"}"
+   },
+   {
+    "text": "go to gihub",
+    "gold": "browser.site",
+    "out": "{\"action\":\"open website\",\"what\":\"google\",\"details\":\"\"}"
+   },
+   {
+    "text": "opn youtube.com",
+    "gold": "browser.site",
+    "out": "{\"action\":\"open website\",\"what\":\"youtube\",\"details\":\"\"}"
+   },
+   {
+    "text": "tak me to linkdin",
+    "gold": "browser.site",
+    "out": "{\"action\":\"share folder\",\"what\":\"downloads\",\"details\":\"din\"}"
+   },
+   {
+    "text": "github website kholo",
+    "gold": "browser.site",
+    "out": "{\"action\":\"open website\",\"what\":\"github\",\"details\":\"\"}"
+   },
+   {
+    "text": "serach for cheap flihgts to goa",
+    "gold": "browser.search",
+    "out": "{\"action\":\"search the web\",\"what\":\"cheap flights to goa\",\"details\":\"\"}"
+   },
+   {
+    "text": "gogle best phons under 20000",
+    "gold": "browser.search",
+    "out": "{\"action\":\"search the web\",\"what\":\"best phons under 20000\",\"details\":\"\"}"
+   },
+   {
+    "text": "searh python tutoral",
+    "gold": "browser.search",
+    "out": "{\"action\":\"open app\",\"what\":\"python tutorial\",\"details\":\"\"}"
+   },
+   {
+    "text": "google pe biryani recipe search karo",
+    "gold": "browser.search",
+    "out": "{\"action\":\"search the web\",\"what\":\"pepper biryani recipe\",\"details\":\"\"}"
+   },
+   {
+    "text": "net par java jobs dhundo",
+    "gold": "browser.search",
+    "out": "{\"action\":\"open website\",\"what\":\"java jobs\",\"details\":\"\"}"
+   },
+   {
+    "text": "latst video from mkbhd",
+    "gold": "browser.youtube_latest",
+    "out": "{\"action\":\"latest youtube video\",\"what\":\"mkbhd\",\"details\":\"\"}"
+   },
+   {
+    "text": "technical guruji ka naya video dikhao",
+    "gold": "browser.youtube_latest",
+    "out": "{\"action\":\"latest youtube video\",\"what\":\"technical gurus\",\"details\":\"\"}"
+   },
+   {
+    "text": "calcualte 45 times 19",
+    "gold": "calc.math",
+    "out": "{\"action\":\"calculate\",\"what\":\"45 times 19\",\"details\":\"\"}"
+   },
+   {
+    "text": "whats teh sqaure root of 625",
+    "gold": "calc.math",
+    "out": "{\"action\":\"calculate\",\"what\":\"square root of 625\",\"details\":\"\"}"
+   },
+   {
+    "text": "250 aur 375 jodo",
+    "gold": "calc.math",
+    "out": "{\"action\":\"calculate\",\"what\":\"250 plus 375\",\"details\":\"\"}"
+   },
+   {
+    "text": "1200 ka 15 percent kitna hoga",
+    "gold": "calc.math",
+    "out": "{\"action\":\"calculate\",\"what\":\"1200 minus 15 percent\",\"details\":\"\"}"
+   },
+   {
+    "text": "wen is the next ful moon",
+    "gold": "calc.moon",
+    "out": "{\"action\":\"moon phase\",\"what\":\"\",\"details\":\"\"}"
+   },
+   {
+    "text": "wat tiem is it in londn",
+    "gold": "calc.time_in",
+    "out": "{\"action\":\"time in place\",\"what\":\"london\",\"details\":\"\"}"
+   },
+   {
+    "text": "tokyo mein abhi kya time hai",
+    "gold": "calc.time_in",
+    "out": "{\"action\":\"time in place\",\"what\":\"tokyo\",\"details\":\"\"}"
+   },
+   {
+    "text": "shwo my calender for tmrw",
+    "gold": "calendar.agenda",
+    "out": "{\"action\":\"show agenda\",\"what\":\"tomorrow\",\"details\":\"\"}"
+   },
+   {
+    "text": "aaj meri kaunsi meetings hai",
+    "gold": "calendar.agenda",
+    "out": "{\"action\":\"meeting prep\",\"what\":\"me\",\"details\":\"\"}"
+   }
+  ]
+ },
+ "schema full": {
+  "right": 337,
+  "n": 408,
+  "wrong": 71,
+  "bad_output": 0,
+  "p50_ms": 828.7426233291626,
+  "p95_ms": 983.6876869201659,
+  "mean_tokens": 16.198529411764707,
+  "by_kind": {
+   "chain": "1/1",
+   "hinglish": "53/70",
+   "messy": "1/1",
+   "natural": "89/102",
+   "notes": "1/1",
+   "outofscope": "2/2",
+   "partial": "1/2",
+   "plain": "1/1",
+   "student": "34/40",
+   "typo": "81/102",
+   "worker": "73/86"
+  },
+  "samples": [
+   {
+    "text": "opne notepad",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"notepad\",\"details\":\"\"}"
+   },
+   {
+    "text": "opn chrome pls",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"chrome\",\"details\":\"\"}"
+   },
+   {
+    "text": "lanch spotfy",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"flashlight\",\"details\":\"\"}"
+   },
+   {
+    "text": "opem excel",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"excel\",\"details\":\"\"}"
+   },
+   {
+    "text": "oepn calculator",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"calculator\",\"details\":\"\"}"
+   },
+   {
+    "text": "stat vs cod",
+    "gold": "apps.open",
+    "out": "{\"action\":\"calculate\",\"what\":\"stat\",\"details\":\"\"}"
+   },
+   {
+    "text": "can u opn paint",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"paint\",\"details\":\"\"}"
+   },
+   {
+    "text": "opn teh settings app",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"settings\",\"details\":\"\"}"
+   },
+   {
+    "text": "pls lauch discrod",
+    "gold": "apps.open",
+    "out": "{\"action\":\"volume\",\"what\":\"down\",\"details\":\"\"}"
+   },
+   {
+    "text": "open notpad",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"notpad\",\"details\":\"\"}"
+   },
+   {
+    "text": "opn file explrer",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open file\",\"what\":\"expression\",\"details\":\"\"}"
+   },
+   {
+    "text": "strat outlok",
+    "gold": "apps.open",
+    "out": "{\"action\":\"control music\",\"what\":\"pause\",\"details\":\"\"}"
+   },
+   {
+    "text": "chrome khol do",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"chrome\",\"details\":\"\"}"
+   },
+   {
+    "text": "yaar notepad chalu kar",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"notepad\",\"details\":\"\"}"
+   },
+   {
+    "text": "zara excel kholna",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"excel\",\"details\":\"\"}"
+   },
+   {
+    "text": "paint khol de bhai",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"paint\",\"details\":\"\"}"
+   },
+   {
+    "text": "spotify start karo na",
+    "gold": "apps.open",
+    "out": "{\"action\":\"play music\",\"what\":\"spotify\",\"details\":\"\"}"
+   },
+   {
+    "text": "mera calculator open kar do",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"calculator\",\"details\":\"\"}"
+   },
+   {
+    "text": "word kholiye",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"word\",\"details\":\"\"}"
+   },
+   {
+    "text": "chrome open plz",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\",\"what\":\"chrome\",\"details\":\"\"}"
+   },
+   {
+    "text": "go to gihub",
+    "gold": "browser.site",
+    "out": "{\"action\":\"open website\",\"what\":\"google\",\"details\":\"\"}"
+   },
+   {
+    "text": "opn youtube.com",
+    "gold": "browser.site",
+    "out": "{\"action\":\"open website\",\"what\":\"youtube\",\"details\":\"\"}"
+   },
+   {
+    "text": "tak me to linkdin",
+    "gold": "browser.site",
+    "out": "{\"action\":\"share folder\",\"what\":\"downloads\",\"details\":\"din\"}"
+   },
+   {
+    "text": "github website kholo",
+    "gold": "browser.site",
+    "out": "{\"action\":\"open website\",\"what\":\"github\",\"details\":\"\"}"
+   },
+   {
+    "text": "serach for cheap flihgts to goa",
+    "gold": "browser.search",
+    "out": "{\"action\":\"search the web\",\"what\":\"cheap flights to goa\",\"details\":\"\"}"
+   },
+   {
+    "text": "gogle best phons under 20000",
+    "gold": "browser.search",
+    "out": "{\"action\":\"search the web\",\"what\":\"best phons under 20000\",\"details\":\"\"}"
+   },
+   {
+    "text": "searh python tutoral",
+    "gold": "browser.search",
+    "out": "{\"action\":\"open app\",\"what\":\"python tutorial\",\"details\":\"\"}"
+   },
+   {
+    "text": "google pe biryani recipe search karo",
+    "gold": "browser.search",
+    "out": "{\"action\":\"search the web\",\"what\":\"pepper biryani recipe\",\"details\":\"\"}"
+   },
+   {
+    "text": "net par java jobs dhundo",
+    "gold": "browser.search",
+    "out": "{\"action\":\"open website\",\"what\":\"java jobs\",\"details\":\"\"}"
+   },
+   {
+    "text": "latst video from mkbhd",
+    "gold": "browser.youtube_latest",
+    "out": "{\"action\":\"latest youtube video\",\"what\":\"mkbhd\",\"details\":\"\"}"
+   },
+   {
+    "text": "technical guruji ka naya video dikhao",
+    "gold": "browser.youtube_latest",
+    "out": "{\"action\":\"latest youtube video\",\"what\":\"technical gurus\",\"details\":\"\"}"
+   },
+   {
+    "text": "calcualte 45 times 19",
+    "gold": "calc.math",
+    "out": "{\"action\":\"calculate\",\"what\":\"45 times 19\",\"details\":\"\"}"
+   },
+   {
+    "text": "whats teh sqaure root of 625",
+    "gold": "calc.math",
+    "out": "{\"action\":\"calculate\",\"what\":\"square root of 625\",\"details\":\"\"}"
+   },
+   {
+    "text": "250 aur 375 jodo",
+    "gold": "calc.math",
+    "out": "{\"action\":\"calculate\",\"what\":\"250 plus 375\",\"details\":\"\"}"
+   },
+   {
+    "text": "1200 ka 15 percent kitna hoga",
+    "gold": "calc.math",
+    "out": "{\"action\":\"calculate\",\"what\":\"1200 minus 15 percent\",\"details\":\"\"}"
+   },
+   {
+    "text": "wen is the next ful moon",
+    "gold": "calc.moon",
+    "out": "{\"action\":\"moon phase\",\"what\":\"\",\"details\":\"\"}"
+   },
+   {
+    "text": "wat tiem is it in londn",
+    "gold": "calc.time_in",
+    "out": "{\"action\":\"time in place\",\"what\":\"london\",\"details\":\"\"}"
+   },
+   {
+    "text": "tokyo mein abhi kya time hai",
+    "gold": "calc.time_in",
+    "out": "{\"action\":\"time in place\",\"what\":\"tokyo\",\"details\":\"\"}"
+   },
+   {
+    "text": "shwo my calender for tmrw",
+    "gold": "calendar.agenda",
+    "out": "{\"action\":\"show agenda\",\"what\":\"tomorrow\",\"details\":\"\"}"
+   },
+   {
+    "text": "aaj meri kaunsi meetings hai",
+    "gold": "calendar.agenda",
+    "out": "{\"action\":\"meeting prep\",\"what\":\"me\",\"details\":\"\"}"
+   }
+  ]
+ },
+ "schema action-only": {
+  "right": 337,
+  "n": 408,
+  "wrong": 71,
+  "bad_output": 0,
+  "p50_ms": 740.4664754867554,
+  "p95_ms": 909.0734839439392,
+  "mean_tokens": 7.625,
+  "by_kind": {
+   "chain": "1/1",
+   "hinglish": "53/70",
+   "messy": "1/1",
+   "natural": "89/102",
+   "notes": "1/1",
+   "outofscope": "2/2",
+   "partial": "1/2",
+   "plain": "1/1",
+   "student": "34/40",
+   "typo": "81/102",
+   "worker": "73/86"
+  },
+  "samples": [
+   {
+    "text": "opne notepad",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\"}"
+   },
+   {
+    "text": "opn chrome pls",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\"}"
+   },
+   {
+    "text": "lanch spotfy",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\"}"
+   },
+   {
+    "text": "opem excel",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\"}"
+   },
+   {
+    "text": "oepn calculator",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\"}"
+   },
+   {
+    "text": "stat vs cod",
+    "gold": "apps.open",
+    "out": "{\"action\":\"calculate\"}"
+   },
+   {
+    "text": "can u opn paint",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\"}"
+   },
+   {
+    "text": "opn teh settings app",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\"}"
+   },
+   {
+    "text": "pls lauch discrod",
+    "gold": "apps.open",
+    "out": "{\"action\":\"volume\"}"
+   },
+   {
+    "text": "open notpad",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\"}"
+   },
+   {
+    "text": "opn file explrer",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open file\"}"
+   },
+   {
+    "text": "strat outlok",
+    "gold": "apps.open",
+    "out": "{\"action\":\"control music\"}"
+   },
+   {
+    "text": "chrome khol do",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\"}"
+   },
+   {
+    "text": "yaar notepad chalu kar",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\"}"
+   },
+   {
+    "text": "zara excel kholna",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\"}"
+   },
+   {
+    "text": "paint khol de bhai",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\"}"
+   },
+   {
+    "text": "spotify start karo na",
+    "gold": "apps.open",
+    "out": "{\"action\":\"play music\"}"
+   },
+   {
+    "text": "mera calculator open kar do",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\"}"
+   },
+   {
+    "text": "word kholiye",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\"}"
+   },
+   {
+    "text": "chrome open plz",
+    "gold": "apps.open",
+    "out": "{\"action\":\"open app\"}"
+   },
+   {
+    "text": "go to gihub",
+    "gold": "browser.site",
+    "out": "{\"action\":\"open website\"}"
+   },
+   {
+    "text": "opn youtube.com",
+    "gold": "browser.site",
+    "out": "{\"action\":\"open website\" }"
+   },
+   {
+    "text": "tak me to linkdin",
+    "gold": "browser.site",
+    "out": "{\"action\":\"share folder\"}"
+   },
+   {
+    "text": "github website kholo",
+    "gold": "browser.site",
+    "out": "{\"action\":\"open website\" }"
+   },
+   {
+    "text": "serach for cheap flihgts to goa",
+    "gold": "browser.search",
+    "out": "{\"action\":\"search the web\" }"
+   },
+   {
+    "text": "gogle best phons under 20000",
+    "gold": "browser.search",
+    "out": "{\"action\":\"search the web\" }"
+   },
+   {
+    "text": "searh python tutoral",
+    "gold": "browser.search",
+    "out": "{\"action\":\"open app\"}"
+   },
+   {
+    "text": "google pe biryani recipe search karo",
+    "gold": "browser.search",
+    "out": "{\"action\":\"search the web\" }"
+   },
+   {
+    "text": "net par java jobs dhundo",
+    "gold": "browser.search",
+    "out": "{\"action\":\"open website\" }"
+   },
+   {
+    "text": "latst video from mkbhd",
+    "gold": "browser.youtube_latest",
+    "out": "{\"action\":\"latest youtube video\" }"
+   },
+   {
+    "text": "technical guruji ka naya video dikhao",
+    "gold": "browser.youtube_latest",
+    "out": "{\"action\":\"latest youtube video\" }"
+   },
+   {
+    "text": "calcualte 45 times 19",
+    "gold": "calc.math",
+    "out": "{\"action\":\"calculate\"}"
+   },
+   {
+    "text": "whats teh sqaure root of 625",
+    "gold": "calc.math",
+    "out": "{\"action\":\"calculate\"}"
+   },
+   {
+    "text": "250 aur 375 jodo",
+    "gold": "calc.math",
+    "out": "{\"action\":\"calculate\"}"
+   },
+   {
+    "text": "1200 ka 15 percent kitna hoga",
+    "gold": "calc.math",
+    "out": "{\"action\":\"calculate\"}"
+   },
+   {
+    "text": "wen is the next ful moon",
+    "gold": "calc.moon",
+    "out": "{\"action\":\"moon phase\" }"
+   },
+   {
+    "text": "wat tiem is it in londn",
+    "gold": "calc.time_in",
+    "out": "{\"action\":\"time in place\"}"
+   },
+   {
+    "text": "tokyo mein abhi kya time hai",
+    "gold": "calc.time_in",
+    "out": "{\"action\":\"time in place\"}"
+   },
+   {
+    "text": "shwo my calender for tmrw",
+    "gold": "calendar.agenda",
+    "out": "{\"action\":\"show agenda\"}"
+   },
+   {
+    "text": "aaj meri kaunsi meetings hai",
+    "gold": "calendar.agenda",
+    "out": "{\"action\":\"meeting prep\" }"
+   }
+  ]
+ }
+}
