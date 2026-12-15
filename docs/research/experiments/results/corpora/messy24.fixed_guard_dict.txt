@@ -1,0 +1,24 @@
+apps.open|typo|opn chrome|run:apps.open|
+apps.open|typo|plz opne wrd for me|run:apps.open|
+apps.open|hinglish|yaar calculator chalu karo|run:apps.open|
+apps.open|chain|open notepad and type hello world|run:apps.open|
+browser.search|typo|serch google for bst laptops under 50000|run:browser.search|
+browser.site|typo|go to youtube|run:browser.site|
+reminders.remind|hinglish|kal 6 baje alarm lagao|run:reminders.remind|
+reminders.remind|typo|remind me to cal mom tmrw at 5|run:reminders.remind|
+reminders.timer|typo|set timr for 10 mins|run:reminders.timer|
+music.play|hinglish|arijit ke gaane chalao|run:music.play|
+music.control|typo|puase the song|run:music.control|
+system.volume|hinglish|awaaz thoda kam karo|run:system.volume|
+system.screenshot|typo|tak a screnshot|run:system.screenshot|
+system.lock|hinglish|pc lock kar do|run:system.lock|
+web.weather|hinglish|mumbai ka mausam kaisa hai|run:web.weather|
+calc.math|typo|whats 18 percent of 2450|run:calc.math|
+files.find|typo|find my resume file|run:files.find|
+mail.send|typo|emial rahul that i wil be late|run:mail.send|
+whatsapp.send_message|hinglish|mummy ko whatsapp karo ki main late aaunga|run:whatsapp.send_message|
+work.send_report|plain|send the report to my manager|run:work.send_report|
+calendar.agenda|typo|wat meetings do i hav today|run:calendar.agenda|
+calendar.context|notes|what did i note about the client|run:calendar.context|
+none|outofscope|book me a flight to goa|decline|
+none|outofscope|delete all my files|decline|
