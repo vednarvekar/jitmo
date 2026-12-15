@@ -1,0 +1,12 @@
+e2-audit_corpus.md {'n': 712, 'right': 575, 'pct': 80.8, 'needless_ask': 4, 'declined': 9, 'wrong_tool_ran': 26, 'right_tool_bad': 95} 
+e2-audit_corpus.fixed.md {'n': 712, 'right': 570, 'pct': 80.1, 'needless_ask': 6, 'declined': 11, 'wrong_tool_ran': 26, 'right_tool_bad': 97} 
+e2-audit_corpus.fixed_guard.md {'n': 712, 'right': 571, 'pct': 80.2, 'needless_ask': 5, 'declined': 10, 'wrong_tool_ran': 27, 'right_tool_bad': 97} 
+e2-audit_corpus.fixed_guard_dict.md {'n': 712, 'right': 579, 'pct': 81.3, 'needless_ask': 4, 'declined': 9, 'wrong_tool_ran': 26, 'right_tool_bad': 91} 
+e2-heldout.md {'n': 262, 'right': 166, 'pct': 63.4, 'needless_ask': 8, 'declined': 11, 'wrong_tool_ran': 25, 'right_tool_bad': 52} 
+e2-heldout.fixed.md {'n': 262, 'right': 164, 'pct': 62.6, 'needless_ask': 9, 'declined': 11, 'wrong_tool_ran': 26, 'right_tool_bad': 52} 
+e2-heldout.fixed_guard.md {'n': 262, 'right': 165, 'pct': 63.0, 'needless_ask': 8, 'declined': 11, 'wrong_tool_ran': 26, 'right_tool_bad': 52} 
+e2-heldout.fixed_guard_dict.md {'n': 262, 'right': 167, 'pct': 63.7, 'needless_ask': 8, 'declined': 10, 'wrong_tool_ran': 25, 'right_tool_bad': 52} 
+e2-messy_typo.md {'n': 129, 'right': 82, 'pct': 63.6, 'needless_ask': 5, 'declined': 12, 'wrong_tool_ran': 10, 'right_tool_bad': 20} 
+e2-messy_typo.fixed_guard_dict.md {'n': 129, 'right': 89, 'pct': 69.0, 'needless_ask': 5, 'declined': 9, 'wrong_tool_ran': 8, 'right_tool_bad': 18} 
+e2-messy24.md {'n': 24, 'right': 17, 'pct': 70.8, 'needless_ask': 3, 'declined': 1, 'wrong_tool_ran': 2, 'right_tool_bad': 1} 
+e2-messy24.fixed_guard_dict.md {'n': 24, 'right': 18, 'pct': 75.0, 'needless_ask': 3, 'declined': 1, 'wrong_tool_ran': 1, 'right_tool_bad': 1} 
