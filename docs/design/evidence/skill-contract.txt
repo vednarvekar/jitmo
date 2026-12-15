@@ -1,0 +1,8 @@
+skills: 57
+  step passes the whole sentence ({request}): 38
+  of those, ONLY the sentence (no resolved slot value in the step): 31
+  have a typed `tool:` block (the model may fill values): 16
+  pass the sentence AND have a typed block: 13
+  no sentence at all (typed or resolved values only): 19
+
+only-the-sentence skills: account.google_client, account.ms365_client, browser.search, browser.site, browser.youtube_latest, calc.math, calc.moon, calc.time_in, calendar.accept, calendar.add, calendar.agenda, calendar.block, calendar.context, calendar.decline, calendar.free, calendar.move, files.recent, mail.find, mail.summarize, music.control, music.play, reminders.remind, reminders.timer, system.dnd, system.radio, system.volume, web.fact, work.event_from_email, work.forward_attachment, work.save_attachments, work.send_report

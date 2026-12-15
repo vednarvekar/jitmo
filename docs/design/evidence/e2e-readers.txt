@@ -1,0 +1,11 @@
+e2e requests that should run a tool: 118 {"n":118,"minilm":107,"gemma":100,"either":114,"both":93,"sure":84,"sureWrong":2}
+requests with a value check: {"n":54,"eng":42,"gem":44,"gonly":8,"eonly":6}
+engine fails, Gemma reading holds the value:
+  opne the calcualtor | open app / calculator / 
+  opn chrom | open app / chrome / 
+  plz serch teh weather forcast pune | weather / pune / 
+  go to youtub | open website / youtube / 
+  tak me to flipcart | open app / flipkart / 
+  mov invoice_march.pdf to teh invoices folder | move file / invoice_march.pdf / the invoices folder
+  open notepad and type hello world | open app / notepad / hello world
+  opn chrom and serch for cheap flights | search the web / cheap flights / 

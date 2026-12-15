@@ -1,0 +1,25 @@
+English requests that should run a tool: 823 ; text changed by cleanup: 98
+cleanup (MiniLM top tool raw vs cleaned): {"raw right / cleaned right":83,"raw wrong / cleaned wrong":4,"raw wrong / cleaned right":11}
+hurt: [] 
+helped (first 12): [
+  'uh open spot if i -> open spot if i',
+  'play jazz on youtube -> search youtube for jazz',
+  'resum music -> resume music',
+  'rmind me to call mom at 6pm -> remind me to call mom at 6pm',
+  'lanch spotfy -> launch spotfy',
+  'pls lauch discrod -> launch discrod',
+  'strat outlok -> start outlok',
+  'skp this trak -> skip this trak',
+  'lauch discrod -> launch discrod',
+  'gogle bst laptops undr 50000 -> google bst laptops undr 50000',
+  'puase the sonng -> pause the song'
+]
+keyword rule: {"fired":232,"right":220,"MiniLM also right":205,"rescued a wrong MiniLM":15,"wrong":12,"overruled a right MiniLM":10}
+MiniLM calibration:
+  0.95-1: 632 requests, right 620 (98%)
+  0.8-0.95: 104 requests, right 92 (88%)
+  0.5-0.8: 53 requests, right 39 (74%)
+  0.3-0.5: 21 requests, right 11 (52%)
+  0-0.3: 13 requests, right 6 (46%)
+e2e English tool choice: {"n":90,"mini":81,"gem":79,"either":88,"both":72} MiniLM 90.0% Gemma 87.8% either 97.8%
+e2e English value-checked: {"n":43,"eng":32,"gem":35,"gOnly":8}

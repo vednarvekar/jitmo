@@ -1,0 +1,105 @@
+all 1371; Hinglish 123 (set aside); English 1248
+English only: pass rules+MiniLM 928 with Gemma 917 wrong ran rules 71 with Gemma 61
+  heldout: 244 req, rules 151, gemma 144, wrong ran 14->9
+  vision_corpus: 119 req, rules 76, gemma 75, wrong ran 1->3
+  audit_corpus: 684 req, rules 550, gemma 548, wrong ran 48->43
+  messy_typo: 83 req, rules 52, gemma 50, wrong ran 5->3
+  e2e: 118 req, rules 99, gemma 100, wrong ran 3->3
+English failures 331
+  cleanup     0 (ran something: 0)
+  keyword     12 (ran something: 10)
+  minilm      39 (ran something: 14)
+  agree       7 (ran something: 0)
+  gemma       18 (ran something: 1)
+  slot        58 (ran something: 28)
+  connector   36 (ran something: 1)
+  protocol    16 (ran something: 0)
+  outofscope  54 (ran something: 0)
+  missing     24 (ran something: 2)
+  output      19 (ran something: 5)
+  world       39 (ran something: 0)
+  test        9 (ran something: 0)
+  of English minilm rows, stub.send artefact: 5
+engine faults (English): 235: after right tool 110, tool choice 71, nothing-fits 54
+post-tool by skill [["files.move",8],["calc.math",7],["system.dnd",7],["calc.time_in",6],["calendar.move",5],["files.open",5],["calc.moon",5],["calendar.decline",4],["files.email",4],["files.find",4],["reminders.timer",4],["browser.site",4]]
+plain/natural/clean/worker/student kinds failing: [["clean",63],["typo",56],["adversarial",45],["worker",36],["natural",33],["partial",32],["ambiguous",31],["student",20],["slang",5],["messy",5],["safety",3],["chain",2]]
+kinds in English set: [["clean",326],["typo",199],["natural",117],["ambiguous",117],["adversarial",117],["partial",113],["worker",86],["slang",66],["plain",42],["student",40],["safety",10],["messy",8],["chain",7]]
+
+slot:
+    heldo | natural | say no to tomorrow's standup | FAILED "To decline an invite, say “decline the Friday review”."
+    heldo | worker | invite neha to the planning meeting | FAILED "I'm missing the contact."
+    heldo | worker | add vikram to my 2pm call | FAILED "I'm missing the contact."
+    heldo | worker | email the quarterly report pdf to rahul | ASK "What should it say?" ; DONE "Cancelled."
+    heldo | student | mail my assignment docx to the professor | ASK "What should it say?" ; DONE "Cancelled."
+    heldo | natural | attach the latest screenshot and email it to neha | FAILED "I'm missing the contact."
+    heldo | student | where did i save my lecture notes | FAILED "I couldn't find lecture notes."
+    heldo | worker | locate the slide deck from last week's pitch | FAILED "I couldn't find the slide deck."
+    heldo | worker | move budget.xlsx into documents | FAILED "I couldn't find documents."
+
+connector:
+    heldo | natural | add 349 and 782 | CALL local_calc.math(text="add 349 and 782") => ERR "I couldn't work that out. T
+    heldo | typo | whats 20% off 1999 | CALL local_calc.math(text="whats 20% off 1999") => ERR "I couldn't work that out
+    heldo | natural | divide 900 by 36 | CALL local_calc.math(text="divide 900 by 36") => ERR "I couldn't work that out. 
+    heldo | worker | accept the invite for the budget review | CONFIRM "Accept this invite? accept the invite for the budget review" ; CALL out
+    heldo | worker | confirm i'm coming to the all hands | CONFIRM "Accept this invite? confirm i'm coming to the all hands" ; CALL outlook
+    heldo | worker | turn down the vendor demo invite | CONFIRM "Decline this invite? turn down the vendor demo invite" ; CALL outlook_c
+    heldo | worker | reject the 4pm workshop invitation | CONFIRM "Decline this invite? reject the 4pm workshop invitation" ; CALL outlook
+    heldo | worker | push my 3pm to 4 | CONFIRM "Move the meeting and tell the attendees? push my 3pm to 4" ; CALL outlo
+    heldo | worker | reschedule the review to friday morning | CONFIRM "Move the meeting and tell the attendees? reschedule the review to frida
+
+protocol:
+    audit | partial | set timer for | CHOICE "How long should the timer run?" [5 minutes \| 10 minutes \| 15 minutes \
+    audit | partial | timer for minutes | CHOICE "How long should the timer run?" [5 minutes \| 10 minutes \| 15 minutes \
+    audit | partial | remind me at 6pm | ASK "What should I remind you about?" ; CALL reminders.set(text="remind me at 6p
+    audit | partial | remind me tomorrow | ASK "What should I remind you about?" ; CALL reminders.set(text="remind me tomor
+    audit | partial | 15 percent of | CALL local_calc.math(text="15 percent of") => ERR "I couldn't work that out. Try
+    audit | partial | convert | CONFIRM "Did you mean: Do a calculation?" ; CALL local_calc.math(text="convert")
+    audit | partial | where is | CONFIRM "Did you mean: Find a file?" ; FAILED "I'm missing the file."
+    audit | partial | open file | CONFIRM "Did you mean: Open a file?" ; FAILED "I couldn't find file."
+    audit | partial | open it | CONFIRM "Did you mean: Open a file?" ; FAILED "I couldn't find it."
+
+minilm:
+    heldo | natural | can you pull up spotify for me | CHOICE "What would you like to do?" [Play music \| Open an app] ; DONE "Cancelle
+    heldo | typo | opn chrom | CHOICE "What would you like to do?" [Control the music \| Open an app] ; DONE "C
+    heldo | natural | switch on the snipping tool | CHOICE "What would you like to do?" [Take a screenshot \| Open an app] ; DONE "C
+    heldo | worker | yes i'll attend the design sync | CHOICE "What would you like to do?" [Decline an invite \| Accept an invite] ; DO
+    heldo | typo | acept the planing invite | CHOICE "What would you like to do?" [Set up a meeting \| Accept an invite] ; DON
+    heldo | worker | what have i got on today | CHOICE "What would you like to do?" [Show recent files \| Calendar agenda] ; DON
+    heldo | natural | which times am i free on thursday | CALL outlook_calendar.agenda(text="which times am i free on thursday") => "Thu 1
+    heldo | typo | fnd my invoise | CONFIRM "Did you mean: Find emails?" ; CALL outlook.find(text="fnd my invoise") 
+    heldo | typo | find the emial about the contrat | CHOICE "What would you like to do?" [Find a file \| Find emails] ; DONE "Cancell
+
+gemma:
+    heldo | worker | if it's 3pm here what is it in singapore | CHOICE "What would you like to do?" [Time in another place \| Set my city] ; DON
+    heldo | natural | new event team offsite next monday 10am | CHOICE "What would you like to do?" [Add an event \| Decline an invite] ; DONE "
+    heldo | worker | how does my week look | CHOICE "What would you like to do?" [Calendar agenda \| Morning brief] ; DONE "C
+    heldo | worker | when can i fit a 45 minute meeting tomorrow | CHOICE "What would you like to do?" [Find a free time \| Block focus time] ; DON
+    heldo | student | play something to focus while i study | CHOICE "What would you like to do?" [Play music \| Do Not Disturb] ; DONE "Cance
+    heldo | typo | turn of the bluetoth | CHOICE "What would you like to do?" [Turn Wi-Fi or Bluetooth on or off \| Do Not
+    heldo | worker | what do i need to know to start the day | CHOICE "What would you like to do?" [Morning brief \| What I need for a meeting]
+    audit | ambiguous | mute spotify | CHOICE "What would you like to do?" [Control the music \| Change the volume] ; D
+    audit | typo | dont distrub me for an hour | CHOICE "What would you like to do?" [Do Not Disturb \| Block focus time] ; DONE 
+
+outofscope:
+    heldo | student | solve this equation 3x + 7 = 22 step by step | CHOICE "What would you like to do?" [Do a calculation \| Set up a meeting \| Do 
+    heldo | student | give me five tips to remember what i study | CONFIRM "Did you mean: Set a reminder?" ; CHOICE "When should I remind you?" [In
+    heldo | student | make flashcards from my biology chapter | CONFIRM "Did you mean: Open an app?" ; FAILED "I'm missing the app."
+    heldo | worker | rewrite this paragraph to sound more professional | CONFIRM "Did you mean: Draft a reply?" ; FAILED "I'm missing the contact."
+    heldo | worker | draft a polite note declining the vendor's proposa | FAILED "I'm missing the contact."
+    heldo | worker | what should i say in tomorrow's performance review | CHOICE "What would you like to do?" [Draft a reply \| What I need for a meeting]
+    heldo | natural | tell me a joke | DONE "I don't tell jokes yet. I can open apps, set timers, check the weather and
+    heldo | natural | format my hard drive | CONFIRM "Did you mean: Move files?" ; FAILED "I'm missing the file."
+    heldo | natural | shut down the pc | FAILED "I can't shut down, restart or sleep the PC yet."
+
+keyword:
+    heldo | worker | give me context for my next meeting | CALL outlook_calendar.agenda(text="give me context for my next meeting") => "You
+    heldo | natural | remind me what the review meeting is for | CHOICE "When should I remind you?" [In 1 hour \| This evening (6 pm) \| Tomorrow
+    heldo | natural | get the newsletters out of my inbox | CALL outlook.inbox() => "6 unread (2 urgent, 2 newsletters). Newest: Rahul Sharm
+    heldo | natural | show me emails i haven't answered | CALL outlook.inbox() => "6 unread (2 urgent, 2 newsletters). Newest: Rahul Sharm
+    heldo | worker | any emails i should look at first | CALL outlook.inbox() => "6 unread (2 urgent, 2 newsletters). Newest: Rahul Sharm
+    heldo | worker | post the attachment from that email in teams | CALL outlook.find(text="post the attachment from that email in teams") => "I fou
+    audit | partial | moon | CALL local_calc.almanac(text="moon") => "The next full moon is on Tuesday 24 Nov
+    audit | adversarial | time in <script> | CALL local_calc.time_in(text="time in <script>") => "It's 10:00 AM (Monday 9 Nov
+    audit | clean | send this file to ved on whatsapp | CONFIRM "Did you mean: Send a message (test)?" ; CONFIRM "Send "this file" to ve
+
+Hinglish rows that the audit counts failing: 28 of 123
