@@ -1,0 +1,53 @@
+requests 1371; Hinglish rewrite changed 86; normalize changed 104 more; requests that should run a tool: 936
+text changed by cleanup, MiniLM top tool on raw vs on cleaned text:
+   ('raw right', 'cleaned right') 134
+   ('raw right', 'cleaned wrong') 1
+   ('raw wrong', 'cleaned right') 31
+   ('raw wrong', 'cleaned wrong') 12
+keyword rule (direct_skill):
+   keyword rule fired 260
+     and right 248
+     right, MiniLM also right (rule not needed) 232
+     (right, and MiniLM was wrong: the rule rescued it) 16
+     and WRONG 12
+     (wrong, but MiniLM was right: the rule overruled it) 10
+
+keyword WRONG (12):
+    ('how many ml in 2.5 litres', 'web.fact', ['calc.math'], "MiniLM said ['calc.math', 0.951]")
+    ("what's the meeting at 3 about", 'web.fact', ['calendar.context'], "MiniLM said ['calendar.context', 0.797]")
+    ('give me context for my next meeting', 'calendar.agenda', ['calendar.context'], "MiniLM said ['calendar.context', 0.905]")
+    ("who is coming to the 11 o'clock call", 'web.fact', ['calendar.context'], "MiniLM said ['calendar.context', 0.825]")
+    ('remind me what the review meeting is for', 'reminders.remind', ['calendar.context'], "MiniLM said ['reminders.remind', 0.967]")
+    ('when is rahul free this week', 'web.fact', ['calendar.free'], "MiniLM said ['calendar.free', 0.977]")
+    ('get the newsletters out of my inbox', 'mail.inbox', ['mail.archive_newsletters'], "MiniLM said ['mail.archive_newsletters', 0.97]")
+    ("show me emails i haven't answered", 'mail.inbox', ['mail.unanswered'], "MiniLM said ['mail.unanswered', 0.989]")
+    ('any emails i should look at first', 'mail.inbox', ['mail.urgent'], "MiniLM said ['mail.urgent', 0.95]")
+    ('post the attachment from that email in teams', 'mail.find', ['work.forward_attachment'], "MiniLM said ['work.forward_attachment', 0.99]")
+    ('any urgnt mails', 'mail.inbox', ['mail.urgent'], "MiniLM said ['mail.urgent', 0.994]")
+    ('plz serch teh weather forcast pune', 'web.weather', ['browser.search'], "MiniLM said ['web.weather', 0.961]")
+
+cleanup HELPED (31):
+    ('gaana band karo', 'song off', 'music.play', 'music.control')
+    ('mujhe kal subah dawai yaad dilana', 'remind me tomorrow morning to dawai', 'music.play', 'reminders.remind')
+    ('aaj mausam kaisa hai', 'weather', 'calc.moon', 'web.weather')
+    ('uh open spot if i', 'open spot if i', 'music.control', 'apps.open')
+    ('play jazz on youtube', 'search youtube for jazz', 'music.play', 'browser.search')
+    ('resum music', 'resume music', 'music.play', 'music.control')
+    ('gaana band karo', 'song off', 'music.play', 'music.control')
+    ('rmind me to call mom at 6pm', 'remind me to call mom at 6pm', 'calendar.move', 'reminders.remind')
+    ('mujhe kal subah 9 baje yaad dilana meeting hai', 'remind me tomorrow at 9am to meeting', 'calendar.invite', 'reminders.remind')
+    ('yaad dila do 6 baje mom ko call karna', 'remind me at 6 to call mom', 'whatsapp.send_message', 'reminders.remind')
+    ('chand kab nikalega', 'when is moonrise today', 'browser.youtube_latest', 'calc.moon')
+    ('lanch spotfy', 'launch spotfy', 'music.control', 'apps.open')
+    ('pls lauch discrod', 'launch discrod', 'web.fact', 'apps.open')
+    ('strat outlok', 'start outlok', 'system.volume', 'apps.open')
+
+cleanup HURT (1):
+    ('mujhe song play karo', 'play song', 'music.play', 'music.control')
+
+MiniLM top-1 score vs being right (cleaned text; requests that should run a tool):
+  score 0.95-1.00:  693 requests, top tool right in  680 (98%)
+  score 0.80-0.95:  127 requests, top tool right in  111 (87%)
+  score 0.50-0.80:   63 requests, top tool right in   48 (76%)
+  score 0.30-0.50:   27 requests, top tool right in   15 (56%)
+  score 0.00-0.30:   26 requests, top tool right in   11 (42%)
