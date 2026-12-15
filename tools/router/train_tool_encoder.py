@@ -37,6 +37,7 @@ ap.add_argument("--seed", type=int, default=1)
 ap.add_argument("--threads", type=int, default=3)
 ap.add_argument("--score-heldout", action="store_true")
 ap.add_argument("--no-older", action="store_true", help="leave out tools/router/data/train.jsonl")
+ap.add_argument("--typos", type=int, default=0, help="add N misspelt copies of every training request")
 a = ap.parse_args()
 torch.set_num_threads(a.threads)
 torch.manual_seed(a.seed)
@@ -130,6 +131,60 @@ unseen = {t.lower() for t, _ in corpus("heldout.txt")}
 fit = [(t, s) for t, s in rows if t.lower() not in unseen]
 if len(fit) != len(rows):
     print(f"dropped {len(rows) - len(fit)} training requests equal to a held-out request", flush=True)
+
+KEYS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"]
+
+
+def misspell(word, rng):
+    """One slip of the kind typing makes: a letter dropped, doubled, swapped or mistyped."""
+    i = rng.randrange(len(word))
+    kind = rng.choice(["drop", "drop", "vowel", "swap", "double", "key"])
+    if kind == "vowel":
+        spots = [j for j, c in enumerate(word) if c in "aeiou" and j > 0]
+        i = rng.choice(spots) if spots else i
+        kind = "drop"
+    if kind == "swap" and len(word) > 1:
+        i = min(i, len(word) - 2)
+        return word[:i] + word[i + 1] + word[i] + word[i + 2:]
+    if kind == "double":
+        return word[:i] + word[i] + word[i:]
+    if kind == "key":
+        for row in KEYS:
+            at = row.find(word[i])
+            if at >= 0:
+                near = row[max(0, at - 1):at] + row[at + 1:at + 2]
+                return word[:i] + rng.choice(near) + word[i + 1:]
+    return word[:i] + word[i + 1:]
+
+
+def noisy(text, rng):
+    """The request with one to three of its words misspelt, the first (usually the verb) more often."""
+    words = text.split()
+    spots = [i for i, w in enumerate(words) if len(w) >= 3 and w.isalpha()]
+    if not spots:
+        return text
+    picked = set(rng.sample(spots, min(len(spots), rng.choice([1, 1, 2, 3]))))
+    if rng.random() < 0.4:
+        picked.add(spots[0])
+    for i in picked:
+        words[i] = misspell(words[i].lower(), rng)
+    return " ".join(words)
+
+
+if a.typos:
+    # Its own random generator, so the run without typos is unchanged.
+    rng = random.Random(a.seed)
+    seen = {t.lower() for t, _ in fit}
+    extra = []
+    for t, s in fit:
+        for _ in range(a.typos):
+            n = noisy(t, rng)
+            if n.lower() not in seen and n.lower() not in unseen:
+                seen.add(n.lower())
+                extra.append((n, s))
+    print(f"{len(extra)} misspelt copies added", flush=True)
+    fit += extra
+    rng.shuffle(fit)
 print(f"{len(fit)} training requests, {len(calib)} audit-corpus requests to set the confidence, {len(classes)} classes", flush=True)
 
 tok = AutoTokenizer.from_pretrained(a.base)

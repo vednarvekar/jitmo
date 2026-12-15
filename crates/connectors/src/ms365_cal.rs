@@ -1432,6 +1432,25 @@ mod tests {
     }
 
     #[test]
+    fn adding_an_event_uses_or_asks_a_bare_hour_and_keeps_numbers_in_titles() {
+        let (c, b) = setup();
+        let e = run(&c, "add", "tomorrow 6 gym event").unwrap_err();
+        assert!(
+            e.to_string().starts_with("Which time did you mean? (6:00"),
+            "{e}"
+        );
+        assert_eq!(b.all().unwrap().len(), 6, "nothing was added");
+        // The answer to that question.
+        let r = run(&c, "add", "tomorrow 6pm gym event").unwrap();
+        assert_eq!(r.0["message"], "Added “Gym event” on Tue 10 Nov at 18:00.");
+        let r = run(&c, "add", "review chapter 6 tomorrow").unwrap();
+        assert_eq!(
+            r.0["message"],
+            "Added “Review chapter 6” on Tue 10 Nov at 09:00."
+        );
+    }
+
+    #[test]
     fn a_focus_block_lands_in_the_free_part_of_the_day() {
         let (c, b) = setup();
         let r = run(&c, "block", "Block two hours tomorrow morning").unwrap();

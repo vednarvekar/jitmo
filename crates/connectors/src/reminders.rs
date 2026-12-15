@@ -206,6 +206,151 @@ fn local_at(date: chrono::NaiveDate, h: u32, m: u32) -> Option<DateTime<Local>> 
     Local.from_local_datetime(&date.and_time(t)).earliest()
 }
 
+/// Words whose following number is a name, not an hour: "gate 5", "chapter 6".
+const NUMBERED: &[&str] = &[
+    "gate", "chapter", "page", "room", "flat", "floor", "unit", "lesson", "episode", "season",
+    "part", "phase", "sprint", "level", "module", "round", "version", "building", "block", "tower",
+    "wing", "seat", "lab", "class", "table", "bus", "train", "flight", "platform", "route",
+    "terminal", "exercise", "question", "section", "no", "number", "day", "week", "top", "iphone",
+    "windows", "on", "vs",
+];
+
+/// Words that make the number before them a count or a date: "6 people", "15 nov".
+const COUNTED: &[&str] = &[
+    "min",
+    "mins",
+    "minute",
+    "minutes",
+    "hour",
+    "hours",
+    "hr",
+    "hrs",
+    "sec",
+    "secs",
+    "second",
+    "seconds",
+    "day",
+    "days",
+    "week",
+    "weeks",
+    "month",
+    "months",
+    "year",
+    "years",
+    "km",
+    "kms",
+    "people",
+    "persons",
+    "members",
+    "times",
+    "rs",
+    "rupees",
+    "jan",
+    "january",
+    "feb",
+    "february",
+    "mar",
+    "march",
+    "apr",
+    "april",
+    "may",
+    "jun",
+    "june",
+    "jul",
+    "july",
+    "aug",
+    "august",
+    "sep",
+    "sept",
+    "september",
+    "oct",
+    "october",
+    "nov",
+    "november",
+    "dec",
+    "december",
+];
+
+/// Whether the number between `before` and `after` names or counts something.
+fn not_an_hour(before: &str, after: &str) -> bool {
+    let bare = |w: &str| {
+        w.trim_matches(|c: char| !c.is_alphanumeric())
+            .to_lowercase()
+    };
+    let prev = before.split_whitespace().last().map(bare);
+    let mut next = after.split_whitespace().map(bare);
+    let (first, second) = (next.next(), next.next());
+    // "1 on 1"
+    let one_on_one = first.as_deref() == Some("on")
+        && second.is_some_and(|w| w.starts_with(|c: char| c.is_ascii_digit()));
+    prev.is_some_and(|w| NUMBERED.contains(&w.as_str()))
+        || first.is_some_and(|w| COUNTED.contains(&w.as_str()))
+        || one_on_one
+}
+
+/// A number with no "at" or am/pm that sits right beside the day word, as (hour, start, end):
+/// "tomorrow 6 gym", "gym 6 tomorrow". "chapter 6 tomorrow" has none.
+fn hour_beside_day(
+    text: &str,
+    day_start: usize,
+    day_end: usize,
+) -> Result<Option<(u32, usize, usize)>, String> {
+    let bad = |e: regex::Error| e.to_string();
+    let after =
+        Regex::new(r"(?i)^\s+(?:(?:morning|afternoon|evening|night)\s+)?(\d{1,2})(?:$|[\s.,!?])")
+            .map_err(bad)?;
+    if let Some(n) = after.captures(&text[day_end..]).and_then(|c| c.get(1)) {
+        let (s, e) = (day_end + n.start(), day_end + n.end());
+        let h: u32 = n.as_str().parse().unwrap_or(99);
+        if (1..=23).contains(&h) && !not_an_hour("", &text[e..]) {
+            return Ok(Some((h, s, e)));
+        }
+    }
+    // Before the day only 1 to 12: a larger number there is more likely part of a name.
+    let before = Regex::new(r"(?:^|\s)(\d{1,2})\s+$").map_err(bad)?;
+    if let Some(n) = before.captures(&text[..day_start]).and_then(|c| c.get(1)) {
+        let h: u32 = n.as_str().parse().unwrap_or(99);
+        if (1..=12).contains(&h) && !not_an_hour(&text[..n.start()], "") {
+            return Ok(Some((h, n.start(), n.end())));
+        }
+    }
+    Ok(None)
+}
+
+/// In what is left of an alarm request, a lone number is the hour: "tomorrow 6" becomes
+/// "tomorrow at 6", so it is used or asked about, never dropped for a default hour.
+fn alarm_hour(rest: &str) -> Result<String, String> {
+    let bad = |e: regex::Error| e.to_string();
+    // A number beside a month or a length is a date, not an hour.
+    let date = Regex::new(
+        r"\b(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?|days?|weeks?|months?)\b",
+    )
+    .map_err(bad)?;
+    if date.is_match(rest) {
+        return Ok(rest.to_string());
+    }
+    // "6 30" is 6:30.
+    let rest = Regex::new(r"\b(\d{1,2}) ([0-5]\d)\b")
+        .map_err(bad)?
+        .replace(rest, "$1:$2")
+        .into_owned();
+    let mut words: Vec<&str> = rest.split(' ').collect();
+    let hours: Vec<usize> = (0..words.len())
+        .filter(|&i| {
+            let w = words[i].trim_end_matches(['.', ',', '!', '?']);
+            w.len() <= 2
+                && w.parse::<u32>().is_ok_and(|h| h <= 23)
+                && !not_an_hour(&words[..i].join(" "), &words[i + 1..].join(" "))
+        })
+        .collect();
+    if let [i] = hours[..] {
+        if i == 0 || !["at", "until", "till"].contains(&words[i - 1]) {
+            words.insert(i, "at");
+        }
+    }
+    Ok(words.join(" "))
+}
+
 /// Work out when and what from a request such as "remind me to call mom at 6pm".
 pub fn parse(text: &str, now: DateTime<Local>) -> Result<Parsed, String> {
     // "ten minutes", "fifteen min", "one hour": number words before a unit become digits.
@@ -232,11 +377,7 @@ pub fn parse(text: &str, now: DateTime<Local>) -> Result<Parsed, String> {
             .collect::<Vec<_>>()
             .join(" ");
         if !rest.is_empty() {
-            let rest = if rest.chars().all(|c| c.is_ascii_digit() || c == ':') {
-                format!("at {rest}")
-            } else {
-                rest
-            };
+            let rest = alarm_hour(&rest)?;
             match parse(&format!("remind me {rest} to ring"), now) {
                 Ok(p) => {
                     return Ok(Parsed {
@@ -421,6 +562,16 @@ pub fn parse(text: &str, now: DateTime<Local>) -> Result<Parsed, String> {
             found_clock = Some((h, m, ampm));
             cut.push((whole.start(), whole.end()));
             break;
+        }
+    }
+
+    // "tomorrow 6 gym": a number beside the day, naming and counting nothing, is the hour.
+    if found_clock.is_none() {
+        if let Some(day) = day_re.find(text) {
+            if let Some((h, start, end)) = hour_beside_day(text, day.start(), day.end())? {
+                found_clock = Some((h, 0, None));
+                cut.push((start, end));
+            }
         }
     }
 
@@ -1190,6 +1341,79 @@ mod alarm_tests {
                 p.due > now() && p.due < now() + Duration::minutes(11),
                 "{said}"
             );
+        }
+    }
+
+    #[test]
+    fn a_bare_alarm_hour_is_asked_about_not_dropped() {
+        // The English that "6 baje alarm lagao" and friends become, and nearby wordings.
+        for (said, hour) in [
+            ("at 6 alarm", "(6:00"),
+            ("tomorrow at 6 alarm", "(6:00"),
+            ("tomorrow 6 alarm", "(6:00"),
+            ("6 tomorrow alarm", "(6:00"),
+            ("alarm friday 6", "(6:00"),
+            ("set an alarm for tomorrow 6", "(6:00"),
+            ("tomorrow 6 30 alarm", "(6:30"),
+            ("tomorrow at 6:30 alarm", "(6:30"),
+            ("remind me tomorrow 6 to call mom", "(6:00"),
+        ] {
+            let e = parse(said, now()).expect_err(said);
+            assert!(e.starts_with("Which time did you mean?"), "{said}: {e}");
+            assert!(e.contains(hour), "{said}: {e}");
+        }
+    }
+
+    #[test]
+    fn an_alarm_uses_the_said_hour() {
+        // now(): Sunday 8 Nov 2026, 14:00.
+        for (said, day, hour, minute) in [
+            ("tomorrow at 6am alarm", 9, 6, 0),
+            ("tomorrow at 6pm alarm", 9, 18, 0),
+            ("at 6pm alarm", 8, 18, 0),
+            ("tomorrow morning 6 alarm", 9, 6, 0),
+            ("alarm 6 tomorrow evening", 9, 18, 0),
+            ("day after tomorrow at 7am alarm", 10, 7, 0),
+            ("alarm tomorrow 18", 9, 18, 0),
+            // A date's number is not an hour.
+            ("alarm on 15 nov", 15, 9, 0),
+        ] {
+            let p = parse(said, now()).unwrap_or_else(|e| panic!("{said}: {e}"));
+            assert_eq!(p.what, "Alarm", "{said}");
+            let want = Local
+                .with_ymd_and_hms(2026, 11, day, hour, minute, 0)
+                .unwrap();
+            assert_eq!(p.due, want, "{said}");
+        }
+    }
+
+    #[test]
+    fn a_number_beside_the_day_is_the_hour_unless_it_names_something() {
+        for said in [
+            "remind me tomorrow 6 gym",
+            "remind me gym 6 tomorrow",
+            "remind me friday 6 gym",
+            "alarm for gym 6 tomorrow",
+        ] {
+            let e = parse(said, now()).expect_err(said);
+            assert!(e.starts_with("Which time did you mean?"), "{said}: {e}");
+        }
+        for (said, what) in [
+            ("remind me to review chapter 6 tomorrow", "Review chapter 6"),
+            ("remind me tomorrow to review chapter 6", "Review chapter 6"),
+            ("remind me to visit flat 4 tomorrow", "Visit flat 4"),
+            (
+                "remind me tomorrow 10 people are coming",
+                "10 people are coming",
+            ),
+            ("remind me tomorrow 1 on 1 with Raj", "1 on 1 with Raj"),
+            ("alarm for gate 5 tomorrow", "Alarm"),
+            ("alarm for flight 22 tomorrow", "Alarm"),
+        ] {
+            let p = parse(said, now()).unwrap_or_else(|e| panic!("{said}: {e}"));
+            assert_eq!(p.what, what, "{said}");
+            let nine = Local.with_ymd_and_hms(2026, 11, 9, 9, 0, 0).unwrap();
+            assert_eq!(p.due, nine, "{said}");
         }
     }
 
