@@ -915,16 +915,15 @@ fn is_negated(t: &str) -> bool {
         Some("not") => asked,
         _ => false,
     };
-    // "do not disturb" is a setting, and "don't forget ..." is a reminder, not a refusal.
+    // "do not disturb" (also misspelt) is a setting; "don't forget" and "don't let me forget" are reminders.
     let skip = if words.get(i).is_some_and(|w| w == "do") {
         i + 2
     } else {
         i + 1
     };
-    let setting = matches!(
-        words.get(skip).map(String::as_str),
-        Some("disturb" | "forget")
-    );
+    let setting = words
+        .get(skip)
+        .is_some_and(|w| w.starts_with("dis") || w == "forget" || w == "let");
     if starts_negative && !setting {
         return true;
     }
@@ -1268,6 +1267,10 @@ mod tests {
             "turn on do not disturb",
             "do not disturb on",
             "don't forget to call mom",
+            "don't let me forget the dentist on friday",
+            "dont let me forget to call mom at 6pm",
+            "dont distrub me for an hour",
+            "do not distub",
             "remind me not to forget my keys",
             "play don't stop believin",
             "mom ko message karo ki mat aana",
