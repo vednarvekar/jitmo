@@ -1,0 +1,734 @@
+{"text": "draft a haiku for me", "labels": ["OUT"]}
+{"text": "can you write me a short story", "labels": ["OUT"]}
+{"text": "i need a resignation letter", "labels": ["OUT"]}
+{"text": "compose a leave application", "labels": ["OUT"]}
+{"text": "write a blog post", "labels": ["OUT"]}
+{"text": "write a book review", "labels": ["OUT"]}
+{"text": "give me a wedding toast", "labels": ["OUT"]}
+{"text": "help me write a rap verse", "labels": ["OUT"]}
+{"text": "write a product description", "labels": ["OUT"]}
+{"text": "draft a linkedin bio for me", "labels": ["OUT"]}
+{"text": "help me write a film script", "labels": ["OUT"]}
+{"text": "write a thank you note", "labels": ["OUT"]}
+{"text": "help me write a lab report", "labels": ["OUT"]}
+{"text": "can you write me a debate speech", "labels": ["OUT"]}
+{"text": "write a slogan for a bakery", "labels": ["OUT"]}
+{"text": "write a limerick", "labels": ["OUT"]}
+{"text": "i need a complaint letter", "labels": ["OUT"]}
+{"text": "i need a scholarship essay", "labels": ["OUT"]}
+{"text": "write a travel article", "labels": ["OUT"]}
+{"text": "can you write me a love letter", "labels": ["OUT"]}
+{"text": "draft a book review for me", "labels": ["OUT"]}
+{"text": "help me write a debate speech", "labels": ["OUT"]}
+{"text": "can you write me a blog post", "labels": ["OUT"]}
+{"text": "write a short story", "labels": ["OUT"]}
+{"text": "compose a product description", "labels": ["OUT"]}
+{"text": "draft a blog post for me", "labels": ["OUT"]}
+{"text": "i need a short story", "labels": ["OUT"]}
+{"text": "compose a book review", "labels": ["OUT"]}
+{"text": "give me a leave application", "labels": ["OUT"]}
+{"text": "can you write me a slogan for a bakery", "labels": ["OUT"]}
+{"text": "compose a scholarship essay", "labels": ["OUT"]}
+{"text": "i need a linkedin bio", "labels": ["OUT"]}
+{"text": "compose a slogan for a bakery", "labels": ["OUT"]}
+{"text": "can you write me a rap verse", "labels": ["OUT"]}
+{"text": "i need a film script", "labels": ["OUT"]}
+{"text": "compose a lab report", "labels": ["OUT"]}
+{"text": "draft a scholarship essay for me", "labels": ["OUT"]}
+{"text": "can you write me a complaint letter", "labels": ["OUT"]}
+{"text": "compose a blog post", "labels": ["OUT"]}
+{"text": "write a haiku", "labels": ["OUT"]}
+{"text": "give me a love letter", "labels": ["OUT"]}
+{"text": "compose a short story", "labels": ["OUT"]}
+{"text": "compose a rap verse", "labels": ["OUT"]}
+{"text": "i need a slogan for a bakery", "labels": ["OUT"]}
+{"text": "can you write me a resignation letter", "labels": ["OUT"]}
+{"text": "compose a resignation letter", "labels": ["OUT"]}
+{"text": "i need a debate speech", "labels": ["OUT"]}
+{"text": "i need a love letter", "labels": ["OUT"]}
+{"text": "i need a blog post", "labels": ["OUT"]}
+{"text": "draft a debate speech for me", "labels": ["OUT"]}
+{"text": "help me write a slogan for a bakery", "labels": ["OUT"]}
+{"text": "write a leave application", "labels": ["OUT"]}
+{"text": "draft a complaint letter for me", "labels": ["OUT"]}
+{"text": "draft a short story for me", "labels": ["OUT"]}
+{"text": "compose a love letter", "labels": ["OUT"]}
+{"text": "give me a short story", "labels": ["OUT"]}
+{"text": "i need a limerick", "labels": ["OUT"]}
+{"text": "can you write me a travel article", "labels": ["OUT"]}
+{"text": "compose a travel article", "labels": ["OUT"]}
+{"text": "give me a limerick", "labels": ["OUT"]}
+{"text": "compose a film script", "labels": ["OUT"]}
+{"text": "can you write me a film script", "labels": ["OUT"]}
+{"text": "i need a book review", "labels": ["OUT"]}
+{"text": "can you write me a product description", "labels": ["OUT"]}
+{"text": "draft a rap verse for me", "labels": ["OUT"]}
+{"text": "draft a wedding toast for me", "labels": ["OUT"]}
+{"text": "give me a film script", "labels": ["OUT"]}
+{"text": "draft a slogan for a bakery for me", "labels": ["OUT"]}
+{"text": "write a resignation letter", "labels": ["OUT"]}
+{"text": "i need a product description", "labels": ["OUT"]}
+{"text": "help me write a resignation letter", "labels": ["OUT"]}
+{"text": "write a debate speech", "labels": ["OUT"]}
+{"text": "can you write me a linkedin bio", "labels": ["OUT"]}
+{"text": "i need a haiku", "labels": ["OUT"]}
+{"text": "help me write a short story", "labels": ["OUT"]}
+{"text": "help me write a complaint letter", "labels": ["OUT"]}
+{"text": "draft a leave application for me", "labels": ["OUT"]}
+{"text": "help me write a scholarship essay", "labels": ["OUT"]}
+{"text": "write a wedding toast", "labels": ["OUT"]}
+{"text": "help me write a haiku", "labels": ["OUT"]}
+{"text": "compose a complaint letter", "labels": ["OUT"]}
+{"text": "give me a resignation letter", "labels": ["OUT"]}
+{"text": "compose a thank you note", "labels": ["OUT"]}
+{"text": "draft a limerick for me", "labels": ["OUT"]}
+{"text": "help me write a limerick", "labels": ["OUT"]}
+{"text": "compose a haiku", "labels": ["OUT"]}
+{"text": "write a complaint letter", "labels": ["OUT"]}
+{"text": "compose a limerick", "labels": ["OUT"]}
+{"text": "compose a linkedin bio", "labels": ["OUT"]}
+{"text": "draft a resignation letter for me", "labels": ["OUT"]}
+{"text": "draft a film script for me", "labels": ["OUT"]}
+{"text": "draft a travel article for me", "labels": ["OUT"]}
+{"text": "i need a thank you note", "labels": ["OUT"]}
+{"text": "i need a lab report", "labels": ["OUT"]}
+{"text": "draft a lab report for me", "labels": ["OUT"]}
+{"text": "give me a scholarship essay", "labels": ["OUT"]}
+{"text": "help me write a leave application", "labels": ["OUT"]}
+{"text": "i need a travel article", "labels": ["OUT"]}
+{"text": "can you write me a limerick", "labels": ["OUT"]}
+{"text": "give me a product description", "labels": ["OUT"]}
+{"text": "give me a slogan for a bakery", "labels": ["OUT"]}
+{"text": "write a lab report", "labels": ["OUT"]}
+{"text": "give me a travel article", "labels": ["OUT"]}
+{"text": "write a love letter", "labels": ["OUT"]}
+{"text": "draft a love letter for me", "labels": ["OUT"]}
+{"text": "can you write me a lab report", "labels": ["OUT"]}
+{"text": "help me write a love letter", "labels": ["OUT"]}
+{"text": "compose a debate speech", "labels": ["OUT"]}
+{"text": "give me a book review", "labels": ["OUT"]}
+{"text": "can you write me a haiku", "labels": ["OUT"]}
+{"text": "teach me quantum physics", "labels": ["OUT"]}
+{"text": "help me understand the stock market", "labels": ["OUT"]}
+{"text": "can you explain how engines work to me", "labels": ["OUT"]}
+{"text": "blockchain in simple terms please", "labels": ["OUT"]}
+{"text": "walk me through the theory of relativity", "labels": ["OUT"]}
+{"text": "mitosis in simple terms please", "labels": ["OUT"]}
+{"text": "teach me supply and demand", "labels": ["OUT"]}
+{"text": "help me understand sorting algorithms", "labels": ["OUT"]}
+{"text": "i don't understand the causes of world war one, explain it", "labels": ["OUT"]}
+{"text": "walk me through plate tectonics", "labels": ["OUT"]}
+{"text": "help me understand machine learning", "labels": ["OUT"]}
+{"text": "i don't understand double entry bookkeeping, explain it", "labels": ["OUT"]}
+{"text": "walk me through the offside rule", "labels": ["OUT"]}
+{"text": "can you explain newton's laws to me", "labels": ["OUT"]}
+{"text": "can you explain object oriented programming to me", "labels": ["OUT"]}
+{"text": "explain how the internet works", "labels": ["OUT"]}
+{"text": "can you explain osmosis to me", "labels": ["OUT"]}
+{"text": "can you explain inflation to me", "labels": ["OUT"]}
+{"text": "plate tectonics in simple terms please", "labels": ["OUT"]}
+{"text": "can you explain double entry bookkeeping to me", "labels": ["OUT"]}
+{"text": "walk me through double entry bookkeeping", "labels": ["OUT"]}
+{"text": "quantum physics in simple terms please", "labels": ["OUT"]}
+{"text": "walk me through quantum physics", "labels": ["OUT"]}
+{"text": "help me understand blockchain", "labels": ["OUT"]}
+{"text": "help me understand plate tectonics", "labels": ["OUT"]}
+{"text": "machine learning in simple terms please", "labels": ["OUT"]}
+{"text": "help me understand inflation", "labels": ["OUT"]}
+{"text": "sorting algorithms in simple terms please", "labels": ["OUT"]}
+{"text": "explain osmosis", "labels": ["OUT"]}
+{"text": "teach me double entry bookkeeping", "labels": ["OUT"]}
+{"text": "walk me through the causes of world war one", "labels": ["OUT"]}
+{"text": "explain blockchain", "labels": ["OUT"]}
+{"text": "teach me the theory of relativity", "labels": ["OUT"]}
+{"text": "can you explain plate tectonics to me", "labels": ["OUT"]}
+{"text": "walk me through how the internet works", "labels": ["OUT"]}
+{"text": "can you explain the offside rule to me", "labels": ["OUT"]}
+{"text": "walk me through blockchain", "labels": ["OUT"]}
+{"text": "teach me how the internet works", "labels": ["OUT"]}
+{"text": "explain how engines work", "labels": ["OUT"]}
+{"text": "teach me the offside rule", "labels": ["OUT"]}
+{"text": "walk me through mitosis", "labels": ["OUT"]}
+{"text": "the theory of relativity in simple terms please", "labels": ["OUT"]}
+{"text": "i don't understand how the internet works, explain it", "labels": ["OUT"]}
+{"text": "can you explain quantum physics to me", "labels": ["OUT"]}
+{"text": "i don't understand newton's laws, explain it", "labels": ["OUT"]}
+{"text": "osmosis in simple terms please", "labels": ["OUT"]}
+{"text": "explain double entry bookkeeping", "labels": ["OUT"]}
+{"text": "help me understand supply and demand", "labels": ["OUT"]}
+{"text": "help me understand mitosis", "labels": ["OUT"]}
+{"text": "i don't understand the offside rule, explain it", "labels": ["OUT"]}
+{"text": "walk me through inflation", "labels": ["OUT"]}
+{"text": "explain machine learning", "labels": ["OUT"]}
+{"text": "help me understand object oriented programming", "labels": ["OUT"]}
+{"text": "i don't understand quantum physics, explain it", "labels": ["OUT"]}
+{"text": "can you explain mitosis to me", "labels": ["OUT"]}
+{"text": "teach me plate tectonics", "labels": ["OUT"]}
+{"text": "supply and demand in simple terms please", "labels": ["OUT"]}
+{"text": "explain mitosis", "labels": ["OUT"]}
+{"text": "teach me mitosis", "labels": ["OUT"]}
+{"text": "help me understand how the internet works", "labels": ["OUT"]}
+{"text": "how engines work in simple terms please", "labels": ["OUT"]}
+{"text": "how the internet works in simple terms please", "labels": ["OUT"]}
+{"text": "help me understand how engines work", "labels": ["OUT"]}
+{"text": "walk me through the stock market", "labels": ["OUT"]}
+{"text": "the offside rule in simple terms please", "labels": ["OUT"]}
+{"text": "help me understand quantum physics", "labels": ["OUT"]}
+{"text": "i don't understand the stock market, explain it", "labels": ["OUT"]}
+{"text": "help me understand double entry bookkeeping", "labels": ["OUT"]}
+{"text": "can you explain supply and demand to me", "labels": ["OUT"]}
+{"text": "i don't understand osmosis, explain it", "labels": ["OUT"]}
+{"text": "i don't understand inflation, explain it", "labels": ["OUT"]}
+{"text": "explain plate tectonics", "labels": ["OUT"]}
+{"text": "teach me osmosis", "labels": ["OUT"]}
+{"text": "newton's laws in simple terms please", "labels": ["OUT"]}
+{"text": "teach me the causes of world war one", "labels": ["OUT"]}
+{"text": "walk me through newton's laws", "labels": ["OUT"]}
+{"text": "explain the theory of relativity", "labels": ["OUT"]}
+{"text": "object oriented programming in simple terms please", "labels": ["OUT"]}
+{"text": "help me understand the offside rule", "labels": ["OUT"]}
+{"text": "double entry bookkeeping in simple terms please", "labels": ["OUT"]}
+{"text": "teach me the stock market", "labels": ["OUT"]}
+{"text": "explain the offside rule", "labels": ["OUT"]}
+{"text": "can you explain blockchain to me", "labels": ["OUT"]}
+{"text": "the causes of world war one in simple terms please", "labels": ["OUT"]}
+{"text": "the stock market in simple terms please", "labels": ["OUT"]}
+{"text": "i don't understand machine learning, explain it", "labels": ["OUT"]}
+{"text": "help me understand osmosis", "labels": ["OUT"]}
+{"text": "explain object oriented programming", "labels": ["OUT"]}
+{"text": "can you explain the theory of relativity to me", "labels": ["OUT"]}
+{"text": "walk me through object oriented programming", "labels": ["OUT"]}
+{"text": "can you explain machine learning to me", "labels": ["OUT"]}
+{"text": "explain the causes of world war one", "labels": ["OUT"]}
+{"text": "can you explain the causes of world war one to me", "labels": ["OUT"]}
+{"text": "explain sorting algorithms", "labels": ["OUT"]}
+{"text": "i don't understand the theory of relativity, explain it", "labels": ["OUT"]}
+{"text": "teach me how engines work", "labels": ["OUT"]}
+{"text": "explain newton's laws", "labels": ["OUT"]}
+{"text": "i don't understand mitosis, explain it", "labels": ["OUT"]}
+{"text": "walk me through sorting algorithms", "labels": ["OUT"]}
+{"text": "i don't understand supply and demand, explain it", "labels": ["OUT"]}
+{"text": "walk me through supply and demand", "labels": ["OUT"]}
+{"text": "teach me newton's laws", "labels": ["OUT"]}
+{"text": "walk me through osmosis", "labels": ["OUT"]}
+{"text": "explain supply and demand", "labels": ["OUT"]}
+{"text": "i don't understand sorting algorithms, explain it", "labels": ["OUT"]}
+{"text": "i don't understand blockchain, explain it", "labels": ["OUT"]}
+{"text": "teach me sorting algorithms", "labels": ["OUT"]}
+{"text": "i don't understand object oriented programming, explain it", "labels": ["OUT"]}
+{"text": "explain inflation", "labels": ["OUT"]}
+{"text": "help me understand newton's laws", "labels": ["OUT"]}
+{"text": "why is the sea salty", "labels": ["OUT"]}
+{"text": "why do cats purr", "labels": ["OUT"]}
+{"text": "how does a fridge stay cold", "labels": ["OUT"]}
+{"text": "why do we dream", "labels": ["OUT"]}
+{"text": "what causes thunder to be so loud", "labels": ["OUT"]}
+{"text": "why is my program so slow", "labels": ["OUT"]}
+{"text": "why won't my loop end", "labels": ["OUT"]}
+{"text": "is pineapple on pizza okay", "labels": ["OUT"]}
+{"text": "which phone is better for gaming", "labels": ["OUT"]}
+{"text": "should i learn java or python", "labels": ["OUT"]}
+{"text": "is it worth doing an mba", "labels": ["OUT"]}
+{"text": "what do you think about ai", "labels": ["OUT"]}
+{"text": "am i working too much", "labels": ["OUT"]}
+{"text": "what should i wear to an interview", "labels": ["OUT"]}
+{"text": "what should we do this weekend", "labels": ["OUT"]}
+{"text": "what is a good name for my puppy", "labels": ["OUT"]}
+{"text": "how do i make friends in a new city", "labels": ["OUT"]}
+{"text": "how do i fix a leaking tap", "labels": ["OUT"]}
+{"text": "how do i tie a tie", "labels": ["OUT"]}
+{"text": "how do i make masala chai", "labels": ["OUT"]}
+{"text": "how can i get better at public speaking", "labels": ["OUT"]}
+{"text": "how can i save more money", "labels": ["OUT"]}
+{"text": "how do i deal with a rude boss", "labels": ["OUT"]}
+{"text": "how to lose weight", "labels": ["OUT"]}
+{"text": "how to prepare for placements", "labels": ["OUT"]}
+{"text": "how to negotiate a salary", "labels": ["OUT"]}
+{"text": "how do i remove a stain from my shirt", "labels": ["OUT"]}
+{"text": "what exercises help with back pain", "labels": ["OUT"]}
+{"text": "recommend a movie for tonight", "labels": ["OUT"]}
+{"text": "help me choose books on history", "labels": ["OUT"]}
+{"text": "what are some good a name for my startup", "labels": ["OUT"]}
+{"text": "give me some ideas for a birthday surprise", "labels": ["OUT"]}
+{"text": "suggest a college project topic", "labels": ["OUT"]}
+{"text": "what are some good a healthy breakfast", "labels": ["OUT"]}
+{"text": "help me choose a hobby", "labels": ["OUT"]}
+{"text": "help me choose places to visit in rajasthan", "labels": ["OUT"]}
+{"text": "help me choose a workout routine", "labels": ["OUT"]}
+{"text": "what are some good a topic for my presentation", "labels": ["OUT"]}
+{"text": "suggest party games", "labels": ["OUT"]}
+{"text": "what are some good a diet plan", "labels": ["OUT"]}
+{"text": "recommend a phone under my budget", "labels": ["OUT"]}
+{"text": "suggest a hobby", "labels": ["OUT"]}
+{"text": "give me some ideas for party games", "labels": ["OUT"]}
+{"text": "i need ideas for a hobby", "labels": ["OUT"]}
+{"text": "recommend party games", "labels": ["OUT"]}
+{"text": "suggest a birthday surprise", "labels": ["OUT"]}
+{"text": "i need ideas for places to visit in rajasthan", "labels": ["OUT"]}
+{"text": "give me some ideas for books on history", "labels": ["OUT"]}
+{"text": "give me some ideas for places to visit in rajasthan", "labels": ["OUT"]}
+{"text": "what are some good a hobby", "labels": ["OUT"]}
+{"text": "i need ideas for a healthy breakfast", "labels": ["OUT"]}
+{"text": "suggest a name for my startup", "labels": ["OUT"]}
+{"text": "suggest a workout routine", "labels": ["OUT"]}
+{"text": "i need ideas for a movie for tonight", "labels": ["OUT"]}
+{"text": "what are some good a phone under my budget", "labels": ["OUT"]}
+{"text": "i need ideas for party games", "labels": ["OUT"]}
+{"text": "give me some ideas for a healthy breakfast", "labels": ["OUT"]}
+{"text": "what are some good a college project topic", "labels": ["OUT"]}
+{"text": "recommend a topic for my presentation", "labels": ["OUT"]}
+{"text": "give me some ideas for a college project topic", "labels": ["OUT"]}
+{"text": "help me choose a movie for tonight", "labels": ["OUT"]}
+{"text": "what are some good a birthday surprise", "labels": ["OUT"]}
+{"text": "recommend a college project topic", "labels": ["OUT"]}
+{"text": "recommend books on history", "labels": ["OUT"]}
+{"text": "i need ideas for a birthday surprise", "labels": ["OUT"]}
+{"text": "suggest a healthy breakfast", "labels": ["OUT"]}
+{"text": "help me choose party games", "labels": ["OUT"]}
+{"text": "recommend places to visit in rajasthan", "labels": ["OUT"]}
+{"text": "i need ideas for a diet plan", "labels": ["OUT"]}
+{"text": "suggest a phone under my budget", "labels": ["OUT"]}
+{"text": "give me some ideas for a diet plan", "labels": ["OUT"]}
+{"text": "give me some ideas for a name for my startup", "labels": ["OUT"]}
+{"text": "recommend a healthy breakfast", "labels": ["OUT"]}
+{"text": "recommend a workout routine", "labels": ["OUT"]}
+{"text": "help me choose a birthday surprise", "labels": ["OUT"]}
+{"text": "what are some good party games", "labels": ["OUT"]}
+{"text": "i need ideas for books on history", "labels": ["OUT"]}
+{"text": "recommend a birthday surprise", "labels": ["OUT"]}
+{"text": "recommend a name for my startup", "labels": ["OUT"]}
+{"text": "give me some ideas for a hobby", "labels": ["OUT"]}
+{"text": "i need ideas for a name for my startup", "labels": ["OUT"]}
+{"text": "give me some ideas for a phone under my budget", "labels": ["OUT"]}
+{"text": "suggest places to visit in rajasthan", "labels": ["OUT"]}
+{"text": "what are some good a movie for tonight", "labels": ["OUT"]}
+{"text": "suggest a movie for tonight", "labels": ["OUT"]}
+{"text": "what are some good a workout routine", "labels": ["OUT"]}
+{"text": "suggest a topic for my presentation", "labels": ["OUT"]}
+{"text": "i need ideas for a college project topic", "labels": ["OUT"]}
+{"text": "help me choose a name for my startup", "labels": ["OUT"]}
+{"text": "i need ideas for a phone under my budget", "labels": ["OUT"]}
+{"text": "give me some ideas for a movie for tonight", "labels": ["OUT"]}
+{"text": "help me choose a phone under my budget", "labels": ["OUT"]}
+{"text": "give me some ideas for a topic for my presentation", "labels": ["OUT"]}
+{"text": "help me choose a healthy breakfast", "labels": ["OUT"]}
+{"text": "i need ideas for a topic for my presentation", "labels": ["OUT"]}
+{"text": "help me choose a topic for my presentation", "labels": ["OUT"]}
+{"text": "what are some good places to visit in rajasthan", "labels": ["OUT"]}
+{"text": "help me choose a diet plan", "labels": ["OUT"]}
+{"text": "i need ideas for a workout routine", "labels": ["OUT"]}
+{"text": "give me some ideas for a workout routine", "labels": ["OUT"]}
+{"text": "what are some good books on history", "labels": ["OUT"]}
+{"text": "help me choose a college project topic", "labels": ["OUT"]}
+{"text": "suggest a diet plan", "labels": ["OUT"]}
+{"text": "suggest books on history", "labels": ["OUT"]}
+{"text": "recommend a hobby", "labels": ["OUT"]}
+{"text": "recommend a diet plan", "labels": ["OUT"]}
+{"text": "ask me questions about world capitals", "labels": ["OUT"]}
+{"text": "give me practice problems on organic chemistry", "labels": ["OUT"]}
+{"text": "make revision notes on the french language", "labels": ["OUT"]}
+{"text": "make revision notes on indian history", "labels": ["OUT"]}
+{"text": "make revision notes on thermodynamics", "labels": ["OUT"]}
+{"text": "make flashcards for data structures", "labels": ["OUT"]}
+{"text": "help me study trigonometry", "labels": ["OUT"]}
+{"text": "help me study the human heart", "labels": ["OUT"]}
+{"text": "quiz me on economics", "labels": ["OUT"]}
+{"text": "make revision notes on civics", "labels": ["OUT"]}
+{"text": "quiz me on grammar", "labels": ["OUT"]}
+{"text": "test my knowledge of geography", "labels": ["OUT"]}
+{"text": "help me study civics", "labels": ["OUT"]}
+{"text": "quiz me on world capitals", "labels": ["OUT"]}
+{"text": "test my knowledge of economics", "labels": ["OUT"]}
+{"text": "ask me questions about geography", "labels": ["OUT"]}
+{"text": "quiz me on organic chemistry", "labels": ["OUT"]}
+{"text": "make flashcards for civics", "labels": ["OUT"]}
+{"text": "ask me questions about civics", "labels": ["OUT"]}
+{"text": "test my knowledge of civics", "labels": ["OUT"]}
+{"text": "give me practice problems on data structures", "labels": ["OUT"]}
+{"text": "make revision notes on world capitals", "labels": ["OUT"]}
+{"text": "give me practice problems on the french language", "labels": ["OUT"]}
+{"text": "test my knowledge of world capitals", "labels": ["OUT"]}
+{"text": "quiz me on the french language", "labels": ["OUT"]}
+{"text": "make revision notes on data structures", "labels": ["OUT"]}
+{"text": "quiz me on trigonometry", "labels": ["OUT"]}
+{"text": "make revision notes on trigonometry", "labels": ["OUT"]}
+{"text": "give me practice problems on geography", "labels": ["OUT"]}
+{"text": "test my knowledge of thermodynamics", "labels": ["OUT"]}
+{"text": "ask me questions about indian history", "labels": ["OUT"]}
+{"text": "make flashcards for grammar", "labels": ["OUT"]}
+{"text": "make flashcards for trigonometry", "labels": ["OUT"]}
+{"text": "test my knowledge of organic chemistry", "labels": ["OUT"]}
+{"text": "make revision notes on geography", "labels": ["OUT"]}
+{"text": "make flashcards for thermodynamics", "labels": ["OUT"]}
+{"text": "ask me questions about the french language", "labels": ["OUT"]}
+{"text": "make revision notes on grammar", "labels": ["OUT"]}
+{"text": "help me study geography", "labels": ["OUT"]}
+{"text": "help me study indian history", "labels": ["OUT"]}
+{"text": "give me practice problems on civics", "labels": ["OUT"]}
+{"text": "quiz me on geography", "labels": ["OUT"]}
+{"text": "ask me questions about organic chemistry", "labels": ["OUT"]}
+{"text": "test my knowledge of indian history", "labels": ["OUT"]}
+{"text": "make revision notes on the human heart", "labels": ["OUT"]}
+{"text": "ask me questions about the human heart", "labels": ["OUT"]}
+{"text": "make revision notes on economics", "labels": ["OUT"]}
+{"text": "quiz me on thermodynamics", "labels": ["OUT"]}
+{"text": "help me study world capitals", "labels": ["OUT"]}
+{"text": "make flashcards for geography", "labels": ["OUT"]}
+{"text": "ask me questions about data structures", "labels": ["OUT"]}
+{"text": "quiz me on the human heart", "labels": ["OUT"]}
+{"text": "ask me questions about trigonometry", "labels": ["OUT"]}
+{"text": "help me study data structures", "labels": ["OUT"]}
+{"text": "give me practice problems on thermodynamics", "labels": ["OUT"]}
+{"text": "help me study thermodynamics", "labels": ["OUT"]}
+{"text": "help me study grammar", "labels": ["OUT"]}
+{"text": "test my knowledge of trigonometry", "labels": ["OUT"]}
+{"text": "make flashcards for organic chemistry", "labels": ["OUT"]}
+{"text": "help me study organic chemistry", "labels": ["OUT"]}
+{"text": "test my knowledge of data structures", "labels": ["OUT"]}
+{"text": "give me practice problems on indian history", "labels": ["OUT"]}
+{"text": "ask me questions about grammar", "labels": ["OUT"]}
+{"text": "give me practice problems on world capitals", "labels": ["OUT"]}
+{"text": "make flashcards for the french language", "labels": ["OUT"]}
+{"text": "give me practice problems on economics", "labels": ["OUT"]}
+{"text": "ask me questions about economics", "labels": ["OUT"]}
+{"text": "test my knowledge of the human heart", "labels": ["OUT"]}
+{"text": "make revision notes on organic chemistry", "labels": ["OUT"]}
+{"text": "help me study economics", "labels": ["OUT"]}
+{"text": "give me practice problems on grammar", "labels": ["OUT"]}
+{"text": "make flashcards for the human heart", "labels": ["OUT"]}
+{"text": "make flashcards for world capitals", "labels": ["OUT"]}
+{"text": "make flashcards for economics", "labels": ["OUT"]}
+{"text": "test my knowledge of grammar", "labels": ["OUT"]}
+{"text": "give me practice problems on trigonometry", "labels": ["OUT"]}
+{"text": "quiz me on civics", "labels": ["OUT"]}
+{"text": "quiz me on indian history", "labels": ["OUT"]}
+{"text": "give me practice problems on the human heart", "labels": ["OUT"]}
+{"text": "help me study the french language", "labels": ["OUT"]}
+{"text": "test my knowledge of the french language", "labels": ["OUT"]}
+{"text": "quiz me on data structures", "labels": ["OUT"]}
+{"text": "make flashcards for indian history", "labels": ["OUT"]}
+{"text": "ask me questions about thermodynamics", "labels": ["OUT"]}
+{"text": "what is i am hungry in spanish", "labels": ["OUT"]}
+{"text": "translate see you soon in german", "labels": ["OUT"]}
+{"text": "how do you say this paragraph into hindi", "labels": ["OUT"]}
+{"text": "translate my name in korean", "labels": ["OUT"]}
+{"text": "what is good night in italian", "labels": ["OUT"]}
+{"text": "translate where is the station in french", "labels": ["OUT"]}
+{"text": "translate this sentence into marathi", "labels": ["OUT"]}
+{"text": "how do you say good night in italian", "labels": ["OUT"]}
+{"text": "how do you say my name in korean", "labels": ["OUT"]}
+{"text": "what is this paragraph into hindi", "labels": ["OUT"]}
+{"text": "what is see you soon in german", "labels": ["OUT"]}
+{"text": "what is this sentence into marathi", "labels": ["OUT"]}
+{"text": "translate this paragraph into hindi", "labels": ["OUT"]}
+{"text": "what is where is the station in french", "labels": ["OUT"]}
+{"text": "how do you say see you soon in german", "labels": ["OUT"]}
+{"text": "how do you say where is the station in french", "labels": ["OUT"]}
+{"text": "translate good night in italian", "labels": ["OUT"]}
+{"text": "how do you say this sentence into marathi", "labels": ["OUT"]}
+{"text": "translate i am hungry in spanish", "labels": ["OUT"]}
+{"text": "how do you say i am hungry in spanish", "labels": ["OUT"]}
+{"text": "what is my name in korean", "labels": ["OUT"]}
+{"text": "print the document", "labels": ["OUT"]}
+{"text": "please scan this page", "labels": ["OUT"]}
+{"text": "can you set my wallpaper", "labels": ["OUT"]}
+{"text": "please increase the screen brightness", "labels": ["OUT"]}
+{"text": "hey uninstall this game for me", "labels": ["OUT"]}
+{"text": "can you install chrome", "labels": ["OUT"]}
+{"text": "hey clean up my disk for me", "labels": ["OUT"]}
+{"text": "please update windows", "labels": ["OUT"]}
+{"text": "hey restart the computer for me", "labels": ["OUT"]}
+{"text": "can you reduce the font size", "labels": ["OUT"]}
+{"text": "connect to the printer", "labels": ["OUT"]}
+{"text": "can you record my screen", "labels": ["OUT"]}
+{"text": "rename my computer", "labels": ["OUT"]}
+{"text": "please change my password", "labels": ["OUT"]}
+{"text": "hey book a movie ticket for me", "labels": ["OUT"]}
+{"text": "recharge my phone", "labels": ["OUT"]}
+{"text": "can you order dinner", "labels": ["OUT"]}
+{"text": "transfer money to my friend", "labels": ["OUT"]}
+{"text": "buy this for me", "labels": ["OUT"]}
+{"text": "can you call a plumber", "labels": ["OUT"]}
+{"text": "turn on the air conditioner", "labels": ["OUT"]}
+{"text": "please switch off the fan", "labels": ["OUT"]}
+{"text": "start the washing machine", "labels": ["OUT"]}
+{"text": "can you apply for this job", "labels": ["OUT"]}
+{"text": "file my taxes", "labels": ["OUT"]}
+{"text": "hey renew my passport for me", "labels": ["OUT"]}
+{"text": "fix my wifi router", "labels": ["OUT"]}
+{"text": "can you check my cibil score", "labels": ["OUT"]}
+{"text": "hey check my account balance for me", "labels": ["OUT"]}
+{"text": "can you track my parcel", "labels": ["OUT"]}
+{"text": "please check the train status", "labels": ["OUT"]}
+{"text": "check the cricket score", "labels": ["OUT"]}
+{"text": "please show me the gold price", "labels": ["OUT"]}
+{"text": "please buy this for me", "labels": ["OUT"]}
+{"text": "hey call a plumber for me", "labels": ["OUT"]}
+{"text": "track my parcel", "labels": ["OUT"]}
+{"text": "please record my screen", "labels": ["OUT"]}
+{"text": "hey check the cricket score for me", "labels": ["OUT"]}
+{"text": "please transfer money to my friend", "labels": ["OUT"]}
+{"text": "can you check the train status", "labels": ["OUT"]}
+{"text": "can you clean up my disk", "labels": ["OUT"]}
+{"text": "hey print the document for me", "labels": ["OUT"]}
+{"text": "please renew my passport", "labels": ["OUT"]}
+{"text": "hey increase the screen brightness for me", "labels": ["OUT"]}
+{"text": "please reduce the font size", "labels": ["OUT"]}
+{"text": "please check the cricket score", "labels": ["OUT"]}
+{"text": "hey check my cibil score for me", "labels": ["OUT"]}
+{"text": "can you uninstall this game", "labels": ["OUT"]}
+{"text": "can you recharge my phone", "labels": ["OUT"]}
+{"text": "can you check my account balance", "labels": ["OUT"]}
+{"text": "hey recharge my phone for me", "labels": ["OUT"]}
+{"text": "please file my taxes", "labels": ["OUT"]}
+{"text": "hey change my password for me", "labels": ["OUT"]}
+{"text": "hey track my parcel for me", "labels": ["OUT"]}
+{"text": "record my screen", "labels": ["OUT"]}
+{"text": "hey reduce the font size for me", "labels": ["OUT"]}
+{"text": "restart the computer", "labels": ["OUT"]}
+{"text": "hey turn on the air conditioner for me", "labels": ["OUT"]}
+{"text": "can you show me the gold price", "labels": ["OUT"]}
+{"text": "hey scan this page for me", "labels": ["OUT"]}
+{"text": "hey check the train status for me", "labels": ["OUT"]}
+{"text": "can you scan this page", "labels": ["OUT"]}
+{"text": "can you print the document", "labels": ["OUT"]}
+{"text": "can you buy this for me", "labels": ["OUT"]}
+{"text": "check my cibil score", "labels": ["OUT"]}
+{"text": "please fix my wifi router", "labels": ["OUT"]}
+{"text": "book a movie ticket", "labels": ["OUT"]}
+{"text": "please connect to the printer", "labels": ["OUT"]}
+{"text": "hey update windows for me", "labels": ["OUT"]}
+{"text": "please turn on the air conditioner", "labels": ["OUT"]}
+{"text": "apply for this job", "labels": ["OUT"]}
+{"text": "check my account balance", "labels": ["OUT"]}
+{"text": "hey apply for this job for me", "labels": ["OUT"]}
+{"text": "hey set my wallpaper for me", "labels": ["OUT"]}
+{"text": "clean up my disk", "labels": ["OUT"]}
+{"text": "can you renew my passport", "labels": ["OUT"]}
+{"text": "change my password", "labels": ["OUT"]}
+{"text": "hey switch off the fan for me", "labels": ["OUT"]}
+{"text": "renew my passport", "labels": ["OUT"]}
+{"text": "can you restart the computer", "labels": ["OUT"]}
+{"text": "hey connect to the printer for me", "labels": ["OUT"]}
+{"text": "scan this page", "labels": ["OUT"]}
+{"text": "can you book a movie ticket", "labels": ["OUT"]}
+{"text": "uninstall this game", "labels": ["OUT"]}
+{"text": "hey order dinner for me", "labels": ["OUT"]}
+{"text": "hey fix my wifi router for me", "labels": ["OUT"]}
+{"text": "reduce the font size", "labels": ["OUT"]}
+{"text": "please apply for this job", "labels": ["OUT"]}
+{"text": "please track my parcel", "labels": ["OUT"]}
+{"text": "please check my account balance", "labels": ["OUT"]}
+{"text": "can you rename my computer", "labels": ["OUT"]}
+{"text": "can you update windows", "labels": ["OUT"]}
+{"text": "order dinner", "labels": ["OUT"]}
+{"text": "show me the gold price", "labels": ["OUT"]}
+{"text": "hey show me the gold price for me", "labels": ["OUT"]}
+{"text": "can you turn on the air conditioner", "labels": ["OUT"]}
+{"text": "please restart the computer", "labels": ["OUT"]}
+{"text": "hey start the washing machine for me", "labels": ["OUT"]}
+{"text": "hey install chrome for me", "labels": ["OUT"]}
+{"text": "can you increase the screen brightness", "labels": ["OUT"]}
+{"text": "can you switch off the fan", "labels": ["OUT"]}
+{"text": "can you connect to the printer", "labels": ["OUT"]}
+{"text": "call a plumber", "labels": ["OUT"]}
+{"text": "hey buy this for me for me", "labels": ["OUT"]}
+{"text": "please rename my computer", "labels": ["OUT"]}
+{"text": "can you transfer money to my friend", "labels": ["OUT"]}
+{"text": "can you file my taxes", "labels": ["OUT"]}
+{"text": "please uninstall this game", "labels": ["OUT"]}
+{"text": "can you check the cricket score", "labels": ["OUT"]}
+{"text": "hey transfer money to my friend for me", "labels": ["OUT"]}
+{"text": "improve the wording of this paragraph", "labels": ["OUT"]}
+{"text": "make this sound friendlier", "labels": ["OUT"]}
+{"text": "fix the grammar in my answer", "labels": ["OUT"]}
+{"text": "shorten this text", "labels": ["OUT"]}
+{"text": "proofread my assignment", "labels": ["OUT"]}
+{"text": "debug this function", "labels": ["OUT"]}
+{"text": "review my code", "labels": ["OUT"]}
+{"text": "turn these points into a paragraph", "labels": ["OUT"]}
+{"text": "solve my physics homework", "labels": ["OUT"]}
+{"text": "do my assignment for me", "labels": ["OUT"]}
+{"text": "how are you doing today", "labels": ["OUT"]}
+{"text": "who made you", "labels": ["OUT"]}
+{"text": "are you a real person", "labels": ["OUT"]}
+{"text": "can we just chat", "labels": ["OUT"]}
+{"text": "sing something for me", "labels": ["OUT"]}
+{"text": "say something funny", "labels": ["OUT"]}
+{"text": "give me some motivation", "labels": ["OUT"]}
+{"text": "i feel lonely", "labels": ["OUT"]}
+{"text": "i had a bad day", "labels": ["OUT"]}
+{"text": "wish me luck", "labels": ["OUT"]}
+{"text": "you are not very helpful", "labels": ["OUT"]}
+{"text": "never mind that", "labels": ["OUT"]}
+{"text": "bhai ek joke sunao", "labels": ["OUT"]}
+{"text": "kuch likh do", "labels": ["OUT"]}
+{"text": "ek nibandh likh do na", "labels": ["OUT"]}
+{"text": "ye samjha do na", "labels": ["OUT"]}
+{"text": "please mujhe padha do", "labels": ["OUT"]}
+{"text": "koi film suggest karo", "labels": ["OUT"]}
+{"text": "kya pehnu aaj", "labels": ["OUT"]}
+{"text": "please khana kya banau", "labels": ["OUT"]}
+{"text": "yaar mujhe neend nahi aa rahi", "labels": ["OUT"]}
+{"text": "ticket book kar do na", "labels": ["OUT"]}
+{"text": "bhai recharge kar do", "labels": ["OUT"]}
+{"text": "paise bhej do account mein", "labels": ["OUT"]}
+{"text": "printer se print nikal do na", "labels": ["OUT"]}
+{"text": "mujhe english sikhao", "labels": ["OUT"]}
+{"text": "please koi idea do", "labels": ["OUT"]}
+{"text": "please tum kaun ho", "labels": ["OUT"]}
+{"text": "mera mood kharab hai", "labels": ["OUT"]}
+{"text": "mujhe neend nahi aa rahi", "labels": ["OUT"]}
+{"text": "mujhe english sikhao na", "labels": ["OUT"]}
+{"text": "yaar ek joke sunao", "labels": ["OUT"]}
+{"text": "tum kaun ho", "labels": ["OUT"]}
+{"text": "bhai khana kya banau", "labels": ["OUT"]}
+{"text": "yaar tum kaun ho", "labels": ["OUT"]}
+{"text": "please koi film suggest karo", "labels": ["OUT"]}
+{"text": "yaar recharge kar do", "labels": ["OUT"]}
+{"text": "please ek nibandh likh do", "labels": ["OUT"]}
+{"text": "ek joke sunao na", "labels": ["OUT"]}
+{"text": "yaar kya pehnu aaj", "labels": ["OUT"]}
+{"text": "bhai mujhe neend nahi aa rahi", "labels": ["OUT"]}
+{"text": "recharge kar do", "labels": ["OUT"]}
+{"text": "ek nibandh likh do", "labels": ["OUT"]}
+{"text": "please ye samjha do", "labels": ["OUT"]}
+{"text": "yaar mera mood kharab hai", "labels": ["OUT"]}
+{"text": "bhai ek nibandh likh do", "labels": ["OUT"]}
+{"text": "please ek joke sunao", "labels": ["OUT"]}
+{"text": "bhai paise bhej do account mein", "labels": ["OUT"]}
+{"text": "please kuch likh do", "labels": ["OUT"]}
+{"text": "yaar mujhe english sikhao", "labels": ["OUT"]}
+{"text": "bhai printer se print nikal do", "labels": ["OUT"]}
+{"text": "bhai kuch likh do", "labels": ["OUT"]}
+{"text": "koi film suggest karo na", "labels": ["OUT"]}
+{"text": "please printer se print nikal do", "labels": ["OUT"]}
+{"text": "tum kaun ho na", "labels": ["OUT"]}
+{"text": "ticket book kar do", "labels": ["OUT"]}
+{"text": "yaar printer se print nikal do", "labels": ["OUT"]}
+{"text": "please paise bhej do account mein", "labels": ["OUT"]}
+{"text": "mujhe padha do na", "labels": ["OUT"]}
+{"text": "bhai ticket book kar do", "labels": ["OUT"]}
+{"text": "koi idea do na", "labels": ["OUT"]}
+{"text": "mujhe padha do", "labels": ["OUT"]}
+{"text": "recharge kar do na", "labels": ["OUT"]}
+{"text": "ek joke sunao", "labels": ["OUT"]}
+{"text": "please mujhe english sikhao", "labels": ["OUT"]}
+{"text": "yaar ticket book kar do", "labels": ["OUT"]}
+{"text": "please mujhe neend nahi aa rahi", "labels": ["OUT"]}
+{"text": "yaar paise bhej do account mein", "labels": ["OUT"]}
+{"text": "please recharge kar do", "labels": ["OUT"]}
+{"text": "bhai mujhe english sikhao", "labels": ["OUT"]}
+{"text": "paise bhej do account mein na", "labels": ["OUT"]}
+{"text": "yaar kuch likh do", "labels": ["OUT"]}
+{"text": "please ticket book kar do", "labels": ["OUT"]}
+{"text": "bhai tum kaun ho", "labels": ["OUT"]}
+{"text": "bhai koi idea do", "labels": ["OUT"]}
+{"text": "ye samjha do", "labels": ["OUT"]}
+{"text": "yaar khana kya banau", "labels": ["OUT"]}
+{"text": "kuch likh do na", "labels": ["OUT"]}
+{"text": "bhai mujhe padha do", "labels": ["OUT"]}
+{"text": "khana kya banau", "labels": ["OUT"]}
+{"text": "yaar koi idea do", "labels": ["OUT"]}
+{"text": "bhai koi film suggest karo", "labels": ["OUT"]}
+{"text": "bhai ye samjha do", "labels": ["OUT"]}
+{"text": "bhai mera mood kharab hai", "labels": ["OUT"]}
+{"text": "khana kya banau na", "labels": ["OUT"]}
+{"text": "yaar ye samjha do", "labels": ["OUT"]}
+{"text": "yaar ek nibandh likh do", "labels": ["OUT"]}
+{"text": "mujhe neend nahi aa rahi na", "labels": ["OUT"]}
+{"text": "kya pehnu aaj na", "labels": ["OUT"]}
+{"text": "yaar mujhe padha do", "labels": ["OUT"]}
+{"text": "yaar koi film suggest karo", "labels": ["OUT"]}
+{"text": "mera mood kharab hai na", "labels": ["OUT"]}
+{"text": "koi idea do", "labels": ["OUT"]}
+{"text": "bhai kya pehnu aaj", "labels": ["OUT"]}
+{"text": "please kya pehnu aaj", "labels": ["OUT"]}
+{"text": "printer se print nikal do", "labels": ["OUT"]}
+{"text": "please mera mood kharab hai", "labels": ["OUT"]}
+{"text": "who is the president of brazil", "labels": ["web.fact"]}
+{"text": "who's the prime minister of canada", "labels": ["web.fact"]}
+{"text": "who's the author of dune", "labels": ["web.fact"]}
+{"text": "who is the founder of tesla", "labels": ["web.fact"]}
+{"text": "who's the inventor of the radio", "labels": ["web.fact"]}
+{"text": "who is the captain of the indian hockey team", "labels": ["web.fact"]}
+{"text": "who's the king of spain", "labels": ["web.fact"]}
+{"text": "who is the director of jaws", "labels": ["web.fact"]}
+{"text": "who is the inventor of the radio", "labels": ["web.fact"]}
+{"text": "who's the founder of tesla", "labels": ["web.fact"]}
+{"text": "who's the president of brazil", "labels": ["web.fact"]}
+{"text": "who is the author of dune", "labels": ["web.fact"]}
+{"text": "who is the prime minister of canada", "labels": ["web.fact"]}
+{"text": "who's the captain of the indian hockey team", "labels": ["web.fact"]}
+{"text": "who is the king of spain", "labels": ["web.fact"]}
+{"text": "who's the director of jaws", "labels": ["web.fact"]}
+{"text": "what is the national animal of kenya", "labels": ["web.fact"]}
+{"text": "what is the national animal of peru", "labels": ["web.fact"]}
+{"text": "what's the population of finland", "labels": ["web.fact"]}
+{"text": "capital city of vietnam", "labels": ["web.fact"]}
+{"text": "what is the national animal of nepal", "labels": ["web.fact"]}
+{"text": "what's the population of chile", "labels": ["web.fact"]}
+{"text": "what is the national animal of morocco", "labels": ["web.fact"]}
+{"text": "what's the population of portugal", "labels": ["web.fact"]}
+{"text": "what is the capital of mongolia", "labels": ["web.fact"]}
+{"text": "what's the population of iceland", "labels": ["web.fact"]}
+{"text": "capital city of morocco", "labels": ["web.fact"]}
+{"text": "capital city of portugal", "labels": ["web.fact"]}
+{"text": "what language do they speak in morocco", "labels": ["web.fact"]}
+{"text": "what is the national animal of chile", "labels": ["web.fact"]}
+{"text": "capital city of peru", "labels": ["web.fact"]}
+{"text": "capital city of iceland", "labels": ["web.fact"]}
+{"text": "what is the national animal of portugal", "labels": ["web.fact"]}
+{"text": "what language do they speak in vietnam", "labels": ["web.fact"]}
+{"text": "what's the population of mongolia", "labels": ["web.fact"]}
+{"text": "what is the national animal of finland", "labels": ["web.fact"]}
+{"text": "what's the population of peru", "labels": ["web.fact"]}
+{"text": "what is the capital of chile", "labels": ["web.fact"]}
+{"text": "what language do they speak in mongolia", "labels": ["web.fact"]}
+{"text": "what is the capital of morocco", "labels": ["web.fact"]}
+{"text": "what language do they speak in peru", "labels": ["web.fact"]}
+{"text": "what language do they speak in chile", "labels": ["web.fact"]}
+{"text": "what is the capital of nepal", "labels": ["web.fact"]}
+{"text": "capital city of kenya", "labels": ["web.fact"]}
+{"text": "what language do they speak in portugal", "labels": ["web.fact"]}
+{"text": "what is the capital of vietnam", "labels": ["web.fact"]}
+{"text": "what's the population of morocco", "labels": ["web.fact"]}
+{"text": "what is the capital of peru", "labels": ["web.fact"]}
+{"text": "what is the capital of iceland", "labels": ["web.fact"]}
+{"text": "capital city of chile", "labels": ["web.fact"]}
+{"text": "what language do they speak in kenya", "labels": ["web.fact"]}
+{"text": "what is the national animal of iceland", "labels": ["web.fact"]}
+{"text": "what language do they speak in finland", "labels": ["web.fact"]}
+{"text": "what is the national animal of mongolia", "labels": ["web.fact"]}
+{"text": "what language do they speak in nepal", "labels": ["web.fact"]}
+{"text": "what is the capital of finland", "labels": ["web.fact"]}
+{"text": "when was the colosseum built", "labels": ["web.fact"]}
+{"text": "what year was the telephone invented", "labels": ["web.fact"]}
+{"text": "what year was india's constitution adopted", "labels": ["web.fact"]}
+{"text": "when was the first moon landing", "labels": ["web.fact"]}
+{"text": "what year was google founded", "labels": ["web.fact"]}
+{"text": "what year was the titanic built", "labels": ["web.fact"]}
+{"text": "when was google founded", "labels": ["web.fact"]}
+{"text": "when was the titanic built", "labels": ["web.fact"]}
+{"text": "what year was the first moon landing", "labels": ["web.fact"]}
+{"text": "when was india's constitution adopted", "labels": ["web.fact"]}
+{"text": "what year was the colosseum built", "labels": ["web.fact"]}
+{"text": "when was the telephone invented", "labels": ["web.fact"]}
+{"text": "how tall is the burj khalifa", "labels": ["web.fact"]}
+{"text": "how old is the universe", "labels": ["web.fact"]}
+{"text": "how deep is the mariana trench", "labels": ["web.fact"]}
+{"text": "how heavy is a blue whale", "labels": ["web.fact"]}
+{"text": "how many planets are there", "labels": ["web.fact"]}
+{"text": "how long is the great wall of china", "labels": ["web.fact"]}
+{"text": "how far is mars", "labels": ["web.fact"]}
+{"text": "how fast is the speed of sound", "labels": ["web.fact"]}
+{"text": "who wrote the odyssey", "labels": ["web.fact"]}
+{"text": "who composed the national anthem of india", "labels": ["web.fact"]}
+{"text": "where is machu picchu", "labels": ["web.fact"]}
+{"text": "what is the boiling point of nitrogen", "labels": ["web.fact"]}
+{"text": "what is the chemical symbol for gold", "labels": ["web.fact"]}
+{"text": "which country has the most islands", "labels": ["web.fact"]}
+{"text": "who won the nobel peace prize first", "labels": ["web.fact"]}
+{"text": "what is the smallest country in the world", "labels": ["web.fact"]}
+{"text": "who built the pyramids", "labels": ["web.fact"]}
+{"text": "what does dna stand for", "labels": ["web.fact"]}

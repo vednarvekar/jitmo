@@ -98,3 +98,41 @@ rule turns most single mistakes into a question rather than a wrong action.
 - Training: `python tools/router/train_tool_encoder.py --typos 1 --out <new folder> --score-heldout`.
 - Measuring scripts and per-request results: `Jitmo-sandbox\typo\`.
 - To use the new model, put its three files where the app loads `models\tools`.
+
+## Round 2: bringing wrong actions down (15 Dec)
+
+Full-engine audit with Gemma on four sets (heldout, vision_corpus, audit_corpus, messy_typo; 1,222
+requests). "Wrong ran" = a tool the request did not want ran with no question first (read from the
+connector calls in the audit report; the read-only search answer after a decline is not counted).
+
+| Model | heldout | vision | audit | messy | Total wrong ran | Did-you-mean (all sets) |
+|---|---|---|---|---|---|---|
+| Current | 15 | 0 | 11 | 2 | **28** | 23 |
+| Typo (`minilm_tools_typo`) | 14 | 0 | 9 | 3 | **26** | 20 |
+| Typo + no-tool examples (`minilm_tools_typo_out`) | 16 | 0 | 9 | 3 | 28 | 19 |
+
+- The typo model already runs slightly fewer wrong actions in the real engine (26 against 28),
+  and the earlier "+1 on each set" was the routing-only count. It is still not a big drop.
+- Most silent wrong runs are not general questions. Held-out has 15 today: 6 are calendar and
+  mail questions answered by `web.fact` or the inbox, 3 are no-tool requests sent to `web.fact`
+  (mitosis, meaning of life, Apple stock price), the rest are close tools mixed up.
+- The no-tool examples (734 fresh rows: writing, explaining, advice, study, chores no skill does,
+  Hinglish; plus 86 plain fact questions so `web.fact` keeps its side) did what they were for.
+  MiniLM alone: 85.1% to 90.1% on held-out, 81% to 94% on a fresh 48-request check
+  (`testset/no_tool_check.txt`), and the "did you mean" questions on held-out fall from 9 to 4.
+- But they did not lower wrong actions (28, same as today). A new silent wrong action appears:
+  "acept the planing invite" runs `calendar.decline` at 0.97 (typo examples made the model sure of
+  a wrong close tool; Gemma said accept, and the agree rule at 0.95 lets 0.97 pass alone). The
+  audit cannot see it: accept and decline share one connector action.
+- The remaining wrong actions are confusions between close tools (accept/decline,
+  agenda/morning brief, inbox/urgent) and Gemma's opinions. More no-tool data does not reach them.
+
+**Recommendation:** adopt `minilm_tools_typo`, not `_typo_out`. Wrong actions are no worse
+(26 against 28, a gap too small to call a fix) and questions drop about 30% on held-out. I did not
+start a third training run: another no-tool round cannot move the remaining errors. The next
+lever would be the agree rule (for example, never run alone at 0.95 when Gemma names a
+different tool in the same family), a code change in `flow.rs`.
+
+Where: `training/router_no_tool.jsonl` and `tools/router/gen_no_tool.py` (written fresh, no test
+line copied; `--extra training/router_no_tool.jsonl` to use them). Model:
+`Jitmo-sandbox\models\minilm_tools_typo_out`. Results: `Jitmo-sandbox\typo\a4-*`.
