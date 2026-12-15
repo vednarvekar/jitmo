@@ -113,9 +113,9 @@ connector calls in the audit report; the read-only search answer after a decline
 
 - The typo model already runs slightly fewer wrong actions in the real engine (26 against 28),
   and the earlier "+1 on each set" was the routing-only count. It is still not a big drop.
-- Most silent wrong runs are not general questions. Held-out has 15 today: 6 are calendar and
-  mail questions answered by `web.fact` or the inbox, 3 are no-tool requests sent to `web.fact`
-  (mitosis, meaning of life, Apple stock price), the rest are close tools mixed up.
+- Most silent wrong runs are not general questions. Held-out has 15 today: about 9 are calendar and
+  mail requests sent to `web.fact`, the inbox or the agenda, 4 are no-tool requests (mitosis,
+  meaning of life, Apple stock price, wifi password), the rest are other mix-ups.
 - The no-tool examples (734 fresh rows: writing, explaining, advice, study, chores no skill does,
   Hinglish; plus 86 plain fact questions so `web.fact` keeps its side) did what they were for.
   MiniLM alone: 85.1% to 90.1% on held-out, 81% to 94% on a fresh 48-request check
