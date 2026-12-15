@@ -13,7 +13,7 @@ members = [
     "app/src-tauri",
 ]
 # Throwaway spike code keeps its own Cargo projects.
-exclude = ["spikes", "server"]
+exclude = ["spikes"]
 
 [workspace.package]
 version = "0.1.0"

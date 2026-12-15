@@ -29,7 +29,6 @@ measured and what is still open.
 | `tools/` | Training and measuring scripts for the models. Nothing here ships. |
 | `docs/` | Vision, spec, design and delivery plan. |
 | `spikes/` | The Phase 0 experiments that decided the design (kept for their evidence). |
-| `server/` | Placeholder for the update server (not needed until the beta). |
 
 ## Build and test
 

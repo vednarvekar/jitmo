@@ -3,7 +3,7 @@
 The Phase 0 experiments that decided the design. They are kept for their evidence, not as
 product code: nothing in `crates/` or `app/` depends on them, and each folder has its own
 `RESULT.md` or notes. Python environments and model files here are ignored by git and can be
-recreated.
+recreated. Bulky scripts and data of spikes that are decided were removed; see [docs/CLEANUP.md](../docs/CLEANUP.md) for how to get them back.
 
 | Spike | Question | Outcome (details in the Decision Log) |
 |---|---|---|

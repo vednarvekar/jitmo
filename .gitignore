@@ -39,3 +39,11 @@ docs/_archive/
 # end-to-end test output (screenshots, traces)
 app/e2e-results/
 app/test-results/
+
+# generated, regenerable (see docs/CLEANUP.md)
+spikes/**/gen/
+spikes/**/Cargo.lock
+tools/extractor_ner/data/
+tools/extractor_ner/work/
+tools/router/metrics_*.json
+training/*_selfcontained.ipynb
