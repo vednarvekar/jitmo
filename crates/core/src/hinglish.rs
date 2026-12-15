@@ -24,17 +24,32 @@ fn shape(tokens: &[String]) -> Option<String> {
     // "pune mein barish hogi kya" / "mausam kaisa hai" / "delhi ka mausam"
     if let Some(m) = pos(&["mausam", "barish", "baarish"]) {
         let rain = t[m] != "mausam";
-        let place: Vec<&str> = t[..m]
-            .iter()
-            .copied()
-            .filter(|w| !["mein", "me", "ka", "ki", "ke", "aaj", "kal"].contains(w))
-            .collect();
-        let when = if t.contains(&"kal") { " tomorrow" } else { "" };
+        let (when, used) = weather_when(tokens);
+        let free = |i: usize| !used[i] && !WEATHER_STOP.contains(&t[i]);
+        // "pune mein barish hogi", "delhi ka mausam"; or after it: "mausam batao pune mein".
+        let mut place: Vec<&str> = (0..m).filter(|&i| free(i)).map(|i| t[i]).collect();
+        if place.is_empty() {
+            let after = &t[m + 1..];
+            if let Some(end) = after.iter().position(|w| ["mein", "me", "ka"].contains(w)) {
+                place = (0..end)
+                    .filter(|&i| free(m + 1 + i))
+                    .map(|i| after[i])
+                    .collect();
+            }
+        }
         let what = if rain { "will it rain" } else { "weather" };
-        return Some(if place.is_empty() {
-            format!("{what}{when}")
+        let place = if place.is_empty() {
+            String::new()
         } else {
-            format!("{what} in {}{when}", join(&place))
+            format!(" in {}", join(&place))
+        };
+        // The place regex of the weather code stops at "tomorrow" but not at "day after".
+        return Some(if when == "day after tomorrow" {
+            format!("{what} {when}{place}")
+        } else if when.is_empty() {
+            format!("{what}{place}")
+        } else {
+            format!("{what}{place} {when}")
         });
     }
     // "resume kahan hai" -> "find resume"
@@ -197,37 +212,6 @@ fn clock_in(tokens: &[String]) -> Option<Clock> {
     Some(Clock { start, end, text })
 }
 
-/// "kal subah 9 baje" -> "tomorrow at 9am".
-fn time_phrase(tokens: &[String]) -> String {
-    let mut day = "";
-    let mut period = "";
-    let mut hour = String::new();
-    for t in tokens {
-        match t.as_str() {
-            "kal" => day = "tomorrow",
-            "aaj" => day = "today",
-            "parso" => day = "day after tomorrow",
-            "subah" => period = "morning",
-            "shaam" | "raat" | "dopahar" => period = "evening",
-            t if t.chars().all(|c| c.is_ascii_digit()) => hour = t.to_string(),
-            _ => {}
-        }
-    }
-    if let Some(c) = clock_in(tokens) {
-        hour = c.text;
-    }
-    let mut out: Vec<String> = Vec::new();
-    if !day.is_empty() {
-        out.push(day.to_string());
-    }
-    if !hour.is_empty() {
-        out.push(format!("at {hour}"));
-    } else if !period.is_empty() {
-        out.push(period.to_string());
-    }
-    out.join(" ")
-}
-
 /// The words that only say when ("9 baje", "kal", "subah"), with their numbers, removed.
 fn without_time(tokens: &[String]) -> Vec<String> {
     let clock = clock_in(tokens);
@@ -243,13 +227,313 @@ fn without_time(tokens: &[String]) -> Vec<String> {
         .collect()
 }
 
+/// Words that only ask in the weather sentences, and "is" (this) before "weekend".
+const WEATHER_STOP: &[&str] = &[
+    "mein", "me", "ka", "ki", "ke", "ko", "kaisa", "kaisi", "kaise", "hai", "hain", "hoga", "hogi",
+    "rahega", "rahegi", "kya", "batao", "bataiye", "dikhao", "mujhe", "please", "bahar", "aur",
+    "mausam", "barish", "baarish", "abhi", "is", "iss", "aaj", "hafte", "weekend", "baad",
+];
+
+const WEEKDAYS: &[(&str, &str)] = &[
+    ("somvar", "monday"),
+    ("somwar", "monday"),
+    ("mangalvar", "tuesday"),
+    ("mangalwar", "tuesday"),
+    ("budhvar", "wednesday"),
+    ("budhwar", "wednesday"),
+    ("guruvar", "thursday"),
+    ("guruwar", "thursday"),
+    ("veervar", "thursday"),
+    ("shukravar", "friday"),
+    ("shukrawar", "friday"),
+    ("shanivar", "saturday"),
+    ("shaniwar", "saturday"),
+    ("ravivar", "sunday"),
+    ("raviwar", "sunday"),
+    ("itwar", "sunday"),
+];
+
+fn weekday_word(t: &str) -> Option<&'static str> {
+    WEEKDAYS.iter().find(|(h, _)| *h == t).map(|(_, e)| *e)
+}
+
+/// "5", "paanch", "ek", "do" as digits.
+fn count_word(t: &str) -> Option<String> {
+    if !t.is_empty() && t.chars().all(|c| c.is_ascii_digit()) {
+        return Some(t.to_string());
+    }
+    match t {
+        "ek" => Some("1".into()),
+        "do" => Some("2".into()),
+        _ => number(t).map(str::to_string),
+    }
+}
+
+/// "2 din baad" and "aadhe ghante baad" as (tokens used, English): "in 2 days", "in 30 minutes".
+fn relative_at(tokens: &[String], i: usize) -> Option<(usize, String)> {
+    let at = |j: usize| tokens.get(j).map_or("", String::as_str);
+    let unit = |t: &str| {
+        Some(match t {
+            "din" => "day",
+            "hafte" | "hafta" => "week",
+            "ghante" | "ghanta" => "hour",
+            "minute" | "min" | "mint" => "minute",
+            "second" | "sec" => "second",
+            _ => return None,
+        })
+    };
+    if at(i + 2) == "baad" {
+        if let (Some(n), Some(u)) = (count_word(at(i)), unit(at(i + 1))) {
+            let s = if n == "1" { "" } else { "s" };
+            return Some((3, format!("in {n} {u}{s}")));
+        }
+    }
+    if at(i + 1) == "ghante" && at(i + 2) == "baad" {
+        let minutes = match at(i) {
+            "aadha" | "aadhe" => 30,
+            "dedh" => 90,
+            "dhai" => 150,
+            _ => return None,
+        };
+        return Some((3, format!("in {minutes} minutes")));
+    }
+    None
+}
+
+/// The day of a weather question, as English, and which tokens it used.
+fn weather_when(tokens: &[String]) -> (String, Vec<bool>) {
+    let mut used = vec![false; tokens.len()];
+    let at = |j: usize| tokens.get(j).map_or("", String::as_str);
+    let (mut day, mut period) = (String::new(), "");
+    for i in 0..tokens.len() {
+        if let Some((n, text)) = relative_at(tokens, i) {
+            day = match text.as_str() {
+                "in 1 day" => "tomorrow".into(),
+                "in 2 days" => "day after tomorrow".into(),
+                _ => text,
+            };
+            used[i..i + n].iter_mut().for_each(|u| *u = true);
+            continue;
+        }
+        match at(i) {
+            "kal" => (day, used[i]) = ("tomorrow".into(), true),
+            "parso" => (day, used[i]) = ("day after tomorrow".into(), true),
+            "aaj" => used[i] = true,
+            "weekend" => {
+                (day, used[i]) = ("this weekend".into(), true);
+                if i > 0 && ["is", "iss"].contains(&at(i - 1)) {
+                    used[i - 1] = true;
+                }
+            }
+            "agle" | "agla" if ["hafte", "hafta"].contains(&at(i + 1)) => {
+                day = "next week".into();
+                used[i] = true;
+                used[i + 1] = true;
+            }
+            "subah" | "shaam" | "raat" | "dopahar" => {
+                (period, used[i]) = (tokens[i].as_str(), true)
+            }
+            _ => {}
+        }
+    }
+    let part = match (day.as_str(), period) {
+        (_, "") => String::new(),
+        ("", "raat") => "tonight".into(),
+        ("", p) => format!("this {}", period_word(p)),
+        (d, p) => format!("{d} {}", period_word(p)),
+    };
+    // A part of the day already carries the day ("tomorrow morning", "this evening").
+    (if part.is_empty() { day } else { part }, used)
+}
+
+fn period_word(p: &str) -> &'static str {
+    match p {
+        "subah" => "morning",
+        "shaam" => "evening",
+        "raat" => "night",
+        _ => "afternoon",
+    }
+}
+
+/// When a reminder is for, as English, and which tokens said it: "every day at 8am",
+/// "on monday at 10", "in 2 days", "next week", "tomorrow at 6pm".
+fn when_in(tokens: &[String]) -> (String, Vec<bool>) {
+    let mut used = vec![false; tokens.len()];
+    let at = |j: usize| tokens.get(j).map_or("", String::as_str);
+    let (mut lead, mut day) = (String::new(), String::new());
+    let mut i = 0;
+    while i < tokens.len() {
+        if let Some((n, text)) = relative_at(tokens, i) {
+            lead = text;
+            used[i..i + n].iter_mut().for_each(|u| *u = true);
+            i += n;
+            continue;
+        }
+        let t = at(i);
+        match t {
+            "har" if matches!(at(i + 1), "roz" | "din") => {
+                lead = "every day".into();
+                used[i] = true;
+                used[i + 1] = true;
+            }
+            "roz" | "rozana" => (lead, used[i]) = ("every day".into(), true),
+            "har" if weekday_word(at(i + 1)).is_some() => {
+                lead = format!("every {}", weekday_word(at(i + 1)).unwrap_or(""));
+                used[i] = true;
+                used[i + 1] = true;
+            }
+            "agle" | "agla" if ["hafte", "hafta"].contains(&at(i + 1)) => {
+                lead = "next week".into();
+                used[i] = true;
+                used[i + 1] = true;
+            }
+            "kal" => (day, used[i]) = ("tomorrow".into(), true),
+            "aaj" => (day, used[i]) = ("today".into(), true),
+            "parso" => (day, used[i]) = ("day after tomorrow".into(), true),
+            w if weekday_word(w).is_some() && !used[i] => {
+                day = format!("on {}", weekday_word(w).unwrap_or(""));
+                used[i] = true;
+                if at(i + 1) == "ko" {
+                    used[i + 1] = true;
+                }
+            }
+            _ => {}
+        }
+        i += 1;
+    }
+    let period = tokens
+        .iter()
+        .position(|t| PERIODS.contains(&t.as_str()))
+        .inspect(|&p| used[p] = true)
+        .map(|p| tokens[p].as_str());
+    let mut clock = clock_in(tokens).map(|c| {
+        used[c.start..c.end].iter_mut().for_each(|u| *u = true);
+        format!("at {}", c.text)
+    });
+    // "kal 6 yaad dila do": a number beside the day or part of the day is the hour.
+    if clock.is_none() {
+        let near = |j: usize| {
+            j < tokens.len()
+                && (["kal", "aaj", "parso"].contains(&at(j)) || PERIODS.contains(&at(j)))
+        };
+        let counted = |j: usize| {
+            ["log", "logon", "din", "minute", "ghante", "rupaye", "baar"].contains(&at(j + 1))
+        };
+        if let Some(j) = (0..tokens.len()).find(|&j| {
+            !used[j]
+                && !at(j).is_empty()
+                && at(j).chars().all(|c| c.is_ascii_digit())
+                && (j > 0 && near(j - 1) || near(j + 1))
+                && !counted(j)
+        }) {
+            used[j] = true;
+            clock = Some(format!("at {}", tokens[j]));
+        }
+    }
+    let part = match (clock, period) {
+        (Some(c), _) => c,
+        (None, Some(p)) => {
+            let repeating = lead.starts_with("every");
+            match (p, day.as_str(), repeating) {
+                ("subah", "", false) => "morning".into(),
+                ("shaam", "", false) => "evening".into(),
+                ("raat", "" | "today", false) => "tonight".into(),
+                ("dopahar", "" | "today", false) => "this afternoon".into(),
+                ("subah", _, false) => "morning".into(),
+                ("shaam", _, false) => "evening".into(),
+                (p, _, _) => format!(
+                    "at {}",
+                    match p {
+                        "subah" => "9am",
+                        "shaam" => "6pm",
+                        "raat" => "8pm",
+                        _ => "3pm",
+                    }
+                ),
+            }
+        }
+        (None, None) => String::new(),
+    };
+    // "tonight" and "this afternoon" are whole phrases; "today tonight" is not.
+    let day = if part == "tonight" || part.starts_with("this ") {
+        String::new()
+    } else {
+        day
+    };
+    let words: Vec<String> = [lead, day, part]
+        .into_iter()
+        .filter(|w| !w.is_empty())
+        .collect();
+    (words.join(" "), used)
+}
+
+/// "rahul ko message karo ki main late aaunga" -> "message rahul saying main late aaunga".
+/// The words to send are copied as said, never translated. `Some(Err(()))`: it is a message
+/// but not one this can say safely, so the sentence is left as it is.
+fn message_shape(tokens: &[String], said: &[String]) -> Option<Result<String, ()>> {
+    let k = tokens.iter().position(|t| t == "ko")?;
+    if !(1..=3).contains(&k) {
+        return None;
+    }
+    let at = |j: usize| tokens.get(j).map_or("", String::as_str);
+    let mut i = k + 1;
+    let app = match at(i) {
+        "whatsapp" => Some("whatsapp"),
+        "message" | "msg" | "sms" | "text" => Some("message"),
+        "mail" | "email" => Some("email"),
+        _ => None,
+    };
+    if app.is_some() {
+        i += 1;
+        if matches!(at(i), "pe" | "par") {
+            i += 1;
+        }
+    }
+    let said_from = |from: usize, to: usize| {
+        let from = if at(from) == "ki" { from + 1 } else { from };
+        said.get(from..to.max(from))
+            .map(|w| w.join(" "))
+            .filter(|b| !b.is_empty())
+    };
+    let sends = matches!(at(i), "karo" | "bhejo" | "bhej" | "kar");
+    let tells = matches!(at(i), "bolo" | "bol");
+    let (app, body) = if (app.is_some() && (sends || tells)) || (app.is_none() && tells) {
+        let mut j = i + 1;
+        if matches!(at(j), "do" | "dena") {
+            j += 1;
+        }
+        (app.unwrap_or("message"), said_from(j, tokens.len()))
+    } else if matches!(at(tokens.len() - 1), "bolo" | "bol") && tokens.len() > k + 2 {
+        ("message", said_from(k + 1, tokens.len() - 1))
+    } else if at(tokens.len() - 2) == "bol" && at(tokens.len() - 1) == "do" {
+        ("message", said_from(k + 1, tokens.len() - 2))
+    } else {
+        return None;
+    };
+    let who: Vec<&str> = tokens[..k]
+        .iter()
+        .map(String::as_str)
+        .filter(|w| !matches!(*w, "mujhe" | "zara" | "please" | "na"))
+        .collect();
+    let timed = who.iter().any(|w| {
+        w.chars().any(|c| c.is_ascii_digit())
+            || ["kal", "aaj", "parso", "baje"].contains(w)
+            || PERIODS.contains(w)
+    });
+    Some(match body {
+        Some(b) if !who.is_empty() && !timed => Ok(format!("{app} {} saying {b}", who.join(" "))),
+        _ => Err(()),
+    })
+}
+
 /// "mom ko call karna" -> "call mom"; otherwise the words as they are, minus filler.
 fn subject(tokens: &[String]) -> String {
     let tokens = without_time(tokens);
     let kept: Vec<&str> = tokens
         .iter()
         .map(String::as_str)
-        .filter(|t| !FILLER.contains(t))
+        // "dawai dena" (give the medicine) and "jaldi uthna" (get up early) say something.
+        .filter(|t| !FILLER.contains(t) || matches!(*t, "dena" | "jaldi"))
         .collect();
     if let Some(i) = kept.iter().position(|t| *t == "ko") {
         let (who, what) = (&kept[..i], &kept[i + 1..]);
@@ -270,7 +554,27 @@ pub fn to_english(text: &str) -> Option<String> {
         .map(clean)
         .filter(|t| !t.is_empty())
         .collect();
-    if !tokens.iter().any(|t| STRONG.contains(&t.as_str())) {
+    if !tokens
+        .iter()
+        .any(|t| STRONG.contains(&t.as_str()) || weekday_word(t).is_some())
+    {
+        return None;
+    }
+    let said: Vec<String> = text
+        .split_whitespace()
+        .filter(|w| !clean(w).is_empty())
+        .map(str::to_string)
+        .collect();
+    let reminder = tokens.iter().position(|t| t == "yaad");
+
+    // "rahul ko message karo ki main late aaunga": what is sent is never translated.
+    if reminder.is_none() {
+        if let Some(m) = message_shape(&tokens, &said) {
+            return m.ok();
+        }
+    }
+    // "mat" says not to: nothing here can do "do not", so the sentence is left as said.
+    if tokens.iter().any(|t| t == "mat") {
         return None;
     }
 
@@ -279,32 +583,41 @@ pub fn to_english(text: &str) -> Option<String> {
     }
 
     // "<time> yaad dila do <what>": a reminder.
-    if let Some(p) = tokens.iter().position(|t| t == "yaad") {
-        let after = &tokens[p + 1..];
-        let rest: Vec<String> = after
-            .iter()
-            .skip_while(|t| {
-                [
-                    "dila", "dilana", "dilao", "dilado", "dilaye", "do", "dena", "karna",
+    if let Some(p) = reminder {
+        let mut skip = vec![false; tokens.len()];
+        skip[p] = true;
+        let mut j = p + 1;
+        let mut did_do = false;
+        while j < tokens.len() {
+            let t = tokens[j].as_str();
+            let is_do = t == "do" && !did_do;
+            if !(is_do
+                || [
+                    "dila", "dilana", "dilao", "dilado", "dilaye", "dena", "karna",
                 ]
-                .contains(&t.as_str())
-            })
-            .cloned()
+                .contains(&t))
+            {
+                break;
+            }
+            did_do |= is_do;
+            skip[j] = true;
+            j += 1;
+        }
+        let rem: Vec<String> = tokens
+            .iter()
+            .zip(&skip)
+            .filter(|(_, s)| !**s)
+            .map(|(t, _)| t.clone())
             .collect();
-        let when = time_phrase(&tokens[..p]);
-        let what = subject(&rest);
-        let when_after = if when.is_empty() {
-            time_phrase(&rest)
-        } else {
-            String::new()
-        };
-        let when = if when.is_empty() { when_after } else { when };
-        // "kal yaad dila do 6 baje …": the day is before "yaad" and the hour after it.
-        let when = if clock_in(&tokens[..p]).is_none() && clock_in(&rest).is_some() {
-            time_phrase(&tokens)
-        } else {
-            when
-        };
+        // The time can be said before or after "yaad dila do"; the rest is what to remember.
+        let (when, used) = when_in(&rem);
+        let left: Vec<String> = rem
+            .iter()
+            .zip(&used)
+            .filter(|(_, u)| !**u)
+            .map(|(t, _)| t.clone())
+            .collect();
+        let what = subject(&left);
         return Some(match (when.is_empty(), what.is_empty()) {
             (true, true) => "remind me".to_string(),
             (false, true) => format!("remind me {when}"),
@@ -459,6 +772,120 @@ mod tests {
                 "kal yaad dila do 6 baje mom ko call karna",
                 "remind me tomorrow at 6 to call mom",
             ),
+        ] {
+            assert_eq!(to_english(said).as_deref(), Some(want), "{said}");
+        }
+    }
+
+    #[test]
+    fn reminders_keep_when_how_often_and_what() {
+        for (said, want) in [
+            (
+                "yaad dilana 2 din baad bill bharna hai",
+                "remind me in 2 days to bill bharna",
+            ),
+            (
+                "mujhe 10 minute baad yaad dilana",
+                "remind me in 10 minutes",
+            ),
+            (
+                "aadhe ghante baad yaad dilao paani peena",
+                "remind me in 30 minutes to paani peena",
+            ),
+            (
+                "har roz subah 8 baje yaad dilana yoga",
+                "remind me every day at 8am to yoga",
+            ),
+            (
+                "somvar ko 10 baje yaad dilana meeting",
+                "remind me on monday at 10 to meeting",
+            ),
+            (
+                "agle hafte yaad dilana rent dena hai",
+                "remind me next week to rent dena",
+            ),
+            (
+                "raat ko yaad dilana phone charge karna",
+                "remind me tonight to phone charge",
+            ),
+            (
+                "kal raat yaad dilana phone charge karna",
+                "remind me tomorrow at 8pm to phone charge",
+            ),
+            (
+                "kal yaad dila do mummy ko dawai dena",
+                "remind me tomorrow to mummy dawai dena",
+            ),
+            (
+                "mummy ko dawai dena yaad dilana",
+                "remind me to mummy dawai dena",
+            ),
+        ] {
+            assert_eq!(to_english(said).as_deref(), Some(want), "{said}");
+        }
+    }
+
+    #[test]
+    fn messages_are_sent_as_said() {
+        for (said, want) in [
+            (
+                "mom ko message karo ki khana kha liya",
+                "message mom saying khana kha liya",
+            ),
+            (
+                "amit ko message karo kal nahi aa paunga",
+                "message amit saying kal nahi aa paunga",
+            ),
+            (
+                "team ko bolo ki kal subah 10 baje milenge",
+                "message team saying kal subah 10 baje milenge",
+            ),
+            (
+                "rohit ko do baje aane ko bolo",
+                "message rohit saying do baje aane ko",
+            ),
+            (
+                "papa ko whatsapp karo ki main ghar pahunch gaya",
+                "whatsapp papa saying main ghar pahunch gaya",
+            ),
+            (
+                "sir ko mail karo ki aaj chutti chahiye",
+                "email sir saying aaj chutti chahiye",
+            ),
+        ] {
+            assert_eq!(to_english(said).as_deref(), Some(want), "{said}");
+        }
+    }
+
+    #[test]
+    fn a_no_is_left_for_the_app_to_read() {
+        for said in [
+            "yaad mat dilana",
+            "volume kam mat karo",
+            "mute mat karo",
+            "kal subah alarm mat lagao",
+        ] {
+            assert_eq!(to_english(said), None, "{said}");
+        }
+    }
+
+    #[test]
+    fn weather_keeps_the_day_and_the_place() {
+        for (said, want) in [
+            (
+                "parso delhi ka mausam kaisa rahega",
+                "weather day after tomorrow in delhi",
+            ),
+            ("do din baad ka mausam", "weather day after tomorrow"),
+            ("teen din baad ka mausam", "weather in 3 days"),
+            ("shaam ko barish hogi kya", "will it rain this evening"),
+            (
+                "kal shaam pune mein barish hogi kya",
+                "will it rain in pune tomorrow evening",
+            ),
+            ("is weekend goa ka mausam", "weather in goa this weekend"),
+            ("mausam kaisa hai delhi mein", "weather in delhi"),
+            ("aaj raat barish hogi", "will it rain tonight"),
         ] {
             assert_eq!(to_english(said).as_deref(), Some(want), "{said}");
         }
