@@ -33,7 +33,9 @@ docs/_archive/
 
 # ---- editor, OS and agent working files ----
 .vscode/
-.claude/
+.claude/*
+# the project skill that keeps every session on the plan is shared
+!.claude/skills/
 *Zone.Identifier
 
 # end-to-end test output (screenshots, traces)
