@@ -255,7 +255,17 @@ Limits: the engine already repairs a mistyped first verb and closed-list app nam
 
 ### E3. Constrained schema versus free output for the structured Gemma (c)
 
-**Not finished.** The script `experiments/e3_gemma_constrained.py` (free output vs a JSON schema with the action as an enum incl. `none` vs an action-only schema, 408 requests, same Q4_K_M model, 3 threads) was still on its first mode when my usage ran out; the CPU was shared with another session. **No numbers are claimed.** Run it with the same `docker run` shape as the other experiments (image `jitmo-train`, mounts `/repo`, `/sandbox`, `/exp`, command `python -u -I /exp/e3_gemma_constrained.py`); results go to `experiments/results/e3_gemma_constrained.json`. Research view (not tested here): llama.cpp schema output is cheap to turn on; the only small-model evidence (FunctionGemma, Octopus) is vendor; "Let Me Speak Freely" says never make the model reason inside the schema.
+Same Q4_K_M model, same prompt, temperature 0, 3 threads on a shared CPU, 408 messy requests (heldout + messy_typo + messy; requests that are in Gemma's own training data left out). Output is the `{action, what, details}` JSON.
+
+| Mode | Right tool | Wrong tool | Broken output | Median / 95th percentile ms | Mean tokens |
+|---|---|---|---|---|---|
+| free output (as shipped) | 337 / 408 (82.6%) | 70 | 1 | 862 / 2,378 | 16.2 |
+| JSON schema, action as an enum (incl. `none`) | 337 / 408 | 71 | 0 | 829 / 983 | 16.2 |
+| schema, action only (just to pick) | 337 / 408 | 71 | 0 | 740 / 909 | 7.6 |
+
+By kind (same in all modes): typo 81 / 102, Hinglish 53 / 70, natural 89 / 102, worker 73 / 86, student 34 / 40.
+What it says: **a schema gives no accuracy gain** (the model almost never breaks the format; 1 in 408), but it **removes the bad outputs and the slow tail** (95th percentile 2.4 s down to 1.0 s). That is a real, cheap gain for the "wait" feel, not for correctness. Action-only saves only 120 ms more, because the cost is the 270M model's prompt and start-up, not the tokens. Gemma alone is a worse picker than the n-gram reader on typos (81 of 102 vs 86 of 91 requests for F in E1; different request mix, see limits).
+Limits: the three modes ran on a CPU shared with two other sessions, so the milliseconds are an upper bound; the request mix here differs from E1 (408 vs 415), so compare shapes, not single numbers.
 
 ### E4. Duckling-style parsing of times and numbers (d)
 
@@ -293,42 +303,89 @@ Measured: MiniLM's top-1 on every word-prefix of 415 requests. Typing speed is a
 - Speed numbers of our readers are in E3. Skydive's "17x faster" is a different thing (screen to click); our equivalent is "answer ready when Enter is pressed".
 
 
-## 4. The ideas that would change our results most (ranked by evidence)
+### E7. Multi-label selector with a threshold (TinyAgent shape)
 
-1. **Add a character n-gram reader as the second voter** (Rasa DIET idea; E1). Cheap (a hashed linear model, ms), independent of MiniLM, beat it on typos (112 vs 97 of 129) and Hinglish (45 vs 36 of 64). Pair it with the typo head (B+F): 4 wrong tools in 129, 14 in 262.
-2. **Guarded per-word spelling repair** (SymSpell, Norvig, Algolia; E2): +7 on the typo set, 0 loss on 1,100 other requests. The English known-word list and the Hindi guard are the whole trick.
-3. **Make training data noisier and larger, and check it** (Mu: 3.6M noisy samples; APIGen: run every example against the real schema; ToolACE: keep only agreed labels; typo-aware training halves the typo loss). Our rows are about 14k. Missing Hindi vocabulary, not spelling variants, is the Hinglish gap (E5).
-4. **Ask with candidates when readers disagree; reject with a correction** (Inform tie lists, Copilot CLI, Switch Access fallback). The cost is the ask rate (12 to 21% in E1), so the question must be one tap.
-5. **Learn the typed phrase to confirmed skill with decay; undo removes it** (Mozilla adaptive input, Keypirinha). Wrong picks poison it, so write only after a confirmed, checked run.
-6. **Warm up while typing, never act early** (Skydive, Google Instant; E6): 77% of sure picks are known with half the text still to type, but 11% of sure prefixes are wrong. Keep the prompt prefix byte-identical (llama.cpp `cache_prompt`).
-7. **Length/clarity gate before the model** (Mu): very short or partial text goes to plain search or a question.
-8. **Measure what the products measure**: confirm recall (Operator 92% on 607), no-fit separately (BFCL), fixed reference-time corpora (Duckling).
+One sigmoid per skill (one-vs-rest), every skill above the threshold is "selected"; the answer is a set: none, one (run), or two or more (ask with those). OUT rows are all-negative, so there is no OUT class and no argmax.
+Same 14,285 training rows as E1. Two feature sets. Right = ran the right tool; wrong = ran another tool; ask = a set of 2 to 4; none = empty set (for a real tool request that is a needless "no").
+
+| Features, threshold | Set | ran right | ran wrong tool | asked (gold in set) | none (needless, tool wanted) | none (right, out of scope) | tool on an out-of-scope request |
+|---|---|---|---|---|---|---|---|
+| char n-gram, 0.3 | messy_typo (129) | 84 | **3** | 1 | 33 | 8 | 0 |
+| char n-gram, 0.3 | heldout (262) | 173 | **4** | 8 | 39 | 26 | 8 |
+| char n-gram, 0.5 | messy_typo | 64 | 3 | 0 | 54 | 8 | 0 |
+| char n-gram, 0.5 | heldout | 166 | 2 | 6 | 50 | 29 | 6 |
+| MiniLM embedding, 0.3 | messy_typo | 76 | 6 | 1 | 38 | 7 | 1 |
+| MiniLM embedding, 0.3 | heldout | 193 | 8 | 3 | 20 | 25 | 12 |
+
+(0.7 is worse still; full table in `results/e7_multilabel.log`.) What it says:
+- It is **very safe** (3 wrong tools in 129, 4 in 262 at 0.3) but **too shy**: it answers "none" for a quarter of the real requests, because independent sigmoids on 50 classes give low scores to a typo'd request. A threshold below 0.3 was not tried.
+- The thing TinyAgent liked, **"two tools" as an answer, almost never fires** here (1 to 8 requests): the look-alike confusions we care about (accept/decline, agenda/brief) do not show as two sigmoids above the line. So the multi-label shape does not by itself fix look-alikes.
+- Compare E1's two-reader agreement: B+F gives 103 right, 4 wrong, 16 asked on messy_typo. The agreement design answers more requests at the same wrong count. **The multi-label selector is a good safety net for a "none" decision, not a replacement for the picker.**
+- What it would delete: the separate `OUT` class and no-tool training rows, and the look-alike list, **only if** it were tuned to ask instead of say none. Not shown here.
+- Limits: one-vs-rest logistic regression, one regularisation setting, no threshold search below 0.3; TinyAgent used a fine-tuned DeBERTa, not a linear model.
+
+### E8. One structured call, FunctionGemma / Octopus style (proposed Colab run, **not run**)
+
+Shape: a single 270M model, fine-tuned on our rows, emits the whole call `call:<action>{what, details}` (Octopus v2: one function token then arguments;
+FunctionGemma: same size as ours, already knows the format, Google reports 58% to 85% on its Mobile Actions set after tuning, VENDOR).
+It would replace the picker, the second opinion and the value rules with one model, so it is the biggest possible simplification, and the one the research gives the least proof for on **typos and Hinglish** (no published test).
+Notebook: `experiments/colab_single_call_finetune.ipynb` (self-contained: our 4,263 rows are embedded; T4 GPU; pinned versions from the structured notebook that ran).
+It trains two models one after the other and **saves each (Drive copy and zip download) before starting the next**: `fg-clean` (our rows) and `fg-typo` (rows plus one noised copy each),
+and prints action and action+what accuracy on 80 held-back rows, clean and typo-noised. Needs a Hugging Face read token typed by the owner (the base model is gated by the Gemma terms).
+Written without a GPU, so it is **untested**; the notebook it reuses did run. After the run, the real test is `heldout.txt` and `messy_typo.txt` in Docker with the merged model through `llama-server` (scripts exist: `Jitmo-sandbox/tools/score_gemma.py`).
+Pass rule I would use: on `messy_typo` it must beat 112 of 129 (the n-gram reader, E1) on tool pick **and** have at most 8 wrong tools, else keep the two-reader design.
+
+### Three different shapes, and the code each would let us delete
+
+| Shape | Experiment | Result | What it would let us delete if it won |
+|---|---|---|---|
+| Embedding kNN / semantic routing over skill examples (semantic-router, Re-Invoke, ToolLLM) | E1 rows C, D, D2 | **loses**: 53 of 129 (examples only) and 93 (all rows) vs the head's 97 | nothing; it would replace the trained head and the head is better |
+| Multi-label selector with a threshold, "two tools" and "none" are answers (TinyAgent) | E7 | see below | the `OUT` class and the separate no-tool training data; the hard-coded look-alike list (accept/decline, agenda/brief): a set of two *is* the question; the `SURE_ALONE` 0.95 gate |
+| Single structured call from one fine-tuned model (Octopus v2, FunctionGemma) | E8 (Colab, not run) | unknown | MiniLM picker, the agree rule, Gemma second-opinion plumbing and most of the rule-based value extraction and first-word verb repair; if it won on typos |
+| (our stack) char n-gram reader + typo head, agree else ask | E1 | best so far | nothing now; it adds one small reader and lets Gemma be used for values only |
+
+(I did not read every file in `crates/core`; the deletions are the ones named in the planning notes and `known.rs`/`normalize.rs`/`hinglish.rs`, to be confirmed by the owner of that code.)
+
+## 4. The ideas that would change our results most (each with its experiment)
+
+| # | Idea | Where it comes from | Supported by | Size of the effect |
+|---|---|---|---|---|
+| 1 | **Second voter: a character n-gram reader** next to the typo-trained MiniLM; run only if both agree, else ask with the two | Rasa DIET char n-grams; ToolACE agreement; Inform ties | **E1**, E7 | wrong tools on typos 23 to 4, asks 12% to 21% |
+| 2 | **Guarded per-word spelling repair** (known-word list, Hindi guard, length-based edits, no ties) | Norvig, SymSpell, Algolia | **E2** | typo set 82 to 89 of 129, no loss on 1,100 other requests |
+| 3 | **Noisier, larger, verified training data**, and more Hindi vocabulary | Mu (3.6M noisy samples), APIGen, Zhuang and Zuccon, MuRIL | **E1** (typo head beats shipped head: 106 vs 97), **E5** (39% of Hinglish words unseen) | typo head alone: wrong tools 23 to 7 |
+| 4 | **A schema for Gemma's output**: no gain in accuracy, removes broken output and cuts the slow tail | Apple guided generation, llama.cpp schema | **E3** | 95th percentile 2.4 s to 1.0 s; accuracy unchanged (337 of 408) |
+| 5 | **Warm up while typing, never act early**; keep the prompt prefix identical | Skydive, Google Instant, prefix caching | **E6** | half of the typing is still ahead for 77% of sure picks; 11% of sure prefixes are wrong |
+| 6 | **Ask with candidates and let the user reject with a correction**; learned phrase memory with decay and undo | Inform, Copilot CLI, Switch Access, Mozilla | E1 (ask rates), research only | low code cost; gain not measured |
+| 7 | **A safety net that says "none"** when no skill is sure (multi-label threshold) | TinyAgent, CLINC150 | **E7** | 3 wrong tools in 129, but 26% needless "none": use only to trigger a question |
+| 8 | **Measure what the products measure**: confirm recall, no-fit apart from fit, fixed-reference-time time tests | Operator, BFCL, Duckling | **E4** (range forms only help) | test discipline, not a score |
+| 9 | One 270M model for the whole call (FunctionGemma / Octopus) | Google, Nexa | **E8 not run**; no published typo or Hinglish evidence | unknown; biggest possible simplification |
 
 ## 5. What everyone else does that we do not
 
-Sparse n-gram features next to embeddings (Rasa, Snips). Millions of noisy synthetic examples (Mu). Executing or verifying generated training data (APIGen). Exact-first, length-based fuzzy matching on closed lists (Algolia, Elastic). Frecency with decay (Mozilla). A hard denylist that beats any allow (Warp). Reject-with-correction (Copilot CLI). Scoping candidates by app or mode (Talon). Measured confirm recall (Operator). Multi-label tool selection with a threshold (TinyAgent).
+Sparse n-gram features next to embeddings (Rasa, Snips). Millions of noisy synthetic examples (Mu). Executing or verifying generated training data (APIGen). Exact-first, length-based fuzzy matching on closed lists (Algolia, Elastic). Frecency with decay (Mozilla). A hard denylist that beats any allow (Warp). Reject-with-correction (Copilot CLI). Scoping candidates by app or mode (Talon). Measured confirm recall (Operator). A multi-label tool selector with a threshold (TinyAgent).
 
 ## 6. What we do that nobody does, and is it a mistake?
 
-- **Two small readers with an agree rule, then ask.** I found no shipped product doing this (ToolACE uses agreement for training data, Inform for ties). Not a mistake: E1 shows it cuts wrong tools about 5x. The better partner is the n-gram model, not the 270M Gemma (Gemma adds little to the pick, per the planning notes).
-- **A hand-written Hinglish-to-English rule translator.** Nobody I read does this; everyone with Hinglish evidence trains on it (MuRIL, Mu). Growing it is likely a mistake; keeping it as a guard against false repair is useful (E2).
-- **Fixed catalog of checked skills with values grounded in the user's text.** This is the "action-selector" pattern the agent-security paper recommends (arXiv 2506.08837). Not a mistake; it is the safest design found.
+- **Two small readers with an agree rule, then ask.** I found no shipped product doing this (ToolACE uses agreement for training data, Inform for ties). **Not a mistake**: E1 shows it cuts wrong tools about 5x. The better partner is the n-gram model, not the 270M Gemma: Gemma alone got 337 of 408 (E3) and costs 0.8 s; the n-gram reader costs microseconds.
+- **A hand-written Hinglish-to-English rule translator.** Nobody I read does this; everyone with Hinglish evidence trains on it (MuRIL, Mu). **Growing it is likely a mistake** (E5: the gap is Hindi vocabulary, which data covers better than rules). **Keep it as a guard** against false spelling repair (E2).
+- **Fixed catalog of checked skills with values grounded in the user's text.** This is the "action-selector" pattern the agent-security paper recommends (arXiv 2506.08837). **Not a mistake**; it is the safest design found.
 - **Offline on 8 GB.** Only Apple and Mu share the goal; both depend on special hardware.
 
 ## 7. Recommendation: adopt in this order, drop the rest
 
-| # | Do | Why | Cost |
+| # | Do | Backed by | Cost |
 |---|---|---|---|
-| 1 | Guarded spelling repair pre-pass in Rust (delete index, known-word list, Hindi guard, length rules, no ties) | E2: +7 typo, 0 loss | low-medium |
-| 2 | Char n-gram reader in the worker; use the typo-trained MiniLM as reader B; agree rule on B+F | E1 | low-medium |
-| 3 | Bigger noisy and verified training data (Dakshina-style variants, more Hindi verbs and nouns, APIGen-style execution check) then retrain | Mu, APIGen, E5 | medium (Colab) |
-| 4 | Candidate list and reject-with-correction UI; learned phrase memory with decay | Inform, Copilot CLI, Mozilla | low |
-| 5 | Warm-up on typing pauses and prompt-prefix cache; cancel on change | E6 | low |
-| 6 | Run E3 (constrained schema) before deciding on it | untested | low |
-| 7 | Add range/duration forms and fixed-reference-time tests to the time rules | E4 | low |
+| 1 | Guarded spelling repair pre-pass in Rust (delete index, known-word list, Hindi guard, length rules, no ties) | E2: +7 on typos, 0 loss | low-medium |
+| 2 | Char n-gram reader in the worker; typo-trained MiniLM as reader B; agree rule on B+F, ask with the two on disagreement | E1, E7 | low-medium |
+| 3 | Pass the structured Gemma a JSON schema (action enum with `none`) in the llama.cpp request | E3 (tail 2.4 s to 1.0 s, no accuracy change) | low |
+| 4 | Bigger noisy and verified training data (Dakshina-style variants, more Hindi verbs and nouns, execute-every-example check), retrain | E1, E5, Mu, APIGen | medium (Colab) |
+| 5 | Candidate list and reject-with-correction UI; learned phrase memory with decay | Inform, Copilot CLI, Mozilla | low |
+| 6 | Warm-up on typing pauses and prompt-prefix cache; cancel on change | E6 | low |
+| 7 | Run the E8 notebook on Colab (owner's Chrome, T4) and judge it on `messy_typo` | E8 | low to run |
+| 8 | Add range and duration forms and fixed-reference-time tests to the time rules | E4 | low |
 
-**Drop or do not start:** more hand-written typo and Hinglish rule lists; a semantic-router over a few example sentences (E1: 53 of 129); ColBERT, cross-encoders, Octopus or TinyAgent-size models; Candle; Haskell Duckling; run-time IndicXlit; speculative decoding; acting before Enter; AppContainer for now.
+**Drop or do not start:** more hand-written typo and Hinglish rule lists; a semantic router over a few example sentences (E1: 53 of 129); ColBERT, cross-encoders, Octopus or TinyAgent-size models; Candle; Haskell Duckling; run-time IndicXlit; speculative decoding; acting before Enter; AppContainer for now.
 
 ## 8. Not verified or not finished
 
-E3 not finished (no numbers). Gemma latency on this PC not measured by me. Typing speed in E6 is an assumption. The engine numbers are rules + MiniLM only (no Gemma) and the fake audit world. No Windows build of the Rust ideas was tried (Docker only). Unread sources are listed in section 1. Vendor numbers (Skydive, Operator, Mu, FunctionGemma, Octopus, Picovoice) are unchecked.
+E8 (the single structured call) is written but **not run**; it needs the owner's Colab run. Gemma latency in E3 is on a shared CPU, so only the shape (not the milliseconds) should be trusted. Typing speed in E6 is an assumption. The engine numbers (E2) are rules + MiniLM only (no Gemma) in the fake audit world, with the prebuilt binary from main. No Windows build of the Rust ideas was tried (Docker only). E7 tried thresholds from 0.3 up only. IndicXlit was not run. Unread sources are listed in section 1. Vendor numbers (Skydive, Operator, Mu, FunctionGemma, Octopus, Picovoice) are unchecked.
