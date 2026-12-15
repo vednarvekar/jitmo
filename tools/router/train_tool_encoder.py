@@ -38,6 +38,7 @@ ap.add_argument("--threads", type=int, default=3)
 ap.add_argument("--score-heldout", action="store_true")
 ap.add_argument("--no-older", action="store_true", help="leave out tools/router/data/train.jsonl")
 ap.add_argument("--typos", type=int, default=0, help="add N misspelt copies of every training request")
+ap.add_argument("--extra", action="append", default=[], help="another file of {text, labels:[skill id or OUT]} rows")
 a = ap.parse_args()
 torch.set_num_threads(a.threads)
 torch.manual_seed(a.seed)
@@ -102,6 +103,17 @@ if older.exists() and not a.no_older:
             train[r["text"]] = by_task[lab]
             added += 1
     print(f"{added} more requests from tools/router/data/train.jsonl", flush=True)
+for path in a.extra:
+    for l in open(path, encoding="utf-8"):
+        r = json.loads(l)
+        lab = r["labels"][0]
+        assert lab == OUT_CLASS or lab in skills, f"{path}: unknown label {lab}"
+        if r["text"] in train or r["text"] in zero:
+            continue
+        if lab == OUT_CLASS:
+            zero.add(r["text"])
+        else:
+            train[r["text"]] = lab
 rows = [(t, s) for t, s in train.items()] + [(t, OUT_CLASS) for t in sorted(zero) if t not in train]
 classes = sorted(skills) + [OUT_CLASS]
 index = {c: i for i, c in enumerate(classes)}

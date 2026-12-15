@@ -1,0 +1,51 @@
+# Where "no tool fits" ends and a fact lookup begins. Written 14 Dec 2026 before the no-tool
+# training examples, on other topics, and never used as training data.
+# Same format: skill | kind | input | expectation | note.
+none|write|compose a poem about the monsoon|decline|
+none|write|i need a cover letter for an internship|decline|
+none|write|make up a bedtime story about a tiger|decline|
+none|write|come up with a caption for my beach photo|decline|
+none|write|write python code to sort a list|decline|
+none|write|help me prepare a speech for the farewell|decline|
+none|explain|walk me through how vaccines work|decline|
+none|explain|why does my code throw a null pointer error|decline|
+none|explain|teach me the basics of chess|decline|
+none|explain|help me understand compound interest|decline|
+none|explain|explain recursion like i am five|decline|
+none|advice|what should i cook for dinner tonight|decline|
+none|advice|how do i stop feeling nervous before exams|decline|
+none|advice|suggest a gift for my dad|decline|
+none|advice|which laptop should i buy|decline|
+none|advice|plan a three day trip to kerala for me|decline|
+none|advice|how can i sleep better|decline|
+none|study|test me on the periodic table|decline|
+none|study|make notes on the water cycle|decline|
+none|study|how do you say thank you in japanese|decline|
+none|action|print this page|decline|
+none|action|change my desktop wallpaper|decline|
+none|action|order groceries for the week|decline|
+none|action|pay my electricity bill online|decline|
+none|action|update my graphics driver|decline|
+none|action|empty the recycle bin|decline|
+none|chat|do you like cricket|decline|
+none|chat|i am so bored today|decline|
+none|hinglish|mere liye ek shayari likh do|decline|
+none|hinglish|mujhe cooking sikha do|decline|
+none|typo|wrte a poem abot the sea|decline|
+none|typo|explian how rainbows from|decline|
+web.fact|fact|who painted the mona lisa|run:web.fact|
+web.fact|fact|what is the capital of norway|run:web.fact|
+web.fact|fact|when did the berlin wall fall|run:web.fact|
+web.fact|fact|how long is the nile river|run:web.fact|
+web.fact|fact|who discovered penicillin|run:web.fact|
+web.fact|fact|what is the currency of thailand|run:web.fact|
+web.fact|fact|how many bones are in the human body|run:web.fact|
+web.fact|fact|who is the ceo of microsoft|run:web.fact|
+web.fact|fact|which is the largest desert|run:web.fact|
+web.fact|fact|what year was the taj mahal built|run:web.fact|
+web.fact|fact|who founded infosys|run:web.fact|
+web.fact|fact|how far is the moon from earth|run:web.fact|
+web.fact|typo|who inveted the light bulb|run:web.fact|
+web.fact|typo|captial of egypt|run:web.fact|
+web.fact|hinglish|japan ki currency kya hai|run:web.fact|
+web.fact|hinglish|everest kitna uncha hai|run:web.fact|
