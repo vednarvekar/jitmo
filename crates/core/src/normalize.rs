@@ -883,6 +883,56 @@ pub fn post_body(request: &str) -> Option<String> {
     message_body(request)
 }
 
+/// A request that says not to do something: "don't mute", "do not lower the volume",
+/// "can you not mute", "mute mat karo". Nothing here can do the opposite of it, so it must
+/// never reach a skill. Only the start of the sentence counts in English (so "tell mom I am
+/// not coming" and "message rahul saying don't come" are untouched), and in Hinglish only the
+/// part before the words to send ("... ki", "saying", "that").
+fn is_negated(t: &str) -> bool {
+    let words: Vec<String> = t
+        .split_whitespace()
+        .map(|w| {
+            w.replace('\u{2019}', "'")
+                .trim_matches(|c: char| !c.is_alphanumeric() && c != '\'')
+                .to_string()
+        })
+        .collect();
+    let mut i = 0;
+    let mut asked = false;
+    while let Some(w) = words.get(i) {
+        match w.as_str() {
+            "can" | "could" | "would" | "will" => asked = true,
+            "please" | "pls" | "plz" | "kindly" | "hey" | "ok" | "okay" | "jitmo" | "just"
+            | "you" | "i" | "said" | "want" | "to" | "and" | "also" => {}
+            _ => break,
+        }
+        i += 1;
+    }
+    let next = words.get(i + 1).map(String::as_str);
+    let starts_negative = match words.get(i).map(String::as_str) {
+        Some("dont" | "don't" | "never") => true,
+        Some("do") => matches!(next, Some("not" | "n't")),
+        Some("not") => asked,
+        _ => false,
+    };
+    // "do not disturb" (also misspelt) is a setting; "don't forget" and "don't let me forget" are reminders.
+    let skip = if words.get(i).is_some_and(|w| w == "do") {
+        i + 2
+    } else {
+        i + 1
+    };
+    let setting = words
+        .get(skip)
+        .is_some_and(|w| w.starts_with("dis") || w == "forget" || w == "let");
+    if starts_negative && !setting {
+        return true;
+    }
+    let head = words
+        .iter()
+        .take_while(|w| !matches!(w.as_str(), "saying" | "that" | "say" | "ki"));
+    head.into_iter().any(|w| w == "mat")
+}
+
 /// Answers that need no skill: greetings, thanks, and things Jitmo cannot do (said plainly
 /// instead of guessing at the nearest skill, which once opened Chrome for "close chrome").
 pub fn plain_reply(said: &str) -> Option<&'static str> {
@@ -893,6 +943,9 @@ pub fn plain_reply(said: &str) -> Option<&'static str> {
         .split_whitespace()
         .collect::<Vec<_>>()
         .join(" ");
+    if is_negated(&t) {
+        return Some("Okay, I won't do that.");
+    }
     let words: Vec<&str> = t.split(' ').collect();
     let first = *words.first()?;
     let only = |allowed: &[&str]| words[1..].iter().all(|w| allowed.contains(w));
@@ -1191,6 +1244,41 @@ mod tests {
         assert!(plain_reply("sleep").is_some());
         assert!(plain_reply("restart").is_some());
         assert_eq!(plain_reply("restart spotify"), None);
+        // Saying not to do something never runs it.
+        for said in [
+            "don't mute",
+            "do not lower the volume",
+            "please don't mute the music",
+            "can you not mute",
+            "never open spotify",
+            "dont lock my laptop",
+            "mute mat karo",
+            "volume kam mat karo",
+            "rahul ko message mat bhejo",
+            "yaad mat dilana",
+        ] {
+            assert_eq!(plain_reply(said), Some("Okay, I won't do that."), "{said}");
+        }
+        // A "not" inside the words to send, or a setting, is not a refusal.
+        for said in [
+            "tell mom I am not coming",
+            "message rahul saying don't come",
+            "email sir that I do not agree",
+            "turn on do not disturb",
+            "do not disturb on",
+            "don't forget to call mom",
+            "don't let me forget the dentist on friday",
+            "dont let me forget to call mom at 6pm",
+            "dont distrub me for an hour",
+            "do not distub",
+            "remind me not to forget my keys",
+            "play don't stop believin",
+            "mom ko message karo ki mat aana",
+            "message mom saying mat aana",
+            "mute the music",
+        ] {
+            assert_eq!(plain_reply(said), None, "{said}");
+        }
         assert_eq!(plain_reply("open spotify"), None);
         assert_eq!(plain_reply("close the timer"), None);
         assert_eq!(plain_reply("turn off bluetooth"), None);

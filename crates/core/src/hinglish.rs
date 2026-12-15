@@ -13,7 +13,7 @@ const STRONG: &[&str] = &[
     "dila", "awaaz", "aawaz", "roko", "agla", "pichla", "karna", "batao", "dikhao", "dikha",
     "lagao", "laga", "kal", "parso", "aaj", "shuru", "mausam", "barish", "baarish", "kahan",
     "kaha", "naya", "nayi", "daalo", "dalo", "rakho", "rajdhani", "chand", "kab", "kaisa", "hogi",
-    "mein",
+    "mein", "dedh", "dhai", "aadha", "aadhe", "saade", "sava", "paune",
 ];
 
 /// Whole-sentence shapes that word-by-word translation gets wrong.
@@ -267,6 +267,43 @@ fn count_word(t: &str) -> Option<String> {
         "do" => Some("2".into()),
         _ => number(t).map(str::to_string),
     }
+}
+
+/// "dedh ghante", "aadha minute", "saade teen minute", "paune do ghante" as (tokens used,
+/// English): "90 minutes", "30 seconds", "210 seconds", "105 minutes". `None` unless a
+/// unit of time follows.
+fn fraction_at(tokens: &[String], i: usize) -> Option<(usize, String)> {
+    let at = |j: usize| tokens.get(j).map_or("", String::as_str);
+    let unit = |t: &str| match t {
+        "ghante" | "ghanta" => Some(("hours", "minutes")),
+        "minute" | "min" | "mint" => Some(("minutes", "seconds")),
+        _ => None,
+    };
+    // In quarter and half units: (whole count, quarters of the unit to add or take away).
+    let (whole, quarters, used) = match at(i) {
+        "aadha" | "aadhe" => (0, 2, 1),
+        "dedh" => (1, 2, 1),
+        "dhai" => (2, 2, 1),
+        "saade" | "sava" | "paune" => {
+            let n = count_word(at(i + 1)).and_then(|n| n.parse::<i64>().ok());
+            // "saade" is a half past, "sava" a quarter past, "paune" a quarter to.
+            let q = match at(i) {
+                "saade" => 2,
+                "sava" => 1,
+                _ => -1,
+            };
+            match n {
+                Some(n) => (n, q, 2),
+                None if q != 2 => (if q == 1 { 1 } else { 0 }, if q == 1 { 1 } else { 3 }, 1),
+                None => return None,
+            }
+        }
+        _ => return None,
+    };
+    let (_, small) = unit(at(i + used))?;
+    // 1 hour is 60 minutes and 1 minute is 60 seconds: a quarter is 15 of the small unit.
+    let amount = whole * 60 + quarters * 15;
+    (amount > 0).then(|| (used + 1, format!("{amount} {small}")))
 }
 
 /// "2 din baad" and "aadhe ghante baad" as (tokens used, English): "in 2 days", "in 30 minutes".
@@ -631,8 +668,18 @@ pub fn to_english(text: &str) -> Option<String> {
     let mut verb_first: Option<&str> = None;
     let clock = clock_in(&tokens);
     let alarm = tokens.iter().any(|t| t == "alarm");
+    let mut skip_to = 0;
     for (i, t) in tokens.iter().enumerate() {
         let t = t.as_str();
+        if i < skip_to {
+            continue;
+        }
+        // "dedh ghante" -> "90 minutes"
+        if let Some((n, text)) = fraction_at(&tokens, i) {
+            words.push(text);
+            skip_to = i + n;
+            continue;
+        }
         if let Some(c) = &clock {
             // The time stays where it was said, as "at 6am".
             if i == c.start {
@@ -852,6 +899,27 @@ mod tests {
                 "sir ko mail karo ki aaj chutti chahiye",
                 "email sir saying aaj chutti chahiye",
             ),
+        ] {
+            assert_eq!(to_english(said).as_deref(), Some(want), "{said}");
+        }
+    }
+
+    #[test]
+    fn half_and_quarter_lengths_become_whole_ones() {
+        for (said, want) in [
+            ("dedh ghante ka timer", "90 minutes timer"),
+            ("dhai ghante ka timer lagao", "150 minutes timer"),
+            ("aadhe ghante ka timer laga do", "30 minutes timer"),
+            ("aadha ghanta ka timer", "30 minutes timer"),
+            ("aadha minute ka timer", "30 seconds timer"),
+            ("dedh minute ka timer", "90 seconds timer"),
+            ("saade teen minute ka timer", "210 seconds timer"),
+            ("saade 3 ghante ka timer", "210 minutes timer"),
+            ("sava ghante ka timer", "75 minutes timer"),
+            ("sava do ghante ka timer", "135 minutes timer"),
+            ("paune ghante ka timer", "45 minutes timer"),
+            ("paune do ghante ka timer", "105 minutes timer"),
+            ("chai ke liye dedh minute ka timer", "chai 90 seconds timer"),
         ] {
             assert_eq!(to_english(said).as_deref(), Some(want), "{said}");
         }
