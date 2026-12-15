@@ -18,7 +18,7 @@ The working plan for building jitmo end to end. The lead session keeps it up to 
 
 ## Next, in this order
 
-1. Wrong results seen in messy testing: "open notepad and type hello world" opens an app called "type hello world"; "what did i note about the client" runs the calendar.
+1. Wrong results seen in messy testing: "open notepad and type hello world" opens an app called "type hello world"; "what did i note about the client" runs the calendar; calendar block and invite ignore a said clock time.
 2. Privacy screens (Phase 5): view and clear the action log, view and delete learned defaults.
 3. Installer: CI builds it and keeps it as a download (bundling is off today).
 4. Planner for chains that have no saved plan (Phase 3, track B).
