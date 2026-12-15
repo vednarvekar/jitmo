@@ -112,6 +112,12 @@ have. `-Regression` also runs `heldout`, `vision_corpus`, `audit_corpus` and `me
 10 minutes). `-Record` adds a row to `tools/e2e/history.csv`, so progress is one column of numbers.
 `score.py` is plain Python (standard library), run in the `jitmo-train` image.
 
+**How the owner runs it on this PC.** Open PowerShell in the repo folder and run the command above.
+It works under this PC's own setting (`CurrentUser` is `RemoteSigned`; the script is local and unsigned, which that allows). I tested it
+with `powershell -ExecutionPolicy RemoteSigned -File tools\e2e\run.ps1 -Check`, **not** with Bypass, so no one needs to loosen
+anything. If Windows ever blocks it as "downloaded from the internet", run `Unblock-File tools\e2e\run.ps1` once. Docker Desktop must be
+running and the images `jitmo-rust` and `jitmo-train` must exist. The first run builds for about 8 minutes; later runs take 2 minutes (e2e only).
+
 ### 3.4 Baseline (main at b5a5e13, 15 Dec)
 
 Run with the MiniLM the app ships today (`minilm_tools`) and the structured Gemma, in Docker, on
@@ -260,7 +266,7 @@ audit harness and fake connectors; Docker for everything; the learned-request ca
 | Spelling cleanup of whole sentences | Broke about 75 good words in one test. | Closed-list name matching only (S2.3). |
 | Keyword lists for routing | Doc 15 already forbade it. | Data. |
 | Measuring on many small sets with different meanings of "wrong" | The numbers could not be compared (routing-only against full engine). | One set (e2e), one meaning, one command. Old sets are regression checks only. |
-| Starting work not in the sprint, and branches that stay uncommitted for days | The Gemma-details work sits uncommitted in a paused worktree. | Every branch ends the day committed; every story has a number (the jitmo-sprint skill). |
+| Starting work not in the sprint, and branches that stay uncommitted for days | The Gemma-details work sat paused for days (now committed as `9d32100` with main merged in; a test fix and a re-audit remain). | Every branch ends the day committed; every story has a number (the jitmo-sprint skill). |
 | Waiting on the owner's PC to know if it works | Smart App Control blocks it. | Docker for the engine; a Windows CI job for native runs (S3.4); the owner's PC only for the last mile. |
 
 ### 5.4 Where jitmo stands against Skydive and Windows Copilot
@@ -281,7 +287,6 @@ offline and 8 GB story, not more skills.
 | Real typing: 50 requests you wrote yourself (a text file), then 20 more each week | Our test set is written by the assistant; yours is the one that counts | Sprint 1 (S1.6) |
 | 8 GB laptop runs: memory, time to first action, with the real app | A phase is signed off only on that laptop | Sprint 4 (S4.3) |
 | Microsoft 365 and Google app registration ([8.2](8.2%20-%20Microsoft%20365%20Setup.md), [8.3](8.3%20-%20Google%20Setup.md)) | Needs your accounts; mail and calendar are tested only against fakes | before the real-account epic |
-| Colab clicks for the experiment and the retrains (you allowed your Chrome) | A free T4 session needs your Google sign-in; I propose it and you start it | Sprint 2 |
 | Decide: English first, Hinglish second? (you said English first on the night of 15 Dec) | It changes which e2e kinds block the gate | Before S2.4 |
 | Check the Gemma and FunctionGemma licence terms for a shipped product | A legal read | Before release |
 | WhatsApp legal check; user interviews | Outside the code | Later |
@@ -315,6 +320,9 @@ from the clean kind and be tested on the messy kind.
 4. *Score* the way doc 19 did, with today's agree rule: right, wrong, asks, on `heldout.txt` (262),
    `messy_typo.txt` (129) and the e2e requests (149). e2e lines are used for scoring only.
 5. *Time.* Gemma's read time on two CPU cores in Docker (`llama-server`, `--cpus 2`), warm.
+
+**Who runs it:** the lead drives Colab (a free T4) through the owner's Chrome, which the owner allowed. The
+notebook must be self-contained and save its output after each model, so a dropped session loses at most one run.
 
 **Time on a free Colab T4 (my estimate, not measured):** about 10 minutes of setup; the 270M Gemma
 over about 7,500 short prompts, 5 to 30 minutes; nine MiniLM runs at about 3 to 5 minutes each,
@@ -367,11 +375,11 @@ training data; the owner's idea is tested.
 
 | # | Story | Acceptance test | Type |
 |---|---|---|---|
-| S2.1 | Finish the Gemma value filling (uncommitted in `gemma-fill-details`): typed values for the ten most used skills | value accuracy at least 90% on the e2e run rows; gates | engine |
+| S2.1 | Finish the Gemma value filling (commit `9d32100` plus a clean merge of main are on `gemma-fill-details`; one test fix and a re-audit remain): typed values for the ten most used skills | value accuracy at least 90% on the e2e run rows; gates | engine |
 | S2.2 | Reminders and timers keep the typed hour (no rebuilt sentence) | e2e UC4 at least 14 of 15; "kal 6 baje" asks or runs, never 9:00 AM | engine |
 | S2.3 | Closed-list typo-tolerant names (apps, contacts, sites) | e2e UC1, UC2 typo and messy rows all right; a "do not touch" test of the 75 words the old cleanup broke | engine |
-| S2.4 | Teacher data round: at least 1,500 fresh Hinglish, typo, chain and no-tool rows with spelling variants made offline; overlap check script; retrain MiniLM (and Gemma if the fresh rows need it) on Colab | e2e Hinglish +10 points, typo and messy +10, gates | training (owner clicks Colab) |
-| S2.5 | Experiment E1 (section 7) | pass or kill line, written up in the plan | training (owner clicks Colab) |
+| S2.4 | Teacher data round: at least 1,500 fresh Hinglish, typo, chain and no-tool rows with spelling variants made offline; overlap check script; retrain MiniLM (and Gemma if the fresh rows need it) on Colab | e2e Hinglish +10 points, typo and messy +10, gates | training (lead drives Colab) |
+| S2.5 | Experiment E1 (section 7) | pass or kill line, written up in the plan | training (lead drives Colab) |
 | S2.6 | Latency budget: Gemma read time on two cores in Docker and where early start would help | table of p50 and p95 per stage in section 3.1 | test |
 
 *Risks:* retraining can add a silent wrong action (the Dec 15 run added one); run the regression
@@ -452,3 +460,23 @@ same page. In short:
   world (fixed clock, fake accounts, no network), not a real PC.
 - Whether the structured Gemma's own training file is available to check which pool rows it has seen
   (needed for E1 step 1).
+
+## 11. Decisions the owner must make
+
+Each one has my recommendation. Nothing here is done until you say yes.
+
+| # | Decision | Recommendation | Needed by |
+|---|---|---|---|
+| 1 | Accept this plan (goal, 12 use cases, gates in section 3.1, sprint order) as the single plan, and stop work that is not in a sprint | Yes. The gates are high on purpose; say if any is wrong | now |
+| 2 | Change the agree rule (look-alike tools always ask; a clear "don't" does nothing) knowing it adds a few more questions to avoid wrong actions | Yes (S1.2). Wrong action costs trust; a question costs seconds | sprint 1 |
+| 3 | Adopt the typo-trained MiniLM (`minilm_tools_typo`) in the app, after S1.2 | Yes, only together with S1.2: held-out +8, messy +5, but one more wrong action on each of three sets without the rule change | sprint 1 |
+| 4 | Freeze `hinglish.rs` and the keyword guards; fix Hinglish and typos with training data | Yes. Rules stay until the models beat them, then they go | now |
+| 5 | Use Colab (free T4) through your Chrome, driven by the lead, for experiment E1 and the retrains | Yes. About 1.5 hours for E1; nothing is shipped from Colab without a gate | sprint 2 |
+| 6 | Run experiment E1 at all (your idea), with the pass and kill lines in section 7 | Yes. If it is killed we lose 1.5 hours and know | sprint 2 |
+| 7 | English first, Hinglish second | English first (you said so on 15 Dec). Hinglish stays in the gate at 90% on e2e, since the rules already do 85% | before S2.4 |
+| 8 | Write 50 requests in your own words, then 20 a week | Yes. This is the set that counts | sprint 1 |
+| 9 | Pay for nothing new, but check the Gemma and FunctionGemma licence terms before a release | Do a read before sprint 3 (the FunctionGemma spike) | sprint 3 |
+| 10 | Provide a PC or VM that runs unsigned builds, or a signing certificate; meanwhile accept a Windows CI job for native numbers | Both: CI first (cheap), your PC or VM by sprint 4 | sprint 3 to 4 |
+| 11 | Allow the lead to host the models (about 300 MB) as a private release asset for CI | Yes, private only | sprint 3 |
+| 12 | Register the Microsoft 365 and Google apps (needs your accounts) | After sprint 4 | later |
+

@@ -10,6 +10,9 @@
 - At most three sessions at once. Training and audits share one PC; use `-t 3` for llama-server and
   `CARGO_BUILD_JOBS=4`.
 
+- PowerShell scripts run as written under this PC's policy (`CurrentUser` RemoteSigned). Do not use `-ExecutionPolicy Bypass`; if a script does not run, fix the script or call Docker directly from Git Bash.
+- The lead drives Colab (a free T4) through the owner's Chrome. Notebooks are self-contained and save after each model.
+
 ## Git
 
 - Work on your own branch in your own worktree. Commit there.

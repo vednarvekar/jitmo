@@ -28,8 +28,8 @@ This board is the live view of the current sprint only. Every session works unde
 | S1.6 Owner's real typing (50 requests) | `testset/e2e_real.txt` scored | owner + test |
 
 How the three running items fit: the Hinglish alarm-time work is the last Hinglish rule change
-(merge it, then `hinglish.rs` is frozen); the Gemma value filling is story S2.1 (finish it with the
-gates, do not leave it uncommitted); the typo MiniLM is S1.3 and its experiment is S2.5.
+(merge it, then `hinglish.rs` is frozen); the Gemma value filling is story S2.1 (committed as `9d32100`; finish the test fix
+and the re-audit under the gates); the typo MiniLM is S1.3 and its experiment is S2.5.
 
 "Gates" = no new wrong action on the e2e set and on `heldout`, `vision_corpus`, `audit_corpus`
 and `messy_typo`, and e2e "right" not lower.
@@ -46,6 +46,7 @@ does this at the end of each sprint, one line in the sprint review).
 | Item | Why only the owner |
 |---|---|
 | A PC or VM that can run unsigned builds, or a code-signing certificate | The app has never been run with the new models (a Windows CI job, S3.4, gives native numbers sooner) |
+| Decisions listed in the plan, section 11 | 12 yes or no choices, each with a recommendation |
 | 50 requests in your own words, then 20 a week | The real test set (S1.6); ours is written by the assistant |
 | Microsoft 365 and Google app registration ([8.2](8.2%20-%20Microsoft%20365%20Setup.md), [8.3](8.3%20-%20Google%20Setup.md)) | Needs the owner's accounts; email and calendar are only tested against fakes |
 | 8 GB laptop test runs | A phase is signed off only on that laptop |
