@@ -362,6 +362,9 @@ impl Flow {
         // A value the request does not contain is the model's invention ("play despacito"
         // filled as "the latest album"): it is dropped, never used.
         values.retain(|_, v| grounded_in(v, text));
+        if skill_id == "reminders.remind" && !keeps_said_time(text, &values) {
+            return None;
+        }
         // Words to send that are only the recipient ("email the team" → "the team") are not
         // a message.
         if let Some(body) = values.get("body").map(|b| b.trim().to_lowercase()) {
@@ -377,6 +380,15 @@ impl Flow {
             .iter()
             .all(|(name, a)| !a.required || values.contains_key(name));
         (complete && !values.is_empty()).then_some(values)
+    }
+
+    /// The structured reader's values for this request, only when it named the same skill:
+    /// its `what` and `details` for another action mean other things.
+    fn reading_for(&mut self, skill_id: &str, text: &str) -> Option<crate::llm::Reading> {
+        self.llm
+            .as_mut()?
+            .reading(text)
+            .filter(|r| r.skill == skill_id)
     }
 
     /// Undo the last undoable action, if any. Returns the one-line result.
@@ -961,17 +973,24 @@ impl Flow {
                 crate::llm::Pick::Call { tool, mut args } if self.router.skill(&tool).is_some() => {
                     // Only values copied from the request; an invented one is asked for instead.
                     args.retain(|_, v| grounded_in(v, text));
-                    self.pending_typed = Some((tool.clone(), args.clone()));
-                    if let Some(sentence) = self.sentence_from_call(&tool, args, p) {
-                        self.pending_learn = Some((
-                            crate::learned::key(text),
-                            tool.clone(),
-                            Some(sentence.clone()),
-                        ));
-                        self.forced_skill = Some(tool);
-                        return self.run(id, &sentence, p);
+                    // A sentence built without the hour the user said would set another one
+                    // ("at 7" becomes 9:00 AM): the request runs as worded instead.
+                    if tool == "reminders.remind" && !keeps_said_time(text, &args) {
+                        self.pending_typed = Some((tool.clone(), BTreeMap::new()));
+                        decision = RouteDecision::Run { skill_id: tool };
+                    } else {
+                        self.pending_typed = Some((tool.clone(), args.clone()));
+                        if let Some(sentence) = self.sentence_from_call(&tool, args, p) {
+                            self.pending_learn = Some((
+                                crate::learned::key(text),
+                                tool.clone(),
+                                Some(sentence.clone()),
+                            ));
+                            self.forced_skill = Some(tool);
+                            return self.run(id, &sentence, p);
+                        }
+                        return self.cancelled(id, text, Some(&tool));
                     }
-                    return self.cancelled(id, text, Some(&tool));
                 }
                 // An answer from a model's memory is a guess. It is shown only when it is
                 // grounded in retrieved text, which the writer will do (low-memory brief,
@@ -1180,6 +1199,17 @@ impl Flow {
             seed_spans(&skill, values, &mut spans);
         }
         add_named_contact(&skill, &mut spans, text, &known);
+        // A value the skill needs and the rules did not find may be in the structured
+        // reader's reading of the same words.
+        if lacks_span(&skill, &spans) {
+            let reading = self.reading_for(&skill.id, text);
+            if self.llm_cancelled() {
+                return self.cancelled(id, text, Some(&skill.id));
+            }
+            if let Some(reading) = reading {
+                add_read_spans(&skill, &mut spans, text, &known, &reading);
+            }
+        }
         let (mut slots, learned) = match resolve_slots(
             &skill,
             &spans,
@@ -1218,7 +1248,16 @@ impl Flow {
             } else {
                 crate::normalize::message_body(text)
             };
-            let body = ruled.or(typed_body);
+            let mut body = ruled.or(typed_body);
+            if body.is_none() {
+                let recipient = slots.get("contact").map(|c| c.text.clone());
+                body = self
+                    .reading_for(&skill.id, text)
+                    .and_then(|r| read_body(text, &r, recipient.as_deref()));
+                if self.llm_cancelled() {
+                    return self.cancelled(id, text, Some(&skill.id));
+                }
+            }
             match body {
                 Some(body) => {
                     slots.insert("message".to_string(), SlotValue::from_text(&body));
@@ -2159,6 +2198,258 @@ fn grounded_in(value: &str, request: &str) -> bool {
         .filter(|w| said.iter().any(|s| close(w, s)))
         .count();
     found * 2 >= mine.len() && found > 0
+}
+
+/// The words of a text, lowercased, each with where it sits in the text. Dots, apostrophes,
+/// hyphens and underscores inside a word stay ("report.pdf", "i'll").
+fn spoken_words(s: &str) -> Vec<(String, usize, usize)> {
+    let mut out = Vec::new();
+    let mut start = None;
+    for (i, c) in s.char_indices().chain([(s.len(), ' ')]) {
+        let inside = c.is_alphanumeric() || matches!(c, '.' | '\'' | '’' | '-' | '_');
+        match (start, inside) {
+            (None, true) => start = Some(i),
+            (Some(a), false) => {
+                let word = s[a..i].trim_end_matches(['.', '\'', '’', '-']);
+                if !word.is_empty() {
+                    out.push((word.to_lowercase(), a, a + word.len()));
+                }
+                start = None;
+            }
+            _ => {}
+        }
+    }
+    out
+}
+
+/// Where the request itself says a model's value: all of its words, in order and next to each
+/// other. Stricter than [`grounded_in`], which lets "bolt laptops" pass for "bst laptops":
+/// a value that fills a gap is used without the user having been asked for it.
+fn said_at(value: &str, request: &str) -> Option<(usize, usize)> {
+    let want: Vec<String> = spoken_words(value).into_iter().map(|w| w.0).collect();
+    let said = spoken_words(request);
+    if want.is_empty() {
+        return None;
+    }
+    let run = said
+        .windows(want.len())
+        .find(|run| run.iter().zip(&want).all(|(s, w)| s.0 == *w))?;
+    Some((run[0].1, run[run.len() - 1].2))
+}
+
+/// The slot types the reader may fill. Free text for a skill's own use is not one.
+const READ_KINDS: &[&str] = &["app", "contact", "file_ref", "folder", "place"];
+
+/// Does the skill need a value of a kind that no span has?
+fn lacks_span(skill: &Skill, spans: &[Span]) -> bool {
+    skill.slots.values().any(|s| {
+        matches!(s, Slot::Param(sp) if sp.required
+            && READ_KINDS.contains(&sp.kind.as_str())
+            && !spans.iter().any(|s| s.kind == sp.kind))
+    })
+}
+
+/// Could these words be a name: a person, an app or a place? Short, and none of the words that
+/// make it a description ("the vendor proposal", "new messages") or a time.
+fn name_like(value: &str) -> bool {
+    const NOT_A_NAME: &[&str] = &[
+        "a",
+        "an",
+        "the",
+        "my",
+        "your",
+        "his",
+        "her",
+        "their",
+        "our",
+        "this",
+        "that",
+        "these",
+        "those",
+        "it",
+        "him",
+        "them",
+        "me",
+        "us",
+        "everyone",
+        "everybody",
+        "all",
+        "someone",
+        "new",
+        "message",
+        "messages",
+        "email",
+        "mail",
+        "whatsapp",
+        "file",
+        "folder",
+        "call",
+        "meeting",
+        "here",
+        "there",
+        "to",
+        "for",
+        "with",
+        "and",
+        "or",
+        "today",
+        "tomorrow",
+        "tonight",
+        "now",
+        "later",
+    ];
+    let words = spoken_words(value);
+    !words.is_empty()
+        && words.len() <= 3
+        && words.iter().all(|(w, _, _)| {
+            !NOT_A_NAME.contains(&w.as_str()) && !w.chars().any(|c| c.is_ascii_digit())
+        })
+}
+
+/// Are the words at `at` what a message is about, or part of the message itself? Such words are
+/// never who it goes to ("email about lunch", "… saying ask finance").
+fn in_the_message(text: &str, at: usize) -> bool {
+    let before = spoken_words(&text[..at]);
+    before
+        .iter()
+        .any(|w| matches!(w.0.as_str(), "that" | "saying" | "say"))
+        || before
+            .last()
+            .is_some_and(|w| matches!(w.0.as_str(), "about" | "regarding" | "re"))
+}
+
+/// Add a span for each required value the rules did not find, from the reader's `what` or
+/// `details`, copied from the request. A kind the rules found is left alone, and words that
+/// already fill one slot do not fill another.
+fn add_read_spans(
+    skill: &Skill,
+    spans: &mut Vec<Span>,
+    text: &str,
+    known: &Known,
+    reading: &crate::llm::Reading,
+) {
+    let (what, details) = (reading.what.as_str(), reading.details.as_str());
+    for slot in skill.slots.values() {
+        let Slot::Param(sp) = slot else { continue };
+        let kind = sp.kind.as_str();
+        if !sp.required || !READ_KINDS.contains(&kind) || spans.iter().any(|s| s.kind == kind) {
+            continue;
+        }
+        // Which of the two holds it depends on the action: "email <what> to <details>".
+        let from: &[&str] = match kind {
+            "contact" if matches!(skill.id.as_str(), "files.email" | "files.share") => &[details],
+            "contact" if skill.id == "whatsapp.send_file" => &[details],
+            "folder" => &[details],
+            "app" | "file_ref" => &[what],
+            _ => &[what, details],
+        };
+        let found = from.iter().find_map(|value| {
+            let (a, b) = said_at(value, text)?;
+            let words = &text[a..b];
+            let lower = words.to_lowercase();
+            if spans.iter().any(|s| s.text.to_lowercase() == lower) {
+                return None;
+            }
+            let ok = match kind {
+                "contact" => name_like(words) && !in_the_message(text, a),
+                "place" => name_like(words),
+                // An app that is not installed would only fail later.
+                "app" => !matches!(
+                    crate::known::match_app(words, &known.apps),
+                    crate::known::Match::None
+                ),
+                // A name with an extension is a file ("rename a.pdf to b.pdf"), not a folder.
+                "folder" => !words.contains('.'),
+                // What follows "to" is where something goes ("move to invoices"), not the file.
+                // Files are looked up: only one that exists is used.
+                _ => !spoken_words(&text[..a])
+                    .last()
+                    .is_some_and(|w| matches!(w.0.as_str(), "to" | "into")),
+            };
+            ok.then(|| words.to_string())
+        });
+        if let Some(words) = found {
+            spans.push(Span {
+                text: words,
+                kind: sp.kind.clone(),
+            });
+        }
+    }
+}
+
+/// The words to send, from the reader's `details`, when the rules found none. Only the words the
+/// request ends with, so nothing after them is lost, and never a description of the message
+/// ("thanking him") or the recipient.
+fn read_body(text: &str, reading: &crate::llm::Reading, recipient: Option<&str>) -> Option<String> {
+    let (a, b) = said_at(&reading.details, text)?;
+    if text[b..].chars().any(char::is_alphanumeric) {
+        return None;
+    }
+    let words = spoken_words(&text[a..b]);
+    let first = words.first()?.0.as_str();
+    const NOT_FIRST: &[&str] = &[
+        "a", "an", "the", "my", "this", "that", "it", "to", "about", "for", "on", "in", "with",
+    ];
+    if words.len() < 2 || NOT_FIRST.contains(&first) || first.ends_with("ing") {
+        return None;
+    }
+    let recipient: Vec<String> = spoken_words(recipient.unwrap_or_default())
+        .into_iter()
+        .map(|w| w.0)
+        .collect();
+    if words.iter().any(|w| recipient.contains(&w.0)) {
+        return None;
+    }
+    Some(tidy_body(&text[a..b])).filter(|b| !b.is_empty())
+}
+
+/// Do a model's values still hold every time the user said: the numbers, the part of the day,
+/// and the word before "baje"?
+fn keeps_said_time(request: &str, values: &BTreeMap<String, String>) -> bool {
+    const TIMES: &[&str] = &[
+        "noon",
+        "midnight",
+        "am",
+        "pm",
+        "morning",
+        "afternoon",
+        "evening",
+        "night",
+        "tonight",
+        "subah",
+        "dopahar",
+        "shaam",
+        "sham",
+        "raat",
+    ];
+    // "7pm" and "7 pm" say the same, so digits and letters are compared apart.
+    let parts = |s: &str| -> Vec<String> {
+        let mut out: Vec<String> = Vec::new();
+        let mut digit = None;
+        for c in s.to_lowercase().chars() {
+            if !c.is_alphanumeric() {
+                digit = None;
+                continue;
+            }
+            if digit != Some(c.is_ascii_digit()) {
+                out.push(String::new());
+                digit = Some(c.is_ascii_digit());
+            }
+            if let Some(last) = out.last_mut() {
+                last.push(c);
+            }
+        }
+        out
+    };
+    let said = parts(request);
+    let kept: Vec<String> = values.values().flat_map(|v| parts(v)).collect();
+    said.iter().enumerate().all(|(i, w)| {
+        let is_time = w.chars().all(|c| c.is_ascii_digit())
+            || number_word(w).is_some()
+            || TIMES.contains(&w.as_str())
+            || said.get(i + 1).is_some_and(|n| n == "baje");
+        !is_time || kept.contains(w) || number_word(w).is_some_and(|n| kept.contains(&n))
+    })
 }
 
 /// "ten" as "10", for the words people use for small numbers.
@@ -3958,6 +4249,247 @@ mod tests {
     }
 
     const SEARCH: &str = include_str!("../../../skills/browser.search.yaml");
+    const REMIND: &str = include_str!("../../../skills/reminders.remind.yaml");
+    const MESSAGE: &str = include_str!("../../../skills/whatsapp.send_message.yaml");
+
+    // --- what the structured reader read ---------------------------------------------
+
+    fn read_as(skill: &str, what: &str, details: &str) -> crate::llm::Reading {
+        crate::llm::Reading {
+            skill: skill.into(),
+            what: what.into(),
+            details: details.into(),
+        }
+    }
+
+    /// A structured reader: it reads values and nothing else.
+    struct Reader(crate::llm::Reading);
+    impl crate::llm::Llm for Reader {
+        fn route(
+            &mut self,
+            _r: &str,
+            _t: &[crate::llm::ToolBrief],
+            _recent: Option<&str>,
+        ) -> crate::llm::Pick {
+            crate::llm::Pick::Nothing
+        }
+        fn reading(&mut self, _r: &str) -> Option<crate::llm::Reading> {
+            Some(self.0.clone())
+        }
+    }
+
+    fn message_mummy(reading: crate::llm::Reading) -> (CoreEvent, Arc<FakeConnector>) {
+        let c = Arc::new(FakeConnector::new("whatsapp_desktop"));
+        let mut flow = flow_with(&[MESSAGE], vec![("whatsapp_desktop", c.clone())])
+            .with_llm(Box::new(Reader(reading)));
+        flow.forced_skill = Some("whatsapp.send_message".into());
+        let ev = flow.handle(
+            1,
+            "mummy ko whatsapp karo saying late aaunga",
+            &mut TestUser::default(),
+        );
+        (ev, c)
+    }
+
+    #[test]
+    fn a_contact_the_rules_missed_is_taken_from_the_reading() {
+        let (ev, c) = message_mummy(read_as("whatsapp.send_message", "my manager", "mummy"));
+        let args = executed_args(&c);
+        assert_eq!(
+            args.get("contact").map(String::as_str),
+            Some("mummy"),
+            "{ev:?}"
+        );
+        assert_eq!(args.get("text").map(String::as_str), Some("Late aaunga."));
+    }
+
+    #[test]
+    fn an_invented_value_or_another_actions_value_is_never_used() {
+        for reading in [
+            read_as("whatsapp.send_message", "my manager", "papa"),
+            read_as("mail.send", "mummy", ""),
+        ] {
+            let (ev, c) = message_mummy(reading);
+            assert!(
+                matches!(&ev, CoreEvent::Failed { message, .. } if message.contains("contact")),
+                "{ev:?}"
+            );
+            assert!(c.calls().is_empty());
+        }
+    }
+
+    #[test]
+    fn a_value_must_be_said_in_full_and_in_order() {
+        let said = |v: &str, r: &str| said_at(v, r).map(|(a, b)| r[a..b].to_string());
+        assert_eq!(
+            said("vikram", "emial Vikram, im late").as_deref(),
+            Some("Vikram")
+        );
+        assert_eq!(
+            said("the desktop", "shift report.pdf to the desktop.").as_deref(),
+            Some("the desktop")
+        );
+        // Half of the words is enough for `grounded_in`, not to fill a gap.
+        assert_eq!(said("bolt laptops", "search gogle for bst laptops"), None);
+        assert_eq!(said("my paycheck", "fnd my invoise"), None);
+        assert_eq!(said("desktop the", "to the desktop"), None);
+        assert_eq!(said("", "anything"), None);
+    }
+
+    fn spans_after(yaml: &str, text: &str, found: &[(&str, &str)], r: (&str, &str)) -> Vec<String> {
+        let skill = Skill::parse(yaml).unwrap();
+        let mut spans: Vec<Span> = found
+            .iter()
+            .map(|(t, k)| Span {
+                text: t.to_string(),
+                kind: k.to_string(),
+            })
+            .collect();
+        let reading = read_as(&skill.id, r.0, r.1);
+        add_read_spans(&skill, &mut spans, text, &Known::default(), &reading);
+        spans
+            .iter()
+            .map(|s| format!("{}={}", s.kind, s.text))
+            .collect()
+    }
+
+    #[test]
+    fn the_reading_fills_only_what_is_missing() {
+        // Found by the rules: left alone.
+        assert_eq!(
+            spans_after(
+                MESSAGE,
+                "tell ved hi to mom",
+                &[("ved", "contact")],
+                ("mom", "")
+            ),
+            ["contact=ved"]
+        );
+        // The words that are the folder are not also the file.
+        assert_eq!(
+            spans_after(
+                MOVE,
+                "move to invoices",
+                &[("invoices", "folder")],
+                ("invoices", "")
+            ),
+            ["folder=invoices"]
+        );
+        assert_eq!(
+            spans_after(
+                MOVE,
+                "shift report.pdf to the desktop",
+                &[("report.pdf", "file_ref")],
+                ("report.pdf", "the desktop")
+            ),
+            ["file_ref=report.pdf", "folder=the desktop"]
+        );
+        // A new file name is not a folder.
+        assert_eq!(
+            spans_after(
+                MOVE,
+                "rename a.pdf to b.pdf",
+                &[("a.pdf", "file_ref")],
+                ("a.pdf", "b.pdf")
+            ),
+            ["file_ref=a.pdf"]
+        );
+        // Where something goes is not the file, even with no folder found.
+        assert!(spans_after(MOVE, "move to invoices", &[], ("invoices", "")).is_empty());
+        // Neither is the topic, or a word of the message.
+        for (text, what) in [
+            ("draft an email about lunch", "lunch"),
+            ("message saying ask finance", "finance"),
+        ] {
+            assert!(
+                spans_after(MESSAGE, text, &[], (what, "")).is_empty(),
+                "{what}"
+            );
+        }
+        // Descriptions are not people.
+        for what in ["the vendor proposal", "new messages", "my teammate"] {
+            let text = format!("draft to {what}");
+            assert!(
+                spans_after(MESSAGE, &text, &[], (what, "")).is_empty(),
+                "{what}"
+            );
+        }
+    }
+
+    #[test]
+    fn a_message_from_the_reading_is_the_end_of_the_request_word_for_word() {
+        let body = |text: &str, details: &str| {
+            read_body(text, &read_as("mail.send", "", details), Some("Priya"))
+        };
+        assert_eq!(
+            body("message priya on whatsapp happy birthday", "happy birthday").as_deref(),
+            Some("Happy birthday.")
+        );
+        // Words after it would be lost, it describes the message, it was never said, or it
+        // is only the recipient.
+        assert_eq!(
+            body("tell priya happy birthday bro", "happy birthday"),
+            None
+        );
+        assert_eq!(body("reply to priya thanking him", "thanking him"), None);
+        assert_eq!(body("rahul ko bolo main aa raha hu", "tomorrow"), None);
+        assert_eq!(body("message dear priya", "dear priya"), None);
+    }
+
+    // --- a model never loses a said time ---------------------------------------------
+
+    const SEVEN: &str = "blorp zibble call mom tomorrow at 7";
+
+    fn without_the_hour() -> BTreeMap<String, String> {
+        BTreeMap::from([
+            ("what".to_string(), "call mom".to_string()),
+            ("when".to_string(), "tomorrow".to_string()),
+        ])
+    }
+
+    #[test]
+    fn a_picked_reminder_that_drops_the_hour_runs_as_worded() {
+        let c = Arc::new(FakeConnector::new("reminders"));
+        let mut flow = flow_with(&[REMIND], vec![("reminders", c.clone())])
+            .with_llm_picks(true)
+            .with_llm_on_decline(true)
+            .with_llm(Box::new(Scripted(vec![crate::llm::Pick::Call {
+                tool: "reminders.remind".into(),
+                args: without_the_hour(),
+            }])));
+        let ev = flow.handle(1, SEVEN, &mut TestUser::default());
+        let args = executed_args(&c);
+        assert_eq!(args.get("text").map(String::as_str), Some(SEVEN), "{ev:?}");
+        assert_eq!(args.get("when"), None);
+    }
+
+    #[test]
+    fn typed_reminder_values_that_drop_the_hour_are_not_used() {
+        let c = Arc::new(FakeConnector::new("reminders"));
+        let mut flow =
+            flow_with(&[REMIND], vec![("reminders", c.clone())]).with_llm(Box::new(Filler(vec![
+                ("what", "call mom"),
+                ("when", "tomorrow"),
+            ])));
+        flow.forced_skill = Some("reminders.remind".into());
+        let ev = flow.handle(1, SEVEN, &mut TestUser::default());
+        let args = executed_args(&c);
+        assert_eq!(args.get("when"), None, "{ev:?}");
+    }
+
+    #[test]
+    fn said_times_are_all_kept() {
+        let keeps = |r: &str, when: &str| {
+            keeps_said_time(r, &BTreeMap::from([("when".to_string(), when.to_string())]))
+        };
+        assert!(keeps("call mom at 7pm", "7 pm"));
+        assert!(keeps("call mom at seven", "7") || keeps("call mom at seven", "seven"));
+        assert!(keeps("call mom tomorrow", "tomorrow"));
+        assert!(!keeps("call mom tomorrow at 7", "tomorrow"));
+        assert!(!keeps("call mom at 7 pm", "7"));
+        assert!(!keeps("saat baje uthana", "baje"));
+        assert!(!keeps("kal shaam 6 baje", "kal 6 baje"));
+    }
 
     #[test]
     fn typed_values_go_straight_to_the_connector() {

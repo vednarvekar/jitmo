@@ -48,6 +48,18 @@ pub enum Pick {
     Nothing,
 }
 
+/// What a model that reads requests on its own took from one request. `what` and `details`
+/// are the model's words and may be invented: the engine uses only what the request itself says.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Reading {
+    /// The skill it named.
+    pub skill: String,
+    /// The thing it acts on.
+    pub what: String,
+    /// Everything else that was said.
+    pub details: String,
+}
+
 pub trait Llm: Send {
     /// Pick a tool (and its arguments when it has them). `recent` is the last request that
     /// worked, for follow-ups.
@@ -70,6 +82,12 @@ pub trait Llm: Send {
     /// `Some(Some(id))`, `Some(None)` for "no skill fits", `None` when this model gives no
     /// second opinion. The engine runs a route without asking only when it agrees.
     fn second_opinion(&mut self, _request: &str) -> Option<Option<String>> {
+        None
+    }
+
+    /// The values behind [`Llm::second_opinion`], to fill what the rules did not find. The same
+    /// reading of the same request: it must not cost a second model call.
+    fn reading(&mut self, _request: &str) -> Option<Reading> {
         None
     }
 

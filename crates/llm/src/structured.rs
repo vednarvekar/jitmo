@@ -3,6 +3,8 @@
 //! on the router's tool. The names and their order are what the model was trained on, so do
 //! not reword them without training it again.
 
+use jitmo_core::llm::Reading;
+
 /// Action name the model writes, and the skill it means.
 pub const ACTIONS: &[(&str, &str)] = &[
     ("open app", "apps.open"),
@@ -83,9 +85,33 @@ pub fn skill_of(reply: &str) -> Option<Option<String>> {
         .map(|(_, skill)| Some(skill.to_string()))
 }
 
+/// The whole reply: the action's skill with `what` and `details`. `None` when the reply is not
+/// usable or names no skill.
+pub fn reading_of(reply: &str) -> Option<Reading> {
+    let skill = skill_of(reply)??;
+    let v: serde_json::Value = serde_json::from_str(reply).ok()?;
+    let text = |k: &str| v[k].as_str().unwrap_or_default().trim().to_string();
+    Some(Reading {
+        skill,
+        what: text("what"),
+        details: text("details"),
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn reads_what_and_details() {
+        let r = reading_of(r#"{"action":"send email","what":" vikram ","details":"hi"}"#).unwrap();
+        assert_eq!(
+            (r.skill.as_str(), r.what.as_str(), r.details.as_str()),
+            ("mail.send", "vikram", "hi")
+        );
+        assert_eq!(reading_of(r#"{"action":"none","what":"x"}"#), None);
+        assert_eq!(reading_of("vikram"), None);
+    }
 
     #[test]
     fn reads_the_action() {

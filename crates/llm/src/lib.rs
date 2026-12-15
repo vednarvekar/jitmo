@@ -7,7 +7,7 @@
 //! skill id or "none"), fill a tool's typed values, or answer from a passage. Prompts live here
 //! so the benchmark tool and the app use the same ones.
 
-use jitmo_core::llm::{Llm, Pick, ToolBrief};
+use jitmo_core::llm::{Llm, Pick, Reading, ToolBrief};
 use serde_json::{json, Value};
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -74,8 +74,11 @@ pub struct LocalLlm {
     grammar: bool,
     compact: bool,
     /// The model is the structured reader (see [`structured`]): it only gives a second
-    /// opinion on the tool, since it was not tuned for picks, values or answers.
+    /// opinion on the tool and reads the values in the request, since it was not tuned for
+    /// picks or answers.
     structured: bool,
+    /// The structured reader's last request and reply, so its values cost no second call.
+    last_read: Option<(String, String)>,
     priority: Priority,
     in_flight: InFlight,
     /// Set when a call ends cancelled; read (and cleared) by [`Llm::take_cancelled`].
@@ -97,6 +100,7 @@ impl LocalLlm {
             grammar,
             compact,
             structured,
+            last_read: None,
             priority: Priority::Interactive,
             in_flight: Arc::new(Mutex::new(HashMap::new())),
             cancelled: Arc::new(AtomicBool::new(false)),
@@ -211,9 +215,15 @@ impl LocalLlm {
             .map_err(|_| "the model did not answer with a number".to_string())
     }
 
-    /// The structured reader's reply to one request.
-    fn read(&self, request: &str) -> Result<String, String> {
-        self.post(json!({
+    /// The structured reader's reply to one request, asked once: the same request again
+    /// gets the same reply without a call.
+    fn read(&mut self, request: &str) -> Result<String, String> {
+        if let Some((asked, reply)) = &self.last_read {
+            if asked == request {
+                return Ok(reply.clone());
+            }
+        }
+        let reply = self.post(json!({
             "messages": [
                 { "role": "system", "content": structured::system() },
                 { "role": "user", "content": request }
@@ -221,7 +231,9 @@ impl LocalLlm {
             "temperature": 0,
             "max_tokens": 96,
             "cache_prompt": true,
-        }))
+        }))?;
+        self.last_read = Some((request.to_string(), reply.clone()));
+        Ok(reply)
     }
 
     /// One chat completion with its own request id, so [`LocalLlm::cancel`] can stop it.
@@ -479,6 +491,13 @@ impl Llm for LocalLlm {
         structured::skill_of(&self.read(request).ok()?)
     }
 
+    fn reading(&mut self, request: &str) -> Option<Reading> {
+        if !self.structured {
+            return None;
+        }
+        structured::reading_of(&self.read(request).ok()?)
+    }
+
     fn answer_from(&mut self, question: &str, passage: &str) -> Option<String> {
         if self.structured {
             return None;
@@ -625,6 +644,24 @@ mod tests {
         assert_eq!(id(2), Some("web.weather"));
         assert_eq!(id(0), None);
         assert_eq!(id(3), None);
+    }
+
+    #[test]
+    fn the_second_opinion_and_the_values_are_one_call() {
+        let (url, server) = one_answer(
+            "200 OK",
+            r#"{"choices":[{"message":{"content":"{\"action\":\"open app\",\"what\":\"spotify\",\"details\":\"\"}"}}]}"#,
+        );
+        let mut cfg = RuntimeConfig::connect(url, "m");
+        cfg.model_file = Some("gemma-structured.gguf".into());
+        let mut llm = LocalLlm::new(cfg);
+        assert_eq!(
+            llm.second_opinion("open spotify"),
+            Some(Some("apps.open".into()))
+        );
+        server.join().unwrap();
+        // The server answered once and is gone: a second call would fail.
+        assert_eq!(llm.reading("open spotify").unwrap().what, "spotify");
     }
 
     #[test]
