@@ -53,7 +53,8 @@ async def part_b():
     print("\nB) end to end over the WebSocket, dry-run mode, in-process Hub, no network: text -> computer.commands received")
     async with client("dry-run") as (ws, s):
         allx = []
-        for p in ["scroll down", "next tab", "zoom in", "go back", "reload", "new tab", "page down", "undo"]:
+        # go back, reload, new tab work only when the frontmost app is a known browser: not testable headless
+        for p in ["scroll down", "scroll up 2", "next tab", "previous tab", "zoom in", "page down", "undo"]:
             xs = []
             for _ in range(40):
                 t0 = time.perf_counter()

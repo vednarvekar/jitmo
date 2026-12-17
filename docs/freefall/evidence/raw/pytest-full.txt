@@ -1,0 +1,239 @@
+........................................................................ [  1%]
+.........s...................................................sss........ [  2%]
+........................................................................ [  4%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [  8%]
+........................................................................ [  9%]
+........................................................................ [ 11%]
+........................................................................ [ 12%]
+................................................................F....... [ 14%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 18%]
+........................................................................ [ 19%]
+..............F......................................................... [ 21%]
+........................................................................ [ 22%]
+........................................................................ [ 24%]
+........................................................................ [ 25%]
+........................................................................ [ 26%]
+........................................................................ [ 28%]
+........................................................................ [ 29%]
+........................................................................ [ 31%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 35%]
+...............................................s.ssssssFFFFFs........... [ 36%]
+........................................................................ [ 38%]
+........................................................................ [ 39%]
+........................................................................ [ 41%]
+........................................................................ [ 42%]
+........................................................................ [ 43%]
+........................................................................ [ 45%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+....ss..............................................................ssss [ 49%]
+sssss................................................................... [ 51%]
+........................................................................ [ 52%]
+........................................................................ [ 53%]
+........................................................................ [ 55%]
+........................................................................ [ 56%]
+........................................................................ [ 58%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 62%]
+........................................................................ [ 63%]
+........................................................................ [ 65%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 69%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+........................................................................ [ 73%]
+........................................................................ [ 75%]
+........................................................................ [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 79%]
+........................................................................ [ 80%]
+........................................................................ [ 82%]
+........................................................................ [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 86%]
+........................................................................ [ 87%]
+...............................................s............s........... [ 89%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 93%]
+........................................................................ [ 95%]
+........................................................................ [ 96%]
+..ss...ssssssssss..........................................sssss........ [ 97%]
+...sssss....................s..................s........................ [ 99%]
+.................................                                        [100%]
+=================================== FAILURES ===================================
+_______________ test_a_folder_that_cannot_be_written_is_reported _______________
+
+tmp_path = PosixPath('/tmp/pt/test_a_folder_that_cannot_be_w0')
+
+    def test_a_folder_that_cannot_be_written_is_reported(tmp_path):
+        locked = tmp_path / "data"
+        locked.mkdir()
+        os.chmod(locked, 0o500)
+        try:
+            text = joined(datadir.report(locked))
+        finally:
+            os.chmod(locked, 0o700)
+>       assert "not writable" in text
+E       AssertionError: assert 'not writable' in '\nData folder: /tmp/pt/test_a_folder_that_cannot_be_w0/data (private, writable; mode 0500)\n  nothing stored yet'
+
+tests/test_doctor_data_folder.py:85: AssertionError
+_________ test_every_deny_pattern_stays_linear_on_adversarial_repeats __________
+
+    def test_every_deny_pattern_stays_linear_on_adversarial_repeats():
+        child = subprocess.Popen(
+            [sys.executable, __file__],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+        )
+        lines: queue.Queue = queue.Queue()
+    
+        def read() -> None:
+            for line in child.stdout:
+                lines.put(line)
+            lines.put(None)  # end of output: the child exited
+    
+        threading.Thread(target=read, daemon=True).start()
+        slow, other, current, ready, finished = [], [], "start", False, False
+        try:
+            while not finished:
+                try:
+                    line = lines.get(timeout=STALL_S if ready else STARTUP_S)
+                except queue.Empty:
+                    wait = f"no answer in {STALL_S:.0f} s (exponential)" if ready else f"not ready in {STARTUP_S:.0f} s"
+                    slow.append(f"{current}: {wait}")
+                    break
+                if line is None:
+                    break
+                line = line.rstrip("\n")
+                if line == "ready":
+                    ready = True
+                elif line.startswith("case "):
+                    current = line[5:]
+                elif line.startswith("slow "):
+                    slow.append(line[5:])
+                elif line == "done":
+                    finished = True
+                else:
+                    other.append(line)
+        finally:
+            child.kill()
+            child.wait()
+        output = "\n".join(other[-30:])
+        assert finished or slow, f"the sweep stopped at {current} (exit {child.returncode}):\n{output}"
+>       assert not slow, "\n".join(slow)
+E       AssertionError: deny '' + ' -': over 10.0 ms at the cap
+E         deny '' + ' 2>': over 10.0 ms at the cap
+E         deny '' + ' &': over 10.0 ms at the cap
+E         deny '' + ')': over 10.0 ms at the cap
+E         deny '' + ' -a b': over 10.0 ms at the cap
+E         deny 'curl x | ' + '<<<': over 10.0 ms at the cap
+E         deny 'curl x | env' + 'wget x|': over 10.0 ms at the cap
+E         deny 'curl x | pwsh' + '\u2013e ': over 10.0 ms at the cap
+E       assert not ["deny '' + ' -': over 10.0 ms at the cap", "deny '' + ' 2>': over 10.0 ms at the cap", "deny '' + ' &': over 10.0 ms ...ms at the cap", "deny '' + ' -a b': over 10.0 ms at the cap", "deny 'curl x | ' + '<<<': over 10.0 ms at the cap", ...]
+
+tests/test_gate_backtracking.py:160: AssertionError
+__________________________ test_missing_release_fails __________________________
+
+tmp_path = PosixPath('/tmp/pt/test_missing_release_fails0')
+
+    def test_missing_release_fails(tmp_path):
+        release = tmp_path / "empty"
+        release.mkdir()
+        dest = tmp_path / "Apps"
+        r = run(tmp_path, release, dest, FREEFALL_OS="Linux", FREEFALL_ARCH="x86_64")
+>       assert r.returncode != 0 and "could not download" in r.stderr
+E       AssertionError: assert (1 != 0 and 'could not download' in 'error: curl not found\n')
+E        +  where 1 = CompletedProcess(args=['sh', '/work/repo/docs/install.sh'], returncode=1, stdout='', stderr='error: curl not found\n').returncode
+E        +  and   'error: curl not found\n' = CompletedProcess(args=['sh', '/work/repo/docs/install.sh'], returncode=1, stdout='', stderr='error: curl not found\n').stderr
+
+tests/test_install_script.py:199: AssertionError
+__________________ test_linux_good_hash_installs_the_appimage __________________
+
+tmp_path = PosixPath('/tmp/pt/test_linux_good_hash_installs_0')
+linux_release = PosixPath('/tmp/pt/test_linux_good_hash_installs_0/release')
+
+    def test_linux_good_hash_installs_the_appimage(tmp_path, linux_release):
+        write_sums(linux_release, {APPIMAGE: sha256(linux_release / APPIMAGE)})
+        dest = tmp_path / "bin"
+        r = run(tmp_path, linux_release, dest, FREEFALL_OS="Linux", FREEFALL_ARCH="x86_64")
+>       assert r.returncode == 0, r.stdout + r.stderr
+E       AssertionError: error: curl not found
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['sh', '/work/repo/docs/install.sh'], returncode=1, stdout='', stderr='error: curl not found\n').returncode
+
+tests/test_install_script.py:207: AssertionError
+_____________________ test_linux_bad_hash_installs_nothing _____________________
+
+tmp_path = PosixPath('/tmp/pt/test_linux_bad_hash_installs_n0')
+linux_release = PosixPath('/tmp/pt/test_linux_bad_hash_installs_n0/release')
+
+    def test_linux_bad_hash_installs_nothing(tmp_path, linux_release):
+        write_sums(linux_release, {APPIMAGE: "f" * 64})
+        dest = tmp_path / "bin"
+        r = run(tmp_path, linux_release, dest, FREEFALL_OS="Linux", FREEFALL_ARCH="x86_64")
+>       assert r.returncode != 0 and "checksum mismatch" in r.stderr
+E       AssertionError: assert (1 != 0 and 'checksum mismatch' in 'error: curl not found\n')
+E        +  where 1 = CompletedProcess(args=['sh', '/work/repo/docs/install.sh'], returncode=1, stdout='', stderr='error: curl not found\n').returncode
+E        +  and   'error: curl not found\n' = CompletedProcess(args=['sh', '/work/repo/docs/install.sh'], returncode=1, stdout='', stderr='error: curl not found\n').stderr
+
+tests/test_install_script.py:218: AssertionError
+_______________________ test_linux_other_arch_is_refused _______________________
+
+tmp_path = PosixPath('/tmp/pt/test_linux_other_arch_is_refus0')
+linux_release = PosixPath('/tmp/pt/test_linux_other_arch_is_refus0/release')
+
+    def test_linux_other_arch_is_refused(tmp_path, linux_release):
+        r = run(tmp_path, linux_release, tmp_path / "bin", FREEFALL_OS="Linux", FREEFALL_ARCH="aarch64")
+>       assert r.returncode != 0 and "x86_64" in r.stderr
+E       AssertionError: assert (1 != 0 and 'x86_64' in 'error: curl not found\n')
+E        +  where 1 = CompletedProcess(args=['sh', '/work/repo/docs/install.sh'], returncode=1, stdout='', stderr='error: curl not found\n').returncode
+E        +  and   'error: curl not found\n' = CompletedProcess(args=['sh', '/work/repo/docs/install.sh'], returncode=1, stdout='', stderr='error: curl not found\n').stderr
+
+tests/test_install_script.py:224: AssertionError
+_______________________ test_windows_prints_the_msi_link _______________________
+
+tmp_path = PosixPath('/tmp/pt/test_windows_prints_the_msi_li0')
+linux_release = PosixPath('/tmp/pt/test_windows_prints_the_msi_li0/release')
+
+    def test_windows_prints_the_msi_link(tmp_path, linux_release):
+        r = run(tmp_path, linux_release, tmp_path / "x", FREEFALL_OS="MINGW64_NT-10.0")
+>       assert r.returncode == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['sh', '/work/repo/docs/install.sh'], returncode=1, stdout='', stderr='error: curl not found\n').returncode
+
+tests/test_install_script.py:229: AssertionError
+============================= slowest 8 durations ==============================
+303.70s call     tests/test_gate_backtracking.py::test_every_deny_pattern_stays_linear_on_adversarial_repeats
+49.55s call     tests/test_gate_parity_fixture.py::test_code_point_sweeps_are_unchanged
+26.27s call     tests/test_lines_parity_fixture.py::test_code_point_sweeps_are_unchanged
+18.44s call     tests/test_gate_parity_fixture.py::test_every_text_gets_the_same_deny_verdicts
+9.55s call     tests/test_bench_speed.py::test_trace_runs_offline_through_the_real_wire[windows]
+9.20s call     tests/test_bench_speed.py::test_trace_runs_offline_through_the_real_wire[fine]
+9.08s call     tests/test_gate_round5.py::test_a_refused_shortcut_in_the_last_turn_does_not_block_the_let_go
+8.50s call     tests/test_gate_never_laxer.py::test_the_deny_check_is_never_laxer_than_mains_reading
+=========================== short test summary info ============================
+FAILED tests/test_doctor_data_folder.py::test_a_folder_that_cannot_be_written_is_reported
+FAILED tests/test_gate_backtracking.py::test_every_deny_pattern_stays_linear_on_adversarial_repeats
+FAILED tests/test_install_script.py::test_missing_release_fails - AssertionEr...
+FAILED tests/test_install_script.py::test_linux_good_hash_installs_the_appimage
+FAILED tests/test_install_script.py::test_linux_bad_hash_installs_nothing - A...
+FAILED tests/test_install_script.py::test_linux_other_arch_is_refused - Asser...
+FAILED tests/test_install_script.py::test_windows_prints_the_msi_link - Asser...
+
+real	14m14.531s
+user	0m0.154s
+sys	0m0.275s
