@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/ev/stargazers_analyze.py", line 22, in <module>
+pages 1 stars 0
+    t0 = rows[0][0]
+         ~~~~^^^
+IndexError: list index out of range

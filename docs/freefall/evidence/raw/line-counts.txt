@@ -1,0 +1,43 @@
+== lines by extension (tracked files)
+   74175 lines  341 files  .py
+   37719 lines  193 files  .swift
+   30061 lines   81 files  .rs
+    4121 lines   16 files  .wav
+    2543 lines    6 files  .txt
+    1933 lines   11 files  .md
+    1519 lines   16 files  .sh
+    1251 lines    9 files  .html
+     756 lines    5 files  .yml
+     452 lines    3 files  .(none)
+     438 lines    2 files  .ps1
+     414 lines   11 files  .toml
+     150 lines    1 files  .css
+     123 lines    3 files  .cmd
+      76 lines    2 files  .plist
+== components
+   29576 lines  107 files  Python brain src/freefall (all)
+    3079 lines    4 files    src/freefall/brain
+    2453 lines    6 files    src/freefall/safety
+    1072 lines    9 files    src/freefall/decide
+    3841 lines   15 files    src/freefall/providers
+    2467 lines    9 files    src/freefall/live
+    2937 lines    4 files    src/freefall/server
+    1682 lines   12 files    src/freefall/act
+     676 lines    7 files    src/freefall/capture
+    1691 lines    8 files    src/freefall/audio
+     904 lines    4 files    src/freefall/point
+     357 lines    2 files    src/freefall/tasks
+     224 lines    1 files    src/freefall/mcp
+   29576 lines  107 files    src/freefall top-level modules
+   41481 lines  221 files  Python tests (tests/)
+   24926 lines  101 files  Swift app Sources (macOS)
+   12507 lines   90 files  Swift app Tests
+    6971 lines   17 files  Rust clients/core
+    1395 lines    3 files  Rust clients/protocol
+    7007 lines   20 files  Rust clients/windows
+    5969 lines   19 files  Rust clients/linux
+    8719 lines   22 files  Rust clients/brain (gate, lines, pycompat)
+     636 lines    6 files  Windows packaging (ps1, wxs, cmd)
+    5721 lines   16 files  scripts/
+     719 lines    4 files  CI workflows
+    2400 lines   13 files  Docs (html/md)

@@ -1,0 +1,41 @@
+src/freefall/audio/local_speech.py:293:                        "GET", f"https://huggingface.co/{model.repo}/resolve/{model.revision}/{remote}"
+src/freefall/brain/prompt.py:134:    'open "https://example.com" or open "mailto:user@example.com" (draft only, never sends; encode spaces as %20)\n'
+src/freefall/cli.py:139:    if vendor in {"jev", "typesafe"} and rest.startswith("openrouter:"):
+src/freefall/cli.py:144:        "jev": "typesafe",
+src/freefall/cli.py:154:        "qwen": "dashscope",
+src/freefall/cli.py:155:        "qwen-omni": "dashscope",
+src/freefall/cli.py:801:        "typesafe",
+src/freefall/config.py:40:    "typesafe": ["TYPESAFE_API_KEY"],
+src/freefall/config.py:41:    "dashscope": ["DASHSCOPE_API_KEY"],
+src/freefall/config.py:503:WRAPPING_VENDORS = {"structured": "structured", "jev": "jev", "typesafe": "jev"}
+src/freefall/decide/jev.py:4:model through OpenRouter's Decisions API (`jev:openrouter:typesafe/jev-1.14`,
+src/freefall/decide/jev.py:51:    def __init__(self, model="jev-latest", *, api_key=None, base_url="https://api.typesafe.ai/v1", openrouter=False):
+src/freefall/decide/jev.py:55:        # OpenRouter serves Jev as "typesafe/jev-x.y" on POST /decisions.
+src/freefall/decide/jev.py:57:        self.name = f"openrouter:{model}" if openrouter else f"typesafe:{model}"
+src/freefall/decide/jev.py:104:        # jev:openrouter:typesafe/jev-1.14 -> OpenRouter Decisions API
+src/freefall/decide/jev.py:113:        api_key=config.api_key("typesafe"),
+src/freefall/decide/jev.py:114:        base_url=config.base_url("typesafe") or "https://api.typesafe.ai/v1",
+src/freefall/decide/__init__.py:13:                                 e.g. jev:openrouter:typesafe/jev-1.14
+src/freefall/decide/__init__.py:41:    "typesafe": "jev",
+src/freefall/live/qwen.py:15:  wss://dashscope-intl.aliyuncs.com/api-ws/v1/realtime (Singapore; use
+src/freefall/live/qwen.py:16:  dashscope.aliyuncs.com for mainland China via `base_urls.dashscope`).
+src/freefall/live/qwen.py:30:DEFAULT_BASE_URL = "https://dashscope-intl.aliyuncs.com/api-ws/v1"
+src/freefall/live/qwen.py:74:        api_key=config.api_key("dashscope"),
+src/freefall/live/qwen.py:75:        base_url=config.base_url("dashscope") or DEFAULT_BASE_URL,
+src/freefall/live/__init__.py:41:    "dashscope": "qwen",
+src/freefall/server/dispatch.py:225:    "typesafe": "Typesafe",
+src/freefall/tlds.py:4:Source: https://data.iana.org/TLD/tlds-alpha-by-domain.txt
+clients/core/src/disclosure.rs:39:        "dashscope" | "qwen" | "qwen-omni" => "Alibaba Cloud",
+clients/core/src/disclosure.rs:42:        "jev" | "typesafe" => "TypeSafe",
+clients/core/src/disclosure.rs:111:    if (vendor == "jev" || vendor == "typesafe") && rest.to_ascii_lowercase().starts_with("openrouter:") {
+clients/core/src/disclosure.rs:290:            recipient("jev:openrouter:typesafe/jev-1.14", &none).as_deref(),
+clients/windows/src/brain.rs:328:        assert!(ensure("ws://example.com:8765/v1/session", exe, START_WAIT).is_err());
+app/Sources/FreefallClient/ClientSession.swift:226:                guard let sample = URL(string: "\(scheme)://example.com"),
+app/Sources/FreefallCore/Disclosure.swift:18:        case "dashscope", "qwen", "qwen-omni": return "Alibaba Cloud"
+app/Sources/FreefallCore/Disclosure.swift:21:        case "jev", "typesafe": return "TypeSafe"  // the Jev safety check
+app/Sources/FreefallCore/Disclosure.swift:85:        if vendor == "jev" || vendor == "typesafe", rest.lowercased().hasPrefix("openrouter:") { return "OpenRouter" }
+app/Sources/FreefallCore/Disclosure.swift:145:        case "jev", "typesafe": return rest.hasPrefix("openrouter:") ? "OpenRouter" : "TypeSafe"
+====
+src/freefall/decide/__init__.py:53:        module = importlib.import_module(f"{__name__}.{mod_name}")
+src/freefall/live/__init__.py:51:    module = importlib.import_module(f"{__name__}.{mod}")
+src/freefall/providers/__init__.py:66:        module = importlib.import_module(f"{__name__}.{mod_name}")

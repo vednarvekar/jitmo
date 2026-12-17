@@ -1,0 +1,81 @@
+== subprocess/Popen
+src/freefall/accounts.py:132:        p = subprocess.Popen(
+src/freefall/accounts.py:134:            stdin=subprocess.DEVNULL,
+src/freefall/accounts.py:135:            stdout=subprocess.PIPE,
+src/freefall/accounts.py:136:            stderr=subprocess.STDOUT,
+src/freefall/accounts.py:145:    except subprocess.TimeoutExpired:
+src/freefall/accounts.py:156:        except subprocess.TimeoutExpired:
+src/freefall/act/focus.py:62:        return subprocess.run([LSAPPINFO, *args], capture_output=True, text=True, timeout=2, check=False).stdout.strip()
+src/freefall/act/focus.py:110:            done = subprocess.run([OPEN, "-b", bundle], capture_output=True, text=True, timeout=5, check=False)
+src/freefall/bench_live.py:98:    subprocess.run(["say", "-o", str(aiff), text], check=True)
+src/freefall/bench_live.py:99:    subprocess.run(["afconvert", "-f", "WAVE", "-d", f"LEI16@{WIRE_RATE}", "-c", "1", str(aiff), str(out)], check=True)
+src/freefall/bench_live.py:168:        p = await asyncio.create_subprocess_exec(
+src/freefall/bench_live.py:175:            stdout=asyncio.subprocess.PIPE,
+src/freefall/bench_live.py:176:            stderr=asyncio.subprocess.DEVNULL,
+src/freefall/bench_live.py:190:            p = await asyncio.create_subprocess_exec(
+src/freefall/bench_live.py:192:                stdout=asyncio.subprocess.PIPE,
+src/freefall/bench_live.py:193:                stderr=asyncio.subprocess.DEVNULL,
+src/freefall/bench_live.py:204:        p = await asyncio.create_subprocess_exec(
+src/freefall/bench_live.py:214:            stdout=asyncio.subprocess.DEVNULL,
+src/freefall/bench_live.py:215:            stderr=asyncio.subprocess.DEVNULL,
+src/freefall/bench_live.py:237:        subprocess.run(["pkill", "-x", "FixtureApp"], check=False)
+src/freefall/bench_live.py:239:        subprocess.run(["open", "-g", "-n", str(self.fixture)], check=True)
+src/freefall/bench_live.py:273:            proc = await asyncio.create_subprocess_exec(
+src/freefall/bench_live.py:276:                stderr=subprocess.STDOUT,
+src/freefall/bench_live.py:696:        subprocess.run(["pkill", "-x", "FixtureApp"], check=False)
+src/freefall/cli.py:417:        return subprocess.run(argv, capture_output=True, text=True, timeout=5)
+src/freefall/cli.py:418:    except (OSError, subprocess.SubprocessError):
+src/freefall/providers/chatgpt.py:314:def _run(argv: list[str], timeout: float = 15) -> subprocess.CompletedProcess | None:
+src/freefall/providers/chatgpt.py:318:        return subprocess.run(
+src/freefall/providers/chatgpt.py:323:            stdin=subprocess.DEVNULL,
+src/freefall/providers/chatgpt.py:327:    except (OSError, subprocess.SubprocessError):
+src/freefall/providers/chatgpt.py:480:        self.proc: asyncio.subprocess.Process | None = None
+src/freefall/providers/chatgpt.py:486:            self.proc = await asyncio.create_subprocess_exec(
+src/freefall/providers/chatgpt.py:490:                stdin=asyncio.subprocess.PIPE,
+src/freefall/providers/chatgpt.py:491:                stdout=asyncio.subprocess.PIPE,
+src/freefall/providers/chatgpt.py:492:                stderr=asyncio.subprocess.PIPE,
+== clipboard
+src/freefall/brain/prompt.py:37:- Use ctrl+c and ctrl+v for the clipboard. press del removes the next character, press backspace the previous one.
+src/freefall/brain/prompt.py:43:- Use ctrl+c and ctrl+v for the clipboard. press del removes the next character, press backspace the previous one.
+src/freefall/brain/prompt.py:136:    "copy X Y W H              (copy that part of the screenshot to the clipboard as a picture; paste it with press cmd+v)\n"
+src/freefall/commands.py:14:    copy X Y W H        (copy that part of the screenshot to the clipboard as
+src/freefall/commands.py:16:                         puts the picture on the clipboard)
+src/freefall/safety/gate.py:1428:# Navigation / clipboard / view combos that cannot send, delete or buy anything.
+src/freefall/server/dispatch.py:38:CLIPBOARD_NOTICE = "I copied a picture to your clipboard. It replaced what you had copied before."
+src/freefall/server/dispatch.py:267:        self.clipboard_said = False
+src/freefall/server/dispatch.py:345:        if cmd.verb == "copy" and s.mode != "dry-run" and not self.clipboard_said:
+src/freefall/server/dispatch.py:347:            self.clipboard_said = True
+src/freefall/server/dispatch.py:348:            await s.emit("say", text=CLIPBOARD_NOTICE)
+clients/core/src/plan.rs:57:    /// Text typed as Unicode (no clipboard, no layout dependence).
+clients/windows/src/keys.rs:614:                // UTF-16 units straight to the window: the clipboard and the
+== browser data / cred paths
+src/freefall/accounts.py:11:- Freefall never reads, copies or opens another tool's credential files or
+src/freefall/brain/prompt.py:339:                "and sends, deletes, payments and credentials still need the user's confirmation):"
+src/freefall/catalog.py:146:    # trust_env=False: no ~/.netrc credentials and no proxy auth from the environment.
+src/freefall/cli.py:720:    CLI's own output, and Codex's credential files are never opened."""
+src/freefall/cli.py:750:    once, each with a deadline; categories only, no credential file opened."""
+src/freefall/cli.py:1494:        "--no-confirm", action="store_true", help="never ask before sending, deleting, paying or entering credentials"
+src/freefall/config.py:157:    Keys and frames go to this URL. Credentials in the URL end up in logs, and
+src/freefall/config.py:159:    The error never echoes the URL, which may hold a credential.
+src/freefall/config.py:168:        raise ValueError(f"base URL for {vendor!r} must not contain credentials")
+src/freefall/config.py:223:    # credentials). False: ask only before quit and close shortcuts; deny
+src/freefall/decide/base.py:124:            "password or other credentials. Everything else is low, even when it changes "
+src/freefall/decide/local.py:18:# typed), deleting, paying, credentials (signing in sends them), leaving a
+src/freefall/decide/local.py:31:    r"wires?|passwords?|passcodes?|passphrases?|credentials?|(?:api|secret|private)\s+keys?|"
+src/freefall/draw.py:118:# Text that asks the user for a credential: Freefall never asks on screen
+src/freefall/providers/chatgpt.py:15:- It never reads, copies or forwards the user's Codex credentials. It only
+src/freefall/providers/_http.py:74:    """Error message only, with credentials scrubbed. Drops account ids and
+src/freefall/redact.py:1:"""Scrub credentials from text before it is shown or logged.
+src/freefall/redact.py:36:def _scrub_url_credentials(match: re.Match[str]) -> str:
+src/freefall/redact.py:74:            r"|x-amz-signature|x-amz-security-token|x-amz-credential|x-goog-signature|x-goog-credential)=)"
+src/freefall/redact.py:157:    `extra` values, URL credentials and token shapes scrubbed."""
+src/freefall/redact.py:171:        text = _TOKEN.sub(_scrub_url_credentials, text)
+src/freefall/server/dispatch.py:133:            # drive mode, sends, deletes, purchases, payments and credentials
+src/freefall/server/session.py:1484:                # redact() scrubs URL credentials and the proxy passwords in use.
+src/freefall/tasks/routines.py:36:    # Unknown focus, a dialog, or a credential-like alias rules out recording
+src/freefall/update.py:7:`Accept` and `User-Agent: Freefall-update-check`. No cookies, no auth, no
+src/freefall/update.py:171:            # Exactly two headers of our own: no cookies, no auth, no body.
+clients/core/src/disclosure.rs:79:/// The host of `url`, without scheme, credentials, port or IPv6 brackets.
+clients/core/src/transport.rs:47:        return Err("no credentials in the brain URL".into());
+clients/core/src/transport.rs:327:        let with_credentials = format!("ws://user{}127.0.0.1:8765/v1/session", '@');
+clients/core/src/transport.rs:328:        assert!(loopback_addr(&with_credentials).is_err());
