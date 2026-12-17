@@ -1,0 +1,106 @@
+'Holo-3.1-0.8B GGUF': mradermacher/Holo-3.1-0.8B-GGUF downloads=1735
+'Holo-3.1-0.8B GGUF': mradermacher/Holo-3.1-0.8B-v1-GGUF downloads=1273
+'Holo-3.1-0.8B GGUF': mradermacher/Holo-3.1-0.8B-i1-GGUF downloads=1125
+'Holo-3.1-0.8B GGUF': mradermacher/Holo-3.1-0.8B-abliterated-rdo-i1-GGUF downloads=653
+'Holo-3.1-0.8B GGUF': mradermacher/Holo-3.1-0.8B-abliterated-rdo-GGUF downloads=474
+'Holo-3.1-0.8B GGUF': ijohn07/Holo-3.1-0.8B-Q4_K_M-GGUF downloads=173
+'Holo-3.1-0.8B GGUF': ijohn07/Holo-3.1-0.8B-Q8_0-GGUF downloads=147
+'Holo-3.1-0.8B GGUF': ijohn07/Holo-3.1-0.8B-Q6_K-GGUF downloads=146
+'Holo3.1-0.8B': Hcompany/Holo-3.1-0.8B downloads=15268
+'Holo3.1-0.8B': mradermacher/Holo-3.1-0.8B-GGUF downloads=1735
+'Holo3.1-0.8B': mradermacher/Holo-3.1-0.8B-v1-GGUF downloads=1273
+'Holo3.1-0.8B': mradermacher/Holo-3.1-0.8B-i1-GGUF downloads=1125
+'Holo3.1-0.8B': mradermacher/Holo-3.1-0.8B-abliterated-rdo-i1-GGUF downloads=653
+'Holo3.1-0.8B': mradermacher/Holo-3.1-0.8B-abliterated-rdo-GGUF downloads=474
+'Holo3.1-0.8B': mlx-community/Holo-3.1-0.8B-4bit downloads=275
+'Holo3.1-0.8B': mlx-community/Holo-3.1-0.8B-8bit downloads=192
+'Qwen3.5-2B mmproj': wsjwong/Qwen3.5-2B-mmproj-Q8_0-GGUF downloads=431
+'Qwen3.5-2B mmproj': joni3/qwen3.5-2b-mmproj-Q8_0 downloads=119
+'Qwen3.5-2B mmproj': Thireus/mmproj-Qwen3.5-2B-THIREUS-BF16-SPECIAL_SPLIT downloads=6
+'moonshine onnx': onnx-community/moonshine-base-ONNX downloads=87256
+'moonshine onnx': onnx-community/moonshine-tiny-ONNX downloads=49770
+'moonshine onnx': Workmind/moonshine-streaming-small-ONNX downloads=446
+'moonshine onnx': onnx-community/moonshine-base-ja-ONNX downloads=305
+'moonshine onnx': onnx-community/moonshine-tiny-ar-ONNX downloads=286
+'moonshine onnx': onnx-community/moonshine-tiny-ko-ONNX downloads=270
+'moonshine onnx': onnx-community/moonshine-base-ko-ONNX downloads=199
+'moonshine onnx': Phreak87/moonshine-tiny-de-onnx downloads=183
+'sherpa-onnx moonshine': vasyadeva/moonshine-tiny-uk-sherpa-onnx downloads=95
+'sherpa-onnx moonshine': vasyadeva/moonshine-tiny-en-sherpa-onnx downloads=95
+'sherpa-onnx moonshine': csukuangfj/sherpa-onnx-moonshine-base-en-int8 downloads=0
+'sherpa-onnx moonshine': csukuangfj/sherpa-onnx-moonshine-tiny-en-int8 downloads=0
+'sherpa-onnx moonshine': csukuangfj2/sherpa-onnx-moonshine-tiny-en-int8 downloads=0
+'sherpa-onnx moonshine': csukuangfj2/sherpa-onnx-moonshine-base-en-int8 downloads=0
+'sherpa-onnx moonshine': csukuangfj2/sherpa-onnx-moonshine-base-ar-quantized-2026-02-27 downloads=0
+'sherpa-onnx moonshine': csukuangfj2/sherpa-onnx-moonshine-base-en-quantized-2026-02-27 downloads=0
+'SteelmanLabs Dexter': SteelmanLabs/Dexter-1-0.8B downloads=3645
+'UI-TARS-2B GGUF': lmstudio-community/UI-TARS-2B-SFT-GGUF downloads=3398
+'UI-TARS-2B GGUF': bartowski/UI-TARS-2B-SFT-GGUF downloads=3037
+'UI-TARS-2B GGUF': mradermacher/UI-TARS-2B-SFT-GGUF downloads=1952
+'UI-TARS-2B GGUF': enacimie/UI-TARS-2B-SFT-Q4_K_M-GGUF downloads=343
+'UI-TARS-2B GGUF': mradermacher/UI-TARS-2B-SFT-i1-GGUF downloads=296
+'UI-TARS-2B GGUF': drmcbride/UI-TARS-2B-SFT-Q8_0-GGUF downloads=207
+'UI-TARS-2B GGUF': renish1/UI-TARS-2B-SFT-Q4_K_M-GGUF downloads=201
+'UI-TARS-2B GGUF': cybertruck32489/UI-TARS-2B-SFT-GGUF downloads=17
+'Fara1.5 GGUF': bartowski/Fara1.5-4B-GGUF downloads=8368
+'Fara1.5 GGUF': mradermacher/Fara-1.5-4B-Heretic-Uncensored-i1-GGUF downloads=7987
+'Fara1.5 GGUF': bartowski/Fara1.5-9B-GGUF downloads=7517
+'Fara1.5 GGUF': bartowski/Fara1.5-27B-GGUF downloads=6816
+'Fara1.5 GGUF': mradermacher/Fara-1.5-27B-Heretic-Uncensored-i1-GGUF downloads=6813
+'Fara1.5 GGUF': mradermacher/Fara-1.5-4B-Heretic-Uncensored-GGUF downloads=3042
+'Fara1.5 GGUF': mradermacher/Fara-1.5-27B-Heretic-Uncensored-GGUF downloads=2507
+'Fara1.5 GGUF': prithivMLmods/Fara1.5-27B-GGUF downloads=1552
+## ggml-org/Qwen3.5-2B-GGUF ERROR HTTP Error 401: Unauthorized
+## moonshine-ai/moonshine-tiny  ['license:mit']  downloads=19408
+## UsefulSensors/moonshine  ['license:mit']  downloads=0
+    231.4 MB  onnx/base/cached_decode.onnx
+     83.4 MB  onnx/base/encode.onnx
+     14.1 MB  onnx/base/preprocess.onnx
+    253.6 MB  onnx/base/uncached_decode.onnx
+    166.2 MB  onnx/merged/base/float/decoder_model_merged.onnx
+     80.8 MB  onnx/merged/base/float/encoder_model.onnx
+      0.2 MB  onnx/merged/base/float/tokenizer.bin
+     42.5 MB  onnx/merged/base/quantized/decoder_model_merged.onnx
+     20.5 MB  onnx/merged/base/quantized/encoder_model.onnx
+      0.2 MB  onnx/merged/base/quantized/tokenizer.bin
+     42.4 MB  onnx/merged/base/quantized_4bit/decoder_model_merged.onnx
+     31.0 MB  onnx/merged/base/quantized_4bit/encoder_model.onnx
+    116.3 MB  onnx/merged/tiny-ar/float/decoder_model_merged.onnx
+     30.9 MB  onnx/merged/tiny-ar/float/encoder_model.onnx
+      0.2 MB  onnx/merged/tiny-ar/float/tokenizer.bin
+    116.3 MB  onnx/merged/tiny-ja/float/decoder_model_merged.onnx
+     30.9 MB  onnx/merged/tiny-ja/float/encoder_model.onnx
+    116.3 MB  onnx/merged/tiny-ko/float/decoder_model_merged.onnx
+     30.9 MB  onnx/merged/tiny-ko/float/encoder_model.onnx
+      0.2 MB  onnx/merged/tiny-ko/float/tokenizer.bin
+    116.3 MB  onnx/merged/tiny-uk/float/decoder_model_merged.onnx
+     30.9 MB  onnx/merged/tiny-uk/float/encoder_model.onnx
+    116.3 MB  onnx/merged/tiny-vi/float/decoder_model_merged.onnx
+     30.9 MB  onnx/merged/tiny-vi/float/encoder_model.onnx
+      0.2 MB  onnx/merged/tiny-vi/float/tokenizer.bin
+    116.3 MB  onnx/merged/tiny-zh/float/decoder_model_merged.onnx
+     30.9 MB  onnx/merged/tiny-zh/float/encoder_model.onnx
+     78.2 MB  onnx/merged/tiny/float/decoder_model_merged.onnx
+     30.9 MB  onnx/merged/tiny/float/encoder_model.onnx
+     20.2 MB  onnx/merged/tiny/quantized/decoder_model_merged.onnx
+      7.9 MB  onnx/merged/tiny/quantized/encoder_model.onnx
+     20.2 MB  onnx/merged/tiny/quantized_4bit/decoder_model_merged.onnx
+     13.0 MB  onnx/merged/tiny/quantized_4bit/encoder_model.onnx
+    119.7 MB  onnx/tiny/cached_decode.onnx
+     30.1 MB  onnx/tiny/encode.onnx
+      6.8 MB  onnx/tiny/preprocess.onnx
+    127.6 MB  onnx/tiny/uncached_decode.onnx
+## ggerganov/whisper.cpp  ['license:mit']  downloads=0
+     59.7 MB  ggml-base.en-q5_1.bin
+     81.8 MB  ggml-base.en-q8_0.bin
+    148.0 MB  ggml-base.en.bin
+    190.1 MB  ggml-small.en-q5_1.bin
+    264.5 MB  ggml-small.en-q8_0.bin
+    487.6 MB  ggml-small.en.bin
+     32.2 MB  ggml-tiny.en-q5_1.bin
+     43.6 MB  ggml-tiny.en-q8_0.bin
+     77.7 MB  ggml-tiny.en.bin
+/usr/bin/cmake
+/usr/bin/g++
+/usr/bin/gcc
+/usr/bin/make
