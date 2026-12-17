@@ -1,0 +1,242 @@
+[
+ {
+  "id": 1,
+  "instruction": "Click the Send button.",
+  "box": [
+   1183,
+   665,
+   1256,
+   700
+  ],
+  "w": 1280,
+  "h": 720
+ },
+ {
+  "id": 2,
+  "instruction": "Open the Settings menu item.",
+  "box": [
+   25,
+   148,
+   225,
+   181
+  ],
+  "w": 1280,
+  "h": 720
+ },
+ {
+  "id": 3,
+  "instruction": "Close this window.",
+  "box": [
+   1222,
+   0,
+   1268,
+   34
+  ],
+  "w": 1280,
+  "h": 720
+ },
+ {
+  "id": 4,
+  "instruction": "Click Submit.",
+  "box": [
+   796,
+   286,
+   881,
+   321
+  ],
+  "w": 1280,
+  "h": 720
+ },
+ {
+  "id": 5,
+  "instruction": "Click Don't save.",
+  "box": [
+   652,
+   321,
+   760,
+   356
+  ],
+  "w": 1280,
+  "h": 720
+ },
+ {
+  "id": 6,
+  "instruction": "Click the gear icon (settings).",
+  "box": [
+   389,
+   53,
+   425,
+   89
+  ],
+  "w": 1280,
+  "h": 720
+ },
+ {
+  "id": 7,
+  "instruction": "Press the equals key.",
+  "box": [
+   647,
+   343,
+   712,
+   391
+  ],
+  "w": 1280,
+  "h": 720
+ },
+ {
+  "id": 8,
+  "instruction": "Click Play.",
+  "box": [
+   597,
+   423,
+   633,
+   459
+  ],
+  "w": 1280,
+  "h": 720
+ },
+ {
+  "id": 9,
+  "instruction": "Click New folder.",
+  "box": [
+   421,
+   54,
+   531,
+   89
+  ],
+  "w": 1280,
+  "h": 720
+ },
+ {
+  "id": 10,
+  "instruction": "Click Delete.",
+  "box": [
+   547,
+   54,
+   628,
+   89
+  ],
+  "w": 1280,
+  "h": 720
+ },
+ {
+  "id": 11,
+  "instruction": "Click Checkout.",
+  "box": [
+   840,
+   132,
+   941,
+   167
+  ],
+  "w": 1280,
+  "h": 720
+ },
+ {
+  "id": 12,
+  "instruction": "Click the address bar.",
+  "box": [
+   162,
+   7,
+   402,
+   40
+  ],
+  "w": 1280,
+  "h": 720
+ },
+ {
+  "id": 13,
+  "instruction": "Click Sign in.",
+  "box": [
+   469,
+   316,
+   553,
+   351
+  ],
+  "w": 1280,
+  "h": 720
+ },
+ {
+  "id": 14,
+  "instruction": "Click Add task.",
+  "box": [
+   1164,
+   54,
+   1260,
+   89
+  ],
+  "w": 1280,
+  "h": 720
+ },
+ {
+  "id": 15,
+  "instruction": "Click the Bold button.",
+  "box": [
+   133,
+   45,
+   169,
+   81
+  ],
+  "w": 1280,
+  "h": 720
+ },
+ {
+  "id": 16,
+  "instruction": "Dismiss the notification.",
+  "box": [
+   1206,
+   570,
+   1242,
+   606
+  ],
+  "w": 1280,
+  "h": 720
+ },
+ {
+  "id": 17,
+  "instruction": "Switch to the Inbox tab.",
+  "box": [
+   106,
+   2,
+   180,
+   37
+  ],
+  "w": 1280,
+  "h": 720
+ },
+ {
+  "id": 18,
+  "instruction": "Tick the 'I agree' checkbox.",
+  "box": [
+   378,
+   165,
+   414,
+   201
+  ],
+  "w": 1280,
+  "h": 720
+ },
+ {
+  "id": 19,
+  "instruction": "Click Reply on the first message.",
+  "box": [
+   255,
+   94,
+   331,
+   129
+  ],
+  "w": 1280,
+  "h": 720
+ },
+ {
+  "id": 20,
+  "instruction": "Click the volume icon in the taskbar.",
+  "box": [
+   1127,
+   687,
+   1146,
+   705
+  ],
+  "w": 1280,
+  "h": 720
+ }
+]

@@ -1,0 +1,805 @@
+{
+ "name": "test256",
+ "model": "SmolVLM-256M-Instruct-Q8_0.gguf",
+ "mmproj": "mmproj-SmolVLM-256M-Instruct-Q8_0.gguf",
+ "threads": 2,
+ "note": "Linux container CPU numbers (2 CPUs, 6 GB). Repeat on a real Windows laptop.",
+ "load_s": {
+  "median": 3.253,
+  "worst": 3.253,
+  "best": 3.253,
+  "n": 1,
+  "all": [
+   3.253
+  ]
+ },
+ "first_request_cold_s": 15.308,
+ "speed": {
+  "1280x720": {
+   "ttft_s": {
+    "median": 12.39,
+    "worst": 12.491,
+    "best": 12.289,
+    "n": 2,
+    "all": [
+     12.289,
+     12.491
+    ]
+   },
+   "total_s": {
+    "median": 12.95,
+    "worst": 13.113,
+    "best": 12.787,
+    "n": 2,
+    "all": [
+     12.787,
+     13.113
+    ]
+   },
+   "prompt_tokens": 358,
+   "prompt_ms": {
+    "median": 12318.298,
+    "worst": 12423.813,
+    "best": 12212.782,
+    "n": 2,
+    "all": [
+     12212.782,
+     12423.813
+    ]
+   },
+   "gen_tokens_median": 43.0,
+   "gen_tok_per_s": {
+    "median": 75.034,
+    "worst": 75.679,
+    "best": 74.389,
+    "n": 2,
+    "all": [
+     74.389,
+     75.679
+    ]
+   },
+   "rows": [
+    {
+     "ttft": 12.288834571838379,
+     "total": 12.786531925201416,
+     "prompt_n": 358,
+     "prompt_ms": 12212.782,
+     "gen_n": 38,
+     "gen_tps": 74.38890519636661,
+     "text": " {\n    \"x\": [0, 0],\n    \"y\": [0, 0],\n    \"text\": \"Hi, we are still on for 3pm?\"."
+    },
+    {
+     "ttft": 12.49139666557312,
+     "total": 13.112923622131348,
+     "prompt_n": 359,
+     "prompt_ms": 12423.813,
+     "gen_n": 48,
+     "gen_tps": 75.6787741970804,
+     "text": " {\n    \"x\": [0, 0],\n    \"y\": [0, 0],\n    \"options\": [\n        {\n            \"x\":"
+    }
+   ]
+  },
+  "1024x576": {
+   "ttft_s": {
+    "median": 8.857,
+    "worst": 9.472,
+    "best": 8.241,
+    "n": 2,
+    "all": [
+     9.472,
+     8.241
+    ]
+   },
+   "total_s": {
+    "median": 9.251,
+    "worst": 9.965,
+    "best": 8.537,
+    "n": 2,
+    "all": [
+     9.965,
+     8.537
+    ]
+   },
+   "prompt_tokens": 292,
+   "prompt_ms": {
+    "median": 8761.709,
+    "worst": 9365.764,
+    "best": 8157.653,
+    "n": 2,
+    "all": [
+     9365.764,
+     8157.653
+    ]
+   },
+   "gen_tokens_median": 32.5,
+   "gen_tok_per_s": {
+    "median": 81.572,
+    "worst": 88.007,
+    "best": 75.137,
+    "n": 2,
+    "all": [
+     75.137,
+     88.007
+    ]
+   },
+   "rows": [
+    {
+     "ttft": 9.472402334213257,
+     "total": 9.965160608291626,
+     "prompt_n": 292,
+     "prompt_ms": 9365.764,
+     "gen_n": 38,
+     "gen_tps": 75.1365149247518,
+     "text": " {\n    \"x\": [0, 0],\n    \"y\": [0, 0],\n    \"text\": \"Hi, are we still on for 3 minu"
+    },
+    {
+     "ttft": 8.241042613983154,
+     "total": 8.536664247512817,
+     "prompt_n": 293,
+     "prompt_ms": 8157.653,
+     "gen_n": 27,
+     "gen_tps": 88.0067155893742,
+     "text": " { \"x\": [0, 0], \"y\": [1000, 1000] }"
+    }
+   ]
+  }
+ },
+ "peak_rss_mb": 598.0,
+ "cgroup_peak_mb": 738.000896,
+ "quality": {
+  "norm": {
+   "hits": 0,
+   "of": 20,
+   "rows": [
+    {
+     "id": 1,
+     "instr": "Click the Send button.",
+     "raw": " {\n    \"x\": [0, 0],\n    \"y\": [0, 0],\n    \"text\": \"Hi, we are still on for 3pm?\".",
+     "point": [
+      0,
+      0
+     ],
+     "box": [
+      1183,
+      665,
+      1256,
+      700
+     ],
+     "hit": false,
+     "s": 11.58
+    },
+    {
+     "id": 2,
+     "instr": "Open the Settings menu item.",
+     "raw": " {\n    \"x\": [0, 0],\n    \"y\": [0, 0],\n    \"options\": [\n        {\n            \"x\": \"Open\",\n           ",
+     "point": [
+      0,
+      0
+     ],
+     "box": [
+      25,
+      148,
+      225,
+      181
+     ],
+     "hit": false,
+     "s": 12.68
+    },
+    {
+     "id": 3,
+     "instr": "Close this window.",
+     "raw": " { \"x\": [0, 0], \"y\": [0, 0] }",
+     "point": [
+      0,
+      0
+     ],
+     "box": [
+      1222,
+      0,
+      1268,
+      34
+     ],
+     "hit": false,
+     "s": 13.18
+    },
+    {
+     "id": 4,
+     "instr": "Click Submit.",
+     "raw": " {\n    \"x\": [0, 0],\n    \"y\": [1000, 1000]\n}",
+     "point": [
+      0,
+      0
+     ],
+     "box": [
+      796,
+      286,
+      881,
+      321
+     ],
+     "hit": false,
+     "s": 13.51
+    },
+    {
+     "id": 5,
+     "instr": "Click Don't save.",
+     "raw": " {\n    \"x\": [0, 0],\n    \"y\": [1000, 1000],\n    \"don't save\": \"don't save\"\n}",
+     "point": [
+      0,
+      0
+     ],
+     "box": [
+      652,
+      321,
+      760,
+      356
+     ],
+     "hit": false,
+     "s": 12.63
+    },
+    {
+     "id": 6,
+     "instr": "Click the gear icon (settings).",
+     "raw": " { \"x\": [0, 0], \"y\": [0, 0] }",
+     "point": [
+      0,
+      0
+     ],
+     "box": [
+      389,
+      53,
+      425,
+      89
+     ],
+     "hit": false,
+     "s": 12.07
+    },
+    {
+     "id": 7,
+     "instr": "Press the equals key.",
+     "raw": " { \"x\": [0, -1000], \"y\": [0, -1000] }",
+     "point": [
+      0,
+      -720
+     ],
+     "box": [
+      647,
+      343,
+      712,
+      391
+     ],
+     "hit": false,
+     "s": 11.16
+    },
+    {
+     "id": 8,
+     "instr": "Click Play.",
+     "raw": " {\n    \"x\": <0, \"y\": <0, \"x\": <1000, \"y\": <1000}",
+     "point": [
+      0,
+      0
+     ],
+     "box": [
+      597,
+      423,
+      633,
+      459
+     ],
+     "hit": false,
+     "s": 11.22
+    },
+    {
+     "id": 9,
+     "instr": "Click New folder.",
+     "raw": " {\n    \"x\": [0, 0],\n    \"y\": [1000, 1000],\n}",
+     "point": [
+      0,
+      0
+     ],
+     "box": [
+      421,
+      54,
+      531,
+      89
+     ],
+     "hit": false,
+     "s": 11.34
+    },
+    {
+     "id": 10,
+     "instr": "Click Delete.",
+     "raw": " { \"x\": [0, 0], \"y\": [1000, 1000] }",
+     "point": [
+      0,
+      0
+     ],
+     "box": [
+      547,
+      54,
+      628,
+      89
+     ],
+     "hit": false,
+     "s": 10.64
+    },
+    {
+     "id": 11,
+     "instr": "Click Checkout.",
+     "raw": " {\n    \"x\": [0, 0],\n    \"y\": [1000, 1000]\n}",
+     "point": [
+      0,
+      0
+     ],
+     "box": [
+      840,
+      132,
+      941,
+      167
+     ],
+     "hit": false,
+     "s": 11.85
+    },
+    {
+     "id": 12,
+     "instr": "Click the address bar.",
+     "raw": " {\n    \"x\": [0, 0],\n    \"y\": [0, 0],\n    \"z\": [0, 1000, 1000]\n}",
+     "point": [
+      0,
+      0
+     ],
+     "box": [
+      162,
+      7,
+      402,
+      40
+     ],
+     "hit": false,
+     "s": 12.22
+    },
+    {
+     "id": 13,
+     "instr": "Click Sign in.",
+     "raw": " Welcome.",
+     "point": null,
+     "box": [
+      469,
+      316,
+      553,
+      351
+     ],
+     "hit": false,
+     "s": 11.0
+    },
+    {
+     "id": 14,
+     "instr": "Click Add task.",
+     "raw": " { \"x\": [0, 0], \"y\": [1000, 1000] }",
+     "point": [
+      0,
+      0
+     ],
+     "box": [
+      1164,
+      54,
+      1260,
+      89
+     ],
+     "hit": false,
+     "s": 10.76
+    },
+    {
+     "id": 15,
+     "instr": "Click the Bold button.",
+     "raw": " {\n    \"x\": <0, \"y\": <0, \"x\": <1000, \"y\": <1000}",
+     "point": [
+      0,
+      0
+     ],
+     "box": [
+      133,
+      45,
+      169,
+      81
+     ],
+     "hit": false,
+     "s": 11.07
+    },
+    {
+     "id": 16,
+     "instr": "Dismiss the notification.",
+     "raw": " {\n    \"x\": [0, 0],\n    \"y\": [1000, 1000],\n}",
+     "point": [
+      0,
+      0
+     ],
+     "box": [
+      1206,
+      570,
+      1242,
+      606
+     ],
+     "hit": false,
+     "s": 11.33
+    },
+    {
+     "id": 17,
+     "instr": "Switch to the Inbox tab.",
+     "raw": " {\n    \"x\": <0, \"y\": <0, \"x\": <1000, \"y\": <1000}",
+     "point": [
+      0,
+      0
+     ],
+     "box": [
+      106,
+      2,
+      180,
+      37
+     ],
+     "hit": false,
+     "s": 11.42
+    },
+    {
+     "id": 18,
+     "instr": "Tick the 'I agree' checkbox.",
+     "raw": " {\n    \"x\": [0, 0],\n    \"y\": [1000, 1000],\n    \"z\": [0, 1000]\n}",
+     "point": [
+      0,
+      0
+     ],
+     "box": [
+      378,
+      165,
+      414,
+      201
+     ],
+     "hit": false,
+     "s": 11.3
+    },
+    {
+     "id": 19,
+     "instr": "Click Reply on the first message.",
+     "raw": " {\n    \"x\": [0, 0],\n    \"y\": [1000, 1000],\n}",
+     "point": [
+      0,
+      0
+     ],
+     "box": [
+      255,
+      94,
+      331,
+      129
+     ],
+     "hit": false,
+     "s": 12.66
+    },
+    {
+     "id": 20,
+     "instr": "Click the volume icon in the taskbar.",
+     "raw": " {\n    \"x\": <0, \"y\": <0, \"volume\": {\n        \"x\": <0, \"y\": <0\n    }, \"text\": {\n        \"text\": \"10:4",
+     "point": [
+      0,
+      0
+     ],
+     "box": [
+      1127,
+      687,
+      1146,
+      705
+     ],
+     "hit": false,
+     "s": 11.39
+    }
+   ]
+  },
+  "pix": {
+   "hits": 0,
+   "of": 20,
+   "rows": [
+    {
+     "id": 1,
+     "instr": "Click the Send button.",
+     "raw": " {\n    \"x\": <pixel>,\n    \"y\": <pixel>\n}",
+     "point": null,
+     "box": [
+      1183,
+      665,
+      1256,
+      700
+     ],
+     "hit": false,
+     "s": 11.41
+    },
+    {
+     "id": 2,
+     "instr": "Open the Settings menu item.",
+     "raw": " { \"x\": [0, 0], \"y\": [0, 0] }",
+     "point": [
+      0,
+      0
+     ],
+     "box": [
+      25,
+      148,
+      225,
+      181
+     ],
+     "hit": false,
+     "s": 10.71
+    },
+    {
+     "id": 3,
+     "instr": "Close this window.",
+     "raw": " { \"x\": <pixel>, \"y\": <pixel> },",
+     "point": null,
+     "box": [
+      1222,
+      0,
+      1268,
+      34
+     ],
+     "hit": false,
+     "s": 10.89
+    },
+    {
+     "id": 4,
+     "instr": "Click Submit.",
+     "raw": " {\n    \"x\": \"0\",\n    \"y\": \"0\"\n}",
+     "point": [
+      0,
+      0
+     ],
+     "box": [
+      796,
+      286,
+      881,
+      321
+     ],
+     "hit": false,
+     "s": 10.75
+    },
+    {
+     "id": 5,
+     "instr": "Click Don't save.",
+     "raw": " {\n    \"x\": <pixel>,\n    \"y\": <pixel>\n}",
+     "point": null,
+     "box": [
+      652,
+      321,
+      760,
+      356
+     ],
+     "hit": false,
+     "s": 11.42
+    },
+    {
+     "id": 6,
+     "instr": "Click the gear icon (settings).",
+     "raw": " { \"x\": <pixel>, \"y\": <pixel> }",
+     "point": null,
+     "box": [
+      389,
+      53,
+      425,
+      89
+     ],
+     "hit": false,
+     "s": 11.42
+    },
+    {
+     "id": 7,
+     "instr": "Press the equals key.",
+     "raw": " { \"x\": <pixel>, \"y\": <pixel> }",
+     "point": null,
+     "box": [
+      647,
+      343,
+      712,
+      391
+     ],
+     "hit": false,
+     "s": 11.02
+    },
+    {
+     "id": 8,
+     "instr": "Click Play.",
+     "raw": " {\n    \"x\": <pixel>,\n    \"y\": <pixel>\n}",
+     "point": null,
+     "box": [
+      597,
+      423,
+      633,
+      459
+     ],
+     "hit": false,
+     "s": 11.2
+    },
+    {
+     "id": 9,
+     "instr": "Click New folder.",
+     "raw": " { \"x\": [0, 0], \"y\": [0, 0] }",
+     "point": [
+      0,
+      0
+     ],
+     "box": [
+      421,
+      54,
+      531,
+      89
+     ],
+     "hit": false,
+     "s": 11.44
+    },
+    {
+     "id": 10,
+     "instr": "Click Delete.",
+     "raw": " { \"x\": [0, 0], \"y\": [0, 0] }",
+     "point": [
+      0,
+      0
+     ],
+     "box": [
+      547,
+      54,
+      628,
+      89
+     ],
+     "hit": false,
+     "s": 12.73
+    },
+    {
+     "id": 11,
+     "instr": "Click Checkout.",
+     "raw": " {\n    \"x\": \"0\",\n    \"y\": \"0\"\n}",
+     "point": [
+      0,
+      0
+     ],
+     "box": [
+      840,
+      132,
+      941,
+      167
+     ],
+     "hit": false,
+     "s": 12.85
+    },
+    {
+     "id": 12,
+     "instr": "Click the address bar.",
+     "raw": " { \"x\": \"0\", \"y\": \"0\" }",
+     "point": [
+      0,
+      0
+     ],
+     "box": [
+      162,
+      7,
+      402,
+      40
+     ],
+     "hit": false,
+     "s": 24.56
+    },
+    {
+     "id": 13,
+     "instr": "Click Sign in.",
+     "raw": " {\n    \"x\": [0, 0],\n    \"y\": [0, 0]\n}",
+     "point": [
+      0,
+      0
+     ],
+     "box": [
+      469,
+      316,
+      553,
+      351
+     ],
+     "hit": false,
+     "s": 24.23
+    },
+    {
+     "id": 14,
+     "instr": "Click Add task.",
+     "raw": " { \"x\": <pixel>, \"y\": <pixel> }",
+     "point": null,
+     "box": [
+      1164,
+      54,
+      1260,
+      89
+     ],
+     "hit": false,
+     "s": 24.15
+    },
+    {
+     "id": 15,
+     "instr": "Click the Bold button.",
+     "raw": " { \"x\": <pixel>, \"y\": <pixel> }",
+     "point": null,
+     "box": [
+      133,
+      45,
+      169,
+      81
+     ],
+     "hit": false,
+     "s": 24.82
+    },
+    {
+     "id": 16,
+     "instr": "Dismiss the notification.",
+     "raw": " {\n    \"x\": <pixel>,\n    \"y\": <pixel>\n}",
+     "point": null,
+     "box": [
+      1206,
+      570,
+      1242,
+      606
+     ],
+     "hit": false,
+     "s": 23.24
+    },
+    {
+     "id": 17,
+     "instr": "Switch to the Inbox tab.",
+     "raw": " { \"x\": <pixel>, \"y\": <pixel> }",
+     "point": null,
+     "box": [
+      106,
+      2,
+      180,
+      37
+     ],
+     "hit": false,
+     "s": 17.29
+    },
+    {
+     "id": 18,
+     "instr": "Tick the 'I agree' checkbox.",
+     "raw": " {\n    \"x\": <pixel>,\n    \"y\": <pixel>\n}",
+     "point": null,
+     "box": [
+      378,
+      165,
+      414,
+      201
+     ],
+     "hit": false,
+     "s": 11.44
+    },
+    {
+     "id": 19,
+     "instr": "Click Reply on the first message.",
+     "raw": " { \"x\": [0, 0], \"y\": [0, 0] }",
+     "point": [
+      0,
+      0
+     ],
+     "box": [
+      255,
+      94,
+      331,
+      129
+     ],
+     "hit": false,
+     "s": 10.9
+    },
+    {
+     "id": 20,
+     "instr": "Click the volume icon in the taskbar.",
+     "raw": " {\n    \"x\": <pixel>,\n    \"y\": <pixel>\n}",
+     "point": null,
+     "box": [
+      1127,
+      687,
+      1146,
+      705
+     ],
+     "hit": false,
+     "s": 11.15
+    }
+   ]
+  }
+ },
+ "peak_rss_mb_after_quality": 826.0
+}
