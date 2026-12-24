@@ -1,0 +1,59 @@
+--- sha256 of download:
+3d8e58fe9de50db96f83176f8855cac56ed002b3a0c885660820832f03c96da9  ff.msi
+expected (GitHub asset digest and attestation subject): 3d8e58fe9de50db96f83176f8855cac56ed002b3a0c885660820832f03c96da9
+--- SHA256SUMS from the release:
+40750bd353c954faa61611cdf4afc6e819dec972d1028a6199eb9b20e6834327  Freefall-linux-x86_64.AppImage
+2a86c581c55e96d7a2e3fcbcff136808734fe26e5398c5364826ddaafe6a7a97  Freefall-macOS.dmg
+3d8e58fe9de50db96f83176f8855cac56ed002b3a0c885660820832f03c96da9  Freefall-windows-x64.msi
+4efc36937a9e7a8495b5149224a235f5e469d2718e53186fd913ace4cf9a252c  freefall-sbom.spdx.json
+cfee92c986cd1230d0a1711300e841c143779186b25b04bc643c4b61c1debc7a  freefall.rb
+--- files in MSI (top, by size):
+10275328 /w/x/fls07unyA22kGddAbpuDS4SxYLyOmk
+7890944 /w/x/flsI5fNtOpzAJchkRRlNGGvp7q8KP4
+6142688 /w/x/flsvgfwTxrWSDmr0i4H98H5WZIO5dw
+6021880 /w/x/flsFpOB9HC5gYnPF9my00ilnsgkPhc
+5780480 /w/x/fls2BY.NNaJ9foBQHr22zZyTl2A81M
+3837054 /w/x/fls3lOY5V1IRwpT388oRyk3CczaBmQ
+2662400 /w/x/flsg_s.yguZhiXIYs7HC.veOCj4FDI
+2642783 /w/x/flsz3AVjeqTCw5GxhvvR8lC.55ibbw
+2250752 /w/x/flses0Iamul0F.9LpxMyxvzMSM8THE
+1584864 /w/x/flsJKFDlBkctNos0_OO.as4.s7Tc8U
+1467392 /w/x/flsTNdVHQ3kLXMyLjucJ3OUrcrNe.E
+1308920 /w/x/flsY_QUxXOfIIXBwdwA7BO.uqhOLKI
+712416 /w/x/flsEe_HTT4a.QIHgfCayPgCP2CoQek
+578418 /w/x/flsIxoF7GlRW792w9ZTSQJqRDYm6MU
+558080 /w/x/flsvvC0AswtPDDbZYB7.VBciSn3Vf0
+415744 /w/x/flsHU5JhcWMIuJFr8564uQulpLIQGo
+348596 /w/x/flsBMBHimqGBJz5AlyG3QFz5UmuNOU
+290139 /w/x/flsN6bgdq1CNpBAl1v6iNgAY6U2FBM
+286432 /w/x/flsX7MbF5pTGoxgZ0.gcRJuKseLxMs
+275456 /w/x/flsOPqfwmlYVmyjNt9cnzzgSEJsFzY
+237174 /w/x/flsBcGexFvgSiC3t6zQXNX3ZxTseZ0
+223646 /w/x/fls3duiE8YPero9t3clD44vbTFsoOs
+200416 /w/x/flsXVCtG9LsjsqO.cUKEvm5ONYfuHM
+190688 /w/x/flsJuhE4cU57bzzxFZ.xl6SM45twTs
+180961 /w/x/flsMS5AliTgPE96S1XhStjIFldYH3k
+--- file count:
+2546
+--- client: /w/x/flsTNdVHQ3kLXMyLjucJ3OUrcrNe.E
+-rw-r--r-- 1 root root 1467392 Dec 17 06:30 /w/x/flsTNdVHQ3kLXMyLjucJ3OUrcrNe.E
+--- imported DLLs of the client (strings)
+KERNEL32.dll
+WS2_32.dll
+api-ms-win-core-synch-l1-2-0.dll
+api-ms-win-core-winrt-l1-1-0.dll
+bcryptprimitives.dll
+combase.dll
+d3d11.dll
+dbghelp.dll
+dwmapi.dll
+kernel32.dll
+ntdll.dll
+ole32.dll
+oleaut32.dll
+propsys.dll
+user32.dll
+--- URLs / hosts inside the client binary
+ws://127.0.0.1:8765/v1/sessionusage:
+--- any 'Authenticode' signature block? (PE security directory)
+PE32+ security directory offset/size: 0 0 => NOT SIGNED (no Authenticode)

@@ -1,0 +1,19 @@
+{
+ "predicateType": "https://slsa.dev/provenance/v1",
+ "workflow": {
+  "ref": "refs/tags/v0.3.0",
+  "repository": "https://github.com/walidboulanouar/freefall",
+  "path": ".github/workflows/release.yml"
+ },
+ "buildType": "https://actions.github.io/buildtypes/workflow/v1",
+ "source": [
+  [
+   "git+https://github.com/walidboulanouar/freefall@refs/tags/v0.3.0",
+   {
+    "gitCommit": "8fc22dd0255aebf05d1aa777dd2920ebdcdd472a"
+   }
+  ]
+ ],
+ "runner": "https://github.com/walidboulanouar/freefall/.github/workflows/release.yml@refs/tags/v0.3.0",
+ "invocation": "https://github.com/walidboulanouar/freefall/actions/runs/49992252948/attempts/1"
+}

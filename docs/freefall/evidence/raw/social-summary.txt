@@ -1,0 +1,25 @@
+gh: Could not resolve to a User with the login of 'ThaddeusHackz'.
+gh: Could not resolve to a User with the login of 'AIInfraForge'.
+gh: Could not resolve to a User with the login of 'fraylabs'.
+gh: Could not resolve to a User with the login of 'MicroPerceptron'.
+gh: Could not resolve to a User with the login of 'wethink-weforge-labs'.
+gh: Could not resolve to a User with the login of 'HuanXinPR'.
+gh: Could not resolve to a User with the login of 'sygnaltech'.
+
+RECENT STARGAZERS (last ~300 events, unique): n=216 profiles found of 216
+  account age days: median 1551; younger than 30 d 5.1%; younger than 90 d 6.9%; younger than 1 yr 19.9%
+  followers: median 2; zero followers 42.1%; >=50 followers 4.6%
+  public repos: median 6; zero repos 19.0%; both zero followers and zero repos 17.6%
+  created in Dec 2026: 4.6%; created 2025 or earlier: 80.1%
+
+FORK OWNERS (random 600 of all): n=593 profiles found of 600
+  account age days: median 2009; younger than 30 d 2.0%; younger than 90 d 3.2%; younger than 1 yr 11.5%
+  followers: median 2; zero followers 31.7%; >=50 followers 4.4%
+  public repos: median 30; zero repos 0.0%; both zero followers and zero repos 0.0%
+  created in Dec 2026: 1.5%; created 2025 or earlier: 89.0%
+
+Star events in the last 300 events: 216 between 2026-12-17T15:16:10.000Z and 2026-12-17T15:56:53.000Z = 5.3 stars/minute
+
+Forks: 4310. Per day: {"2026-12-15":1100,"2026-12-16":2155,"2026-12-17":1055}
+Forks whose pushed_at is within 5 min of creation (plain fork, nothing added): 85.8%
+Forks with their own stars: 81

@@ -1,0 +1,61 @@
+== dangerous primitives in src/
+src/freefall/act/focus.py:36:_PID = re.compile(r'"pid"\s*=\s*(\d+)')
+src/freefall/act/focus.py:39:_BUNDLE = re.compile(r'"CFBundleIdentifier"\s*=\s*"([A-Za-z0-9][A-Za-z0-9.\-]*)"')
+src/freefall/act/focus.py:40:_NAME = re.compile(r'"LSDisplayName"\s*=\s*"(.*)"\s*$', re.M)
+src/freefall/audio/stt.py:60:_CODE = re.compile(r"^[a-z]{2,3}$")
+src/freefall/audio/utterance.py:35:_TAGS = re.compile(r"\[[^\]]*\]|\([^)]*\)|\*[^*]*\*|[♪♫]+")
+src/freefall/audio/utterance.py:131:_LEAD = re.compile(rf"^(?:(?:{_POLITE})\s+)+")
+src/freefall/audio/utterance.py:132:_TRAIL = re.compile(rf"(?:\s+(?:{_POLITE}))+$")
+src/freefall/brain/loop.py:66:DEICTIC = re.compile(r"\b(this|that|these|those|here|there|it)\b", re.I)
+src/freefall/brain/prompt.py:13:_NOTE_MARKERS = re.compile(
+src/freefall/commands.py:118:_ELEMENT = re.compile(r"#(\d{1,6})\b(.*)$", re.S)
+src/freefall/commands.py:222:_PREFIX = re.compile(r"^\s*(?:[-*•>]+\s*|\d+[.)]\s+|`+)?")
+src/freefall/datadir.py:29:LOG_NAME = re.compile(r"\d{8}-\d{6}-[0-9a-f]{6}\.jsonl")
+src/freefall/decide/gemini_decisions.py:45:_KEY = re.compile(r"[A-Za-z0-9_-]{1,64}")
+src/freefall/decide/local.py:25:RISKY = re.compile(
+src/freefall/decide/local.py:39:BACKS_OUT = re.compile(
+src/freefall/decide/local.py:46:MILD = re.compile(r"\b(save|download|install|accept|allow|share|invite|reply|forward|close|quit)\b", re.I)
+src/freefall/decide/local.py:47:IMPERATIVE = re.compile(
+src/freefall/decide/local.py:80:RISKY_I18N = re.compile(rf"\b({_RISKY_WORDS})\b", re.I)
+src/freefall/decide/local.py:81:RISKY_I18N_PLAIN = re.compile(
+src/freefall/decide/local.py:101:IMPERATIVE_I18N = re.compile(rf"\b({_IMPERATIVE_WORDS})\b", re.I)
+src/freefall/decide/local.py:102:IMPERATIVE_I18N_PLAIN = re.compile(
+src/freefall/decide/local.py:113:_INVISIBLE = re.compile(
+src/freefall/decide/local.py:181:_MARKED_SAFE = re.compile(r"\bpagó\b")
+src/freefall/draw.py:111:_ID = re.compile(r"[A-Za-z0-9_-]{1,24}")
+src/freefall/draw.py:112:_HEX = re.compile(r"#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{8})")
+src/freefall/draw.py:113:_ICON = re.compile(r"[a-z0-9.]{1,48}")
+src/freefall/draw.py:120:_ASKS_SECRET = re.compile(
+src/freefall/draw.py:128:_MD_LINK = re.compile(r"\[([^\]\n]*)\]\(([^)\n]*)\)")
+src/freefall/draw.py:129:_AUTOLINK = re.compile(r"<([a-zA-Z][a-zA-Z0-9+.-]*:[^>\s]*)>")
+src/freefall/draw.py:140:_NUM = re.compile(r"-?\d+(?:\.\d+)?")
+src/freefall/draw.py:141:_ELEM = re.compile(r"#(\d{1,6})")
+src/freefall/draw.py:142:_TOKEN = re.compile(r'"(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\'|[^\s,"\']+')
+src/freefall/draw.py:143:_SEP = re.compile(r"[\s,]*")
+src/freefall/instant.py:51:_TASKY = re.compile(
+src/freefall/instant.py:54:_ARTICLE = re.compile(r"^(a|an|the|my|some|this|that|new)\b", re.I)
+src/freefall/instant.py:55:_OPEN_NAME = re.compile(r"^[\w .'&+~/-]+$")
+src/freefall/instant.py:56:_POLITE = re.compile(r"^(?:please\s+|hey\s+freefall[,\s]+|freefall[,\s]+|can you\s+|could you\s+)+", re.I)
+src/freefall/instant.py:59:_PLEASE_SUFFIX = re.compile(r"\splease[.!]*$", re.I)
+src/freefall/instant.py:60:_SCROLL = re.compile(
+src/freefall/instant.py:65:_PAGE_SCROLL = re.compile(
+src/freefall/instant.py:71:_PAGE_KEY = re.compile(r"^page\s+(up|down)$", re.I)
+src/freefall/instant.py:72:_ANOTHER_PAGE = re.compile(r"^(?:another|one\s+more|next)\s+(?:full\s+)?(?:page|screen)$|^another(?:\s+one)?$", re.I)
+src/freefall/instant.py:73:_TAB = re.compile(r"^(?:(?:go|switch)\s+to\s+)?(?:the\s+)?(next|previous|prev)\s+tab$", re.I)
+src/freefall/instant.py:74:_ZOOM = re.compile(r"^zoom\s+(in|out)$", re.I)
+src/freefall/instant.py:75:_CLICK = re.compile(r"^(?:(double|right)[\s-]+)?click(?:\s+(?:here|there|it|that))?$", re.I)
+src/freefall/instant.py:94:_SHORTCUT = re.compile("^(?:" + "|".join(f"(?P<{name}>{rx})" for name, rx in _SHORTCUT_PHRASES.items()) + ")$", re.I)
+src/freefall/instant.py:133:_BROWSER_FAMILY = re.compile(
+src/freefall/instant.py:157:_REPEAT = re.compile(
+src/freefall/live/agent.py:122:_VERB = re.compile(r"^\s*(?:[-*•>]+\s*|\d+[.)]\s+|`+)?([A-Za-z_]+)\b")
+src/freefall/live/agent.py:123:REF = re.compile(r'(?:(?<=^)|(?<=[\s(,]))@(?:"([^"]+)"|\'([^\']+)\'|(t\d+)\b)')
+src/freefall/live/gemini.py:171:                            yield LiveEvent("audio_out", audio=base64.b64decode(inline["data"]))
+src/freefall/live/interactions.py:343:            return [LiveEvent("audio_out", audio=base64.b64decode(data))] if data else []
+src/freefall/live/openai.py:203:                yield LiveEvent("audio_out", audio=base64.b64decode(ev.get("delta", "")))
+src/freefall/open_links.py:10:SCHEME = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
+src/freefall/open_links.py:12:_DOMAIN = re.compile(r"(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}", re.I | re.ASCII)
+src/freefall/point/wire.py:21:SESSION_ID = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
+src/freefall/providers/base.py:83:_HTTP_STATUS = re.compile(r"\bHTTP (\d{3})\b")
+src/freefall/providers/chatgpt.py:118:_BARE_KEY = re.compile(r"^[A-Za-z0-9_-]+$")
+src/freefall/providers/chatgpt.py:127:MODEL_NOT_ON_PLAN = re.compile(r"model_not_found|model is not supported|model[^.]{0,80}does not exist", re.I)
+src/freefall/providers/gemini_live.py:599:                            self.on_audio(base64.b64decode(b64))

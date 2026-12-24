@@ -1,0 +1,26 @@
+== URLs in src (unique hosts)
+     11 https://api.openai.com
+      6 https://generativelanguage.googleapis.com
+      4 https://openrouter.ai
+      3 https://ai-gateway.vercel.sh
+      3 http://127.0.0.1:8178
+      3 http://127.0.0.1:8000
+      2 https://h
+      2 https://github.com
+      2 https://api.typesafe.ai
+      2 https://api.deepseek.com
+      2 https://api.anthropic.com
+      2 http://localhost:8000
+      2 http://127.0.0.1:PORT
+      2 http://127.0.0.1:11434
+      1 https://huggingface.co
+      1 https://h:8443
+      1 https://example.com
+      1 https://e.x
+      1 https://data.iana.org
+      1 https://dashscope-intl.aliyuncs.com
+      1 https://api.github.com
+      1 https://aistudio.google.com
+      1 http://localhost:1234
+      1 http://localhost:11434
+      1 http://gpu-box.lan:8000

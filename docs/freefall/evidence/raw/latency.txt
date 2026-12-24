@@ -1,0 +1,29 @@
+A) instant.match() alone (pure Python function, 20000 calls per phrase)
+  scroll down      median    21.4 us   p99   199.1 us
+  scroll up 2      median    22.8 us   p99   301.0 us
+  next tab         median    24.2 us   p99   422.6 us
+  previous tab     median    24.5 us   p99   321.7 us
+  zoom in          median    23.2 us   p99   251.0 us
+  go back          median    12.0 us   p99   119.2 us
+  reload           median    11.9 us   p99   150.1 us
+  new tab          median    13.4 us   p99   133.0 us
+  open Notepad     median    36.8 us   p99   303.8 us
+  press ctrl+l     median    30.6 us   p99   245.0 us
+  page down        median    11.8 us   p99    99.1 us
+  undo             median    10.3 us   p99    69.4 us
+  (miss -> goes to model) find the cheapest flight to Paris    median    10.7 us
+  (miss -> goes to model) open the settings and turn on dark m median    14.7 us
+  (miss -> goes to model) type a reply to Anna                 median     7.7 us
+
+B) end to end over the WebSocket, dry-run mode, in-process Hub, no network: text -> computer.commands received
+  scroll down                        n=  40  median    2.569 ms   p95    6.187   p99   49.510   max   49.510
+  scroll up 2                        n=  40  median    2.451 ms   p95    4.706   p99    6.782   max    6.782
+  next tab                           n=  40  median    2.676 ms   p95    5.968   p99    7.098   max    7.098
+  previous tab                       n=  40  median    2.384 ms   p95   11.753   p99   16.463   max   16.463
+  zoom in                            n=  40  median    4.365 ms   p95   14.889   p99   14.998   max   14.998
+  page down                          n=  40  median    5.087 ms   p95   14.242   p99   35.551   max   35.551
+  undo                               n=  40  median    3.932 ms   p95   11.552   p99   13.930   max   13.930
+  ALL instant phrases                n= 280  median    3.134 ms   p95   11.552   p99   16.463   max   49.510
+
+C) model path with a scripted fake planner that answers at once: brain overhead when the model costs zero
+C failed: TimeoutError 

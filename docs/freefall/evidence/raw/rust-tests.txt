@@ -1,0 +1,87 @@
+22:30:14
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+     Running unittests src/lib.rs (/work/target-clients/debug/build/freefall-client-core/61d911e46e900b29/out/freefall_client_core-61d911e46e900b29)
+test result: ok. 61 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.13s
+     Running tests/brain_e2e.rs (/work/target-clients/debug/build/freefall-client-core/505da87f62a5e1d6/out/brain_e2e-505da87f62a5e1d6)
+test private_background_demo_with_the_real_brain_stays_on_the_target ... FAILED
+test a_brain_this_launch_did_not_start_is_named_unverified ... FAILED
+test a_bare_run_says_it_was_a_connection_check ... FAILED
+test dry_run_demo_with_the_real_brain_posts_nothing ... FAILED
+test the_binaries_runner_finishes_the_demo ... FAILED
+test runner_distinguishes_a_connection_check_from_an_unfinished_request ... FAILED
+test runner_takes_the_largest_seconds_without_overflowing ... FAILED
+test a_refused_first_capture_leaves_a_line ... FAILED
+test the_runner_stops_on_escape_twice_from_the_monitor ... FAILED
+test the_brain_this_launch_started_proves_its_owner_token_before_any_frame ... FAILED
+test result: FAILED. 0 passed; 10 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+error: test failed, to rerun pass `-p freefall-client-core --test brain_e2e`
+     Running tests/session_fake.rs (/work/target-clients/debug/build/freefall-client-core/0b22001b2cd0ad0b/out/session_fake-0b22001b2cd0ad0b)
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+     Running tests/spec.rs (/work/target-clients/debug/build/freefall-client-core/89a0c85fd615cb5b/out/spec-89a0c85fd615cb5b)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running unittests src/lib.rs (/work/target-clients/debug/build/freefall-gate/1c1b6f76f8f5dc7a/out/freefall_gate-1c1b6f76f8f5dc7a)
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.98s
+     Running tests/backtracking.rs (/work/target-clients/debug/build/freefall-gate/44d78cf871d3e20d/out/backtracking-44d78cf871d3e20d)
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 91.98s
+     Running tests/parity.rs (/work/target-clients/debug/build/freefall-gate/c404b8e4c068f9e3/out/parity-c404b8e4c068f9e3)
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 216.77s
+     Running unittests src/lib.rs (/work/target-clients/debug/build/freefall-lines/384ba7a860074cbc/out/freefall_lines-384ba7a860074cbc)
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+     Running tests/act_parity.rs (/work/target-clients/debug/build/freefall-lines/f850e8666d9e37cb/out/act_parity-f850e8666d9e37cb)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.56s
+     Running tests/parity.rs (/work/target-clients/debug/build/freefall-lines/bbd8776a711e9961/out/parity-bbd8776a711e9961)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 46.73s
+     Running unittests src/lib.rs (/work/target-clients/debug/build/freefall-linux/45dd794d17945d3c/out/freefall_linux-45dd794d17945d3c)
+test result: ok. 56 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.73s
+     Running unittests src/main.rs (/work/target-clients/debug/build/freefall-linux/d03cc2ce8188d16c/out/freefall_linux-d03cc2ce8188d16c)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/bare_launch.rs (/work/target-clients/debug/build/freefall-linux/01fede5f8c941861/out/bare_launch-01fede5f8c941861)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+     Running tests/xvfb_e2e.rs (/work/target-clients/debug/build/freefall-linux/be2fd6a79b133661/out/xvfb_e2e-be2fd6a79b133661)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running unittests src/lib.rs (/work/target-clients/debug/build/freefall-protocol/c73e01437c74fa29/out/freefall_protocol-c73e01437c74fa29)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/spec.rs (/work/target-clients/debug/build/freefall-protocol/dcc7d4d7777f58af/out/spec-dcc7d4d7777f58af)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+     Running unittests src/lib.rs (/work/target-clients/debug/build/freefall-pycompat/ec2abbd8ee95c14c/out/freefall_pycompat-ec2abbd8ee95c14c)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+     Running unittests src/lib.rs (/work/target-clients/debug/build/freefall-windows/6b9c3b387949ea39/out/freefall_windows-6b9c3b387949ea39)
+test brain::tests::a_listening_brain_is_used_and_stopped_on_drop ... FAILED
+test brain::tests::a_brain_that_dies_during_the_run_says_why ... FAILED
+test result: FAILED. 86 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.19s
+error: test failed, to rerun pass `-p freefall-windows --lib`
+     Running unittests src/bin/fixture.rs (/work/target-clients/debug/build/freefall-windows/33dc67c5174b5663/out/freefall_fixture-33dc67c5174b5663)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/main.rs (/work/target-clients/debug/build/freefall-windows/c309ddedd8943d82/out/freefall_windows-c309ddedd8943d82)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/brain_connection_hint.rs (/work/target-clients/debug/build/freefall-windows/8adb3db2faec6e77/out/brain_connection_hint-8adb3db2faec6e77)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+     Running tests/brain_platform.rs (/work/target-clients/debug/build/freefall-windows/9c897f7eadcac8ff/out/brain_platform-9c897f7eadcac8ff)
+test the_brain_plans_ctrl_for_the_windows_client ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+error: test failed, to rerun pass `-p freefall-windows --test brain_platform`
+     Running tests/e2e_windows.rs (/work/target-clients/debug/build/freefall-windows/0cdc4f29f9a3b6a4/out/e2e_windows-0cdc4f29f9a3b6a4)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: 3 targets failed:
+--- first failure detail:
+---- private_background_demo_with_the_real_brain_stays_on_the_target stdout ----
+
+thread 'private_background_demo_with_the_real_brain_stays_on_the_target' (4146) panicked at core/tests/brain_e2e.rs:79:10:
+start the fake brain: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+
+---- a_brain_this_launch_did_not_start_is_named_unverified stdout ----
+
+thread 'a_brain_this_launch_did_not_start_is_named_unverified' (4143) panicked at core/tests/brain_e2e.rs:79:10:
+start the fake brain: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+
+---- a_bare_run_says_it_was_a_connection_check stdout ----
+
+thread 'a_bare_run_says_it_was_a_connection_check' (4142) panicked at core/tests/brain_e2e.rs:79:10:
+22:38:18

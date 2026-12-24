@@ -1,0 +1,6 @@
+== /repo/scripts/brain-lock-windows.txt: 36 pinned packages, 750 hashes
+   verified against PyPI: 36/36
+   most recent uploads: [('certifi', '2026.11.20', '2026-11-20'), ('httpx', '0.29.0', '2026-11-26'), ('pydantic-settings', '2.16.4', '2026-12-03'), ('cryptography', '51.0.1', '2026-12-04'), ('sse-starlette', '3.8.0', '2026-12-13'), ('uvicorn', '0.57.0', '2026-12-14')]
+== /repo/scripts/brain-lock.txt: 54 pinned packages, 920 hashes
+   verified against PyPI: 54/54
+   most recent uploads: [('humanfriendly', '10.1', '2026-12-05'), ('protobuf', '7.37.0', '2026-12-09'), ('onnx-asr', '0.13.0', '2026-12-11'), ('flatbuffers', '26.12.11', '2026-12-12'), ('sse-starlette', '3.8.0', '2026-12-13'), ('uvicorn', '0.57.0', '2026-12-14')]

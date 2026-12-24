@@ -1,0 +1,24 @@
+clients/windows/README.md:71:`freefall-windows` refuses `--mode drive` today (TODO in
+clients/windows/src/frame.rs:203:/// check's own error is kept: it used to read as "not supported", which on
+clients/windows/src/win/ax.rs:59:/// A cached boolean property; false when it is not cached, not supported or
+clients/windows/src/win/ax.rs:162:        // SAFETY: pattern queries on a live element; failures mean "not supported".
+clients/core/src/lines.rs:18://! TODO(draw): drawing on screen (box, circle, arrow, step, label, card, pen,
+clients/core/src/runner.rs:63:    // TODO(drive): drive stays refused until (1) a consent flow exists and
+
+== unsafe blocks in windows client:
+clients/windows/src/bin/fixture.rs:6
+clients/windows/src/win/ax.rs:8
+clients/windows/src/win/capture.rs:12
+clients/windows/src/win/input.rs:14
+clients/windows/src/win/jpeg.rs:2
+clients/windows/src/win/mod.rs:1
+clients/windows/src/win/monitor.rs:8
+clients/windows/src/win/probe.rs:13
+== tests (#[test]) per rust crate
+core 100
+protocol 8
+windows 97
+linux 61
+brain/gate 43
+brain/lines 23
+brain/pycompat 7
