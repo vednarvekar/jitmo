@@ -16,11 +16,11 @@ ap.add_argument('--runs', type=int, default=6); ap.add_argument('--loads', type=
 ap.add_argument('--quality', action='store_true'); ap.add_argument('--nothink', action='store_true')
 ap.add_argument('--ctx', type=int, default=4096); ap.add_argument('--sizes', default='1280x720,1024x576,768x432')
 ap.add_argument('--maxtok', type=int, default=48); ap.add_argument('--extra', default='')
-ap.add_argument('--no-speed', action='store_true'); ap.add_argument('--qsize', default='1280x720'); ap.add_argument('--qprompts', default='norm,pix')
+ap.add_argument('--no-speed', action='store_true'); ap.add_argument('--schema', action='store_true'); ap.add_argument('--tag', default=''); ap.add_argument('--qsize', default='1280x720'); ap.add_argument('--qprompts', default='norm,pix')
 a = ap.parse_args()
 PORT = 8089; BASE = f'http://127.0.0.1:{PORT}'
 os.makedirs(a.out, exist_ok=True)
-LOG = f'{a.out}/{a.name}.server.log'
+LOG = f'{a.out}/{a.name}{a.tag}.server.log'
 
 def start():
     cmd = ['/opt/llama.cpp/build/bin/llama-server', '-m', a.model, '--mmproj', a.mmproj, '-t', str(a.threads), '-c', str(a.ctx),
@@ -58,6 +58,7 @@ def ask(img, prompt):
         {'type': 'text', 'text': prompt}]}],
         'temperature': 0, 'max_tokens': a.maxtok, 'stream': True, 'cache_prompt': False}
     if a.nothink: body['chat_template_kwargs'] = {'enable_thinking': False}
+    if a.schema: body['response_format'] = {'type': 'json_schema', 'json_schema': {'name': 'click', 'strict': True, 'schema': {'type': 'object', 'properties': {'x': {'type': 'integer'}, 'y': {'type': 'integer'}}, 'required': ['x', 'y'], 'additionalProperties': False}}}
     req = urllib.request.Request(BASE + '/v1/chat/completions', json.dumps(body).encode(), {'Content-Type': 'application/json'})
     t0 = time.time(); ttft = None; text = ''; timings = None
     with urllib.request.urlopen(req, timeout=600) as r:
@@ -74,7 +75,7 @@ def ask(img, prompt):
 
 def med_worst(v): return dict(median=round(statistics.median(v), 3), worst=round(max(v), 3), best=round(min(v), 3), n=len(v), all=[round(x, 3) for x in v])
 
-res = dict(name=a.name, model=os.path.basename(a.model), mmproj=os.path.basename(a.mmproj), threads=a.threads,
+res = dict(name=a.name + a.tag, json_schema=a.schema, model=os.path.basename(a.model), mmproj=os.path.basename(a.mmproj), threads=a.threads,
            note='Linux container CPU numbers (2 CPUs, 6 GB). Repeat on a real Windows laptop.')
 tasks = json.load(open(a.tasks + '/tasks.json'))
 imgs = {t['id']: Image.open(f"{a.tasks}/{t['id']:02d}.png").convert('RGB') for t in tasks}
@@ -127,9 +128,9 @@ if a.quality:
             x0, y0, x1, y1 = t['box']
             hit = x is not None and x0 <= x <= x1 and y0 <= y <= y1
             hits += hit
-            rows.append(dict(id=t['id'], instr=t['instruction'], raw=r['text'][:100], point=None if x is None else [round(x), round(y)], box=t['box'], hit=bool(hit), s=round(r['total'], 2)))
+            rows.append(dict(id=t['id'], instr=t['instruction'], raw=r['text'][:300], point=None if x is None else [round(x), round(y)], box=t['box'], hit=bool(hit), s=round(r['total'], 2)))
         res['quality'][pk] = dict(hits=hits, of=len(tasks), rows=rows)
         print(a.name, 'quality', pk, a.qsize, hits, '/', len(tasks), flush=True)
     res['peak_rss_mb_after_quality'] = round(vmhwm(p.pid), 0)
 p.terminate(); p.wait()
-json.dump(res, open(f'{a.out}/{a.name}.json', 'w'), indent=1)
+json.dump(res, open(f'{a.out}/{a.name}{a.tag}.json', 'w'), indent=1)

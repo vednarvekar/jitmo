@@ -1,0 +1,10 @@
+{
+ "qwen35_08b|norm|1024x576": {
+  "strict": 6,
+  "lenient": 13
+ },
+ "qwen35_08b|pix|1024x576": {
+  "strict": 1,
+  "lenient": 1
+ }
+}

@@ -1,0 +1,1060 @@
+{
+ "name": "qwen35_08b",
+ "model": "Qwen3.5-0.8B-Q4_0.gguf",
+ "mmproj": "mmproj-Qwen3.5-0.8B-Q8_0.gguf",
+ "threads": 2,
+ "note": "Linux container CPU numbers (2 CPUs, 6 GB). Repeat on a real Windows laptop.",
+ "load_s": {
+  "median": 7.993,
+  "worst": 17.185,
+  "best": 6.246,
+  "n": 5,
+  "all": [
+   7.993,
+   6.246,
+   8.372,
+   7.597,
+   17.185
+  ]
+ },
+ "first_request_cold_s": 39.826,
+ "speed": {
+  "1280x720": {
+   "ttft_s": {
+    "median": 28.545,
+    "worst": 37.856,
+    "best": 25.979,
+    "n": 6,
+    "all": [
+     30.575,
+     26.515,
+     26.137,
+     25.979,
+     36.098,
+     37.856
+    ]
+   },
+   "total_s": {
+    "median": 30.588,
+    "worst": 40.638,
+    "best": 27.365,
+    "n": 6,
+    "all": [
+     32.761,
+     27.723,
+     27.365,
+     28.415,
+     39.023,
+     40.638
+    ]
+   },
+   "prompt_tokens": 975,
+   "prompt_ms": {
+    "median": 28492.037,
+    "worst": 37752.445,
+    "best": 25922.066,
+    "n": 6,
+    "all": [
+     30515.604,
+     26468.469,
+     26074.759,
+     25922.066,
+     35931.759,
+     37752.445
+    ]
+   },
+   "gen_tokens_median": 38.5,
+   "gen_tok_per_s": {
+    "median": 18.513,
+    "worst": 20.701,
+    "best": 12.727,
+    "n": 6,
+    "all": [
+     20.131,
+     20.701,
+     20.364,
+     12.727,
+     16.068,
+     16.895
+    ]
+   },
+   "rows": [
+    {
+     "ttft": 30.574913263320923,
+     "total": 32.760547399520874,
+     "prompt_n": 975,
+     "prompt_ms": 30515.604,
+     "gen_n": 45,
+     "gen_tps": 20.130693955347375,
+     "text": "Based on the provided screenshot, the \"Send\" button is located in the bottom rig"
+    },
+    {
+     "ttft": 26.515079259872437,
+     "total": 27.722792148590088,
+     "prompt_n": 976,
+     "prompt_ms": 26468.469,
+     "gen_n": 26,
+     "gen_tps": 20.700590794861288,
+     "text": "```json\n[\n    {\"x\": 59, \"y\": 226}\n]\n```"
+    },
+    {
+     "ttft": 26.13711953163147,
+     "total": 27.364706993103027,
+     "prompt_n": 974,
+     "prompt_ms": 26074.759,
+     "gen_n": 26,
+     "gen_tps": 20.364392289878165,
+     "text": "```json\n[\n    {\"x\": 983, \"y\": 10}\n]\n```"
+    },
+    {
+     "ttft": 25.97893714904785,
+     "total": 28.415011644363403,
+     "prompt_n": 973,
+     "prompt_ms": 25922.066,
+     "gen_n": 32,
+     "gen_tps": 12.726709915584964,
+     "text": "```json\n[\n    {\"x\": [620, 417], \"y\": [400]}\n]\n```"
+    },
+    {
+     "ttft": 36.09798073768616,
+     "total": 39.02323341369629,
+     "prompt_n": 975,
+     "prompt_ms": 35931.759,
+     "gen_n": 48,
+     "gen_tps": 16.0684914319043,
+     "text": "Based on the provided screenshot, the action \"Don't save\" is located in the dial"
+    },
+    {
+     "ttft": 37.856274127960205,
+     "total": 40.638466358184814,
+     "prompt_n": 977,
+     "prompt_ms": 37752.445,
+     "gen_n": 48,
+     "gen_tps": 16.895183003589686,
+     "text": "Based on the provided screenshot, the gear icon (settings) is located in the too"
+    }
+   ]
+  },
+  "1024x576": {
+   "ttft_s": {
+    "median": 18.827,
+    "worst": 19.717,
+    "best": 17.81,
+    "n": 6,
+    "all": [
+     19.127,
+     17.81,
+     19.717,
+     18.781,
+     18.873,
+     18.432
+    ]
+   },
+   "total_s": {
+    "median": 21.104,
+    "worst": 22.174,
+    "best": 19.171,
+    "n": 6,
+    "all": [
+     22.174,
+     19.171,
+     21.845,
+     20.35,
+     20.983,
+     21.224
+    ]
+   },
+   "prompt_tokens": 671,
+   "prompt_ms": {
+    "median": 18715.88,
+    "worst": 19531.346,
+    "best": 17757.083,
+    "n": 6,
+    "all": [
+     19073.805,
+     17757.083,
+     19531.346,
+     18664.522,
+     18767.239,
+     18351.562
+    ]
+   },
+   "gen_tokens_median": 33.5,
+   "gen_tok_per_s": {
+    "median": 16.409,
+    "worst": 19.762,
+    "best": 14.439,
+    "n": 6,
+    "all": [
+     14.439,
+     18.368,
+     15.981,
+     19.762,
+     14.688,
+     16.836
+    ]
+   },
+   "rows": [
+    {
+     "ttft": 19.12682008743286,
+     "total": 22.17428183555603,
+     "prompt_n": 671,
+     "prompt_ms": 19073.805,
+     "gen_n": 45,
+     "gen_tps": 14.438850483734308,
+     "text": "Based on the provided screenshot, the \"Send\" button is located in the bottom rig"
+    },
+    {
+     "ttft": 17.809669256210327,
+     "total": 19.17105197906494,
+     "prompt_n": 672,
+     "prompt_ms": 17757.083,
+     "gen_n": 26,
+     "gen_tps": 18.368360572387505,
+     "text": "```json\n[\n    {\"x\": 49, \"y\": 221}\n]\n```"
+    },
+    {
+     "ttft": 19.71700429916382,
+     "total": 21.844987630844116,
+     "prompt_n": 670,
+     "prompt_ms": 19531.346,
+     "gen_n": 35,
+     "gen_tps": 15.980747899001674,
+     "text": "```json\n[\n    {\"x\": [968, 10], \"y\": [968, 10]}\n]\n```"
+    },
+    {
+     "ttft": 18.780842065811157,
+     "total": 20.349830627441406,
+     "prompt_n": 669,
+     "prompt_ms": 18664.522,
+     "gen_n": 32,
+     "gen_tps": 19.761523039704727,
+     "text": "```json\n[\n    {\"x\": [630, 423], \"y\": [396]}\n]\n```"
+    },
+    {
+     "ttft": 18.87252163887024,
+     "total": 20.983229637145996,
+     "prompt_n": 671,
+     "prompt_ms": 18767.239,
+     "gen_n": 32,
+     "gen_tps": 14.688385893274187,
+     "text": "```json\n[\n    {\"x\": [560, 468], \"y\": [540]}\n]\n```"
+    },
+    {
+     "ttft": 18.432300567626953,
+     "total": 21.224021911621094,
+     "prompt_n": 673,
+     "prompt_ms": 18351.562,
+     "gen_n": 48,
+     "gen_tps": 16.83640388741819,
+     "text": "Based on the provided screenshot, the gear icon (settings) is located in the top"
+    }
+   ]
+  },
+  "768x432": {
+   "ttft_s": {
+    "median": 10.988,
+    "worst": 12.314,
+    "best": 10.099,
+    "n": 6,
+    "all": [
+     10.646,
+     12.314,
+     11.43,
+     10.168,
+     11.33,
+     10.099
+    ]
+   },
+   "total_s": {
+    "median": 13.226,
+    "worst": 15.023,
+    "best": 12.041,
+    "n": 6,
+    "all": [
+     13.596,
+     15.023,
+     13.371,
+     12.041,
+     13.082,
+     12.818
+    ]
+   },
+   "prompt_tokens": 431,
+   "prompt_ms": {
+    "median": 10865.502,
+    "worst": 12255.282,
+    "best": 10064.244,
+    "n": 6,
+    "all": [
+     10561.179,
+     12255.282,
+     11394.528,
+     10128.784,
+     11169.826,
+     10064.244
+    ]
+   },
+   "gen_tokens_median": 36.5,
+   "gen_tok_per_s": {
+    "median": 16.584,
+    "worst": 19.223,
+    "best": 11.184,
+    "n": 6,
+    "all": [
+     11.184,
+     17.352,
+     18.039,
+     19.223,
+     14.842,
+     15.815
+    ]
+   },
+   "rows": [
+    {
+     "ttft": 10.64557933807373,
+     "total": 13.596330881118774,
+     "prompt_n": 431,
+     "prompt_ms": 10561.179,
+     "gen_n": 34,
+     "gen_tps": 11.18400673480551,
+     "text": "```json\n[\n    {\n        \"x\": 980,\n        \"y\": 930\n    }\n]\n```"
+    },
+    {
+     "ttft": 12.31445837020874,
+     "total": 15.023260354995728,
+     "prompt_n": 432,
+     "prompt_ms": 12255.282,
+     "gen_n": 48,
+     "gen_tps": 17.35159311621691,
+     "text": "Based on the provided screenshot, the Settings menu item is located in the top-l"
+    },
+    {
+     "ttft": 11.430243492126465,
+     "total": 13.370757102966309,
+     "prompt_n": 430,
+     "prompt_ms": 11394.528,
+     "gen_n": 36,
+     "gen_tps": 18.039200729402197,
+     "text": "```json\n[\n    {\"x\": [960, 2], \"y\": [960, 1000]}\n]\n```"
+    },
+    {
+     "ttft": 10.167983531951904,
+     "total": 12.040601968765259,
+     "prompt_n": 429,
+     "prompt_ms": 10128.784,
+     "gen_n": 37,
+     "gen_tps": 19.222718690462965,
+     "text": "```json\n[\n    {\"x\": [520, 420], \"y\": [520, 420]}\n]\n```"
+    },
+    {
+     "ttft": 11.329926013946533,
+     "total": 13.08210277557373,
+     "prompt_n": 431,
+     "prompt_ms": 11169.826,
+     "gen_n": 27,
+     "gen_tps": 14.841936233333504,
+     "text": "```json\n[\n    {\"x\": 920, \"y\": 470}\n]\n```"
+    },
+    {
+     "ttft": 10.099209308624268,
+     "total": 12.81808590888977,
+     "prompt_n": 433,
+     "prompt_ms": 10064.244,
+     "gen_n": 44,
+     "gen_tps": 15.815452064468197,
+     "text": "Based on the provided screenshot and the task description, here is the click pos"
+    }
+   ]
+  }
+ },
+ "peak_rss_mb": 2260.0,
+ "cgroup_peak_mb": 2474.205184,
+ "quality": {
+  "norm": {
+   "hits": 13,
+   "of": 20,
+   "rows": [
+    {
+     "id": 1,
+     "instr": "Click the Send button.",
+     "raw": "Based on the provided screenshot, the \"Send\" button is located in the bottom right corner of the int",
+     "point": [
+      1242,
+      681
+     ],
+     "box": [
+      1183,
+      665,
+      1256,
+      700
+     ],
+     "hit": true,
+     "s": 17.71
+    },
+    {
+     "id": 2,
+     "instr": "Open the Settings menu item.",
+     "raw": "```json\n[\n    {\"x\": 49, \"y\": 221}\n]\n```",
+     "point": [
+      63,
+      159
+     ],
+     "box": [
+      25,
+      148,
+      225,
+      181
+     ],
+     "hit": true,
+     "s": 15.29
+    },
+    {
+     "id": 3,
+     "instr": "Close this window.",
+     "raw": "```json\n[\n    {\"x\": [968, 10], \"y\": [968, 10]}\n]\n```",
+     "point": [
+      1239,
+      7
+     ],
+     "box": [
+      1222,
+      0,
+      1268,
+      34
+     ],
+     "hit": true,
+     "s": 17.42
+    },
+    {
+     "id": 4,
+     "instr": "Click Submit.",
+     "raw": "```json\n[\n    {\"x\": [630, 423], \"y\": [396]}\n]\n```",
+     "point": [
+      806,
+      305
+     ],
+     "box": [
+      796,
+      286,
+      881,
+      321
+     ],
+     "hit": true,
+     "s": 20.35
+    },
+    {
+     "id": 5,
+     "instr": "Click Don't save.",
+     "raw": "```json\n[\n    {\"x\": [560, 468], \"y\": [540]}\n]\n```",
+     "point": [
+      717,
+      337
+     ],
+     "box": [
+      652,
+      321,
+      760,
+      356
+     ],
+     "hit": true,
+     "s": 17.64
+    },
+    {
+     "id": 6,
+     "instr": "Click the gear icon (settings).",
+     "raw": "Based on the provided screenshot, the gear icon (settings) is located in the top toolbar, positioned",
+     "point": null,
+     "box": [
+      389,
+      53,
+      425,
+      89
+     ],
+     "hit": false,
+     "s": 15.79
+    },
+    {
+     "id": 7,
+     "instr": "Press the equals key.",
+     "raw": "The equals key is located at x=528, y=488.",
+     "point": [
+      676,
+      351
+     ],
+     "box": [
+      647,
+      343,
+      712,
+      391
+     ],
+     "hit": true,
+     "s": 14.57
+    },
+    {
+     "id": 8,
+     "instr": "Click Play.",
+     "raw": "```json\n[\n    {\"x\": 483, \"y\": 603}\n]\n```",
+     "point": [
+      618,
+      434
+     ],
+     "box": [
+      597,
+      423,
+      633,
+      459
+     ],
+     "hit": true,
+     "s": 16.81
+    },
+    {
+     "id": 9,
+     "instr": "Click New folder.",
+     "raw": "```json\n[\n    {\"x\": 374, \"y\": 90}\n]\n```",
+     "point": [
+      479,
+      65
+     ],
+     "box": [
+      421,
+      54,
+      531,
+      89
+     ],
+     "hit": true,
+     "s": 14.12
+    },
+    {
+     "id": 10,
+     "instr": "Click Delete.",
+     "raw": "Based on the provided screenshot, the \"Delete\" button is located in the top row of the file manageme",
+     "point": [
+      602,
+      72
+     ],
+     "box": [
+      547,
+      54,
+      628,
+      89
+     ],
+     "hit": true,
+     "s": 16.14
+    },
+    {
+     "id": 11,
+     "instr": "Click Checkout.",
+     "raw": "```json\n[\n    {\"x\": [688, 203], \"y\": [194]}\n]\n```",
+     "point": [
+      881,
+      146
+     ],
+     "box": [
+      840,
+      132,
+      941,
+      167
+     ],
+     "hit": true,
+     "s": 13.52
+    },
+    {
+     "id": 12,
+     "instr": "Click the address bar.",
+     "raw": "```json\n[\n    {\"x\": \"120\", \"y\": \"20\"}\n]\n```",
+     "point": [
+      154,
+      14
+     ],
+     "box": [
+      162,
+      7,
+      402,
+      40
+     ],
+     "hit": false,
+     "s": 13.0
+    },
+    {
+     "id": 13,
+     "instr": "Click Sign in.",
+     "raw": "```json\n[\n    {\"x\": 408, \"y\": 458}\n]\n```",
+     "point": [
+      522,
+      330
+     ],
+     "box": [
+      469,
+      316,
+      553,
+      351
+     ],
+     "hit": true,
+     "s": 13.54
+    },
+    {
+     "id": 14,
+     "instr": "Click Add task.",
+     "raw": "```json\n[\n    {\"x\": 956, \"y\": 79}\n]\n```",
+     "point": [
+      1224,
+      57
+     ],
+     "box": [
+      1164,
+      54,
+      1260,
+      89
+     ],
+     "hit": true,
+     "s": 12.83
+    },
+    {
+     "id": 15,
+     "instr": "Click the Bold button.",
+     "raw": "```json\n{\n  \"x\": [100],\n  \"y\": [100]\n}\n```",
+     "point": [
+      128,
+      72
+     ],
+     "box": [
+      133,
+      45,
+      169,
+      81
+     ],
+     "hit": false,
+     "s": 13.41
+    },
+    {
+     "id": 16,
+     "instr": "Dismiss the notification.",
+     "raw": "```json\n[\n    {\"x\": [960, 900], \"y\": [890]}\n]\n```",
+     "point": [
+      1229,
+      648
+     ],
+     "box": [
+      1206,
+      570,
+      1242,
+      606
+     ],
+     "hit": false,
+     "s": 14.11
+    },
+    {
+     "id": 17,
+     "instr": "Switch to the Inbox tab.",
+     "raw": "```json\n[\n    {\"x\": 10, \"y\": 0},\n    {\"x\": 100, \"y\": 0}\n]\n```",
+     "point": [
+      13,
+      0
+     ],
+     "box": [
+      106,
+      2,
+      180,
+      37
+     ],
+     "hit": false,
+     "s": 13.32
+    },
+    {
+     "id": 18,
+     "instr": "Tick the 'I agree' checkbox.",
+     "raw": "```json\n[\n    {\"x\": 300, \"y\": 250}\n]\n```",
+     "point": [
+      384,
+      180
+     ],
+     "box": [
+      378,
+      165,
+      414,
+      201
+     ],
+     "hit": true,
+     "s": 14.21
+    },
+    {
+     "id": 19,
+     "instr": "Click Reply on the first message.",
+     "raw": "```json\n[\n    {\n        \"x\": 220,\n        \"y\": 320\n    }\n]\n```",
+     "point": [
+      282,
+      230
+     ],
+     "box": [
+      255,
+      94,
+      331,
+      129
+     ],
+     "hit": false,
+     "s": 14.01
+    },
+    {
+     "id": 20,
+     "instr": "Click the volume icon in the taskbar.",
+     "raw": "```json\n{\n  \"x\": [176, 986],\n  \"y\": [926, 986]\n}\n```",
+     "point": [
+      225,
+      710
+     ],
+     "box": [
+      1127,
+      687,
+      1146,
+      705
+     ],
+     "hit": false,
+     "s": 18.37
+    }
+   ]
+  },
+  "pix": {
+   "hits": 1,
+   "of": 20,
+   "rows": [
+    {
+     "id": 1,
+     "instr": "Click the Send button.",
+     "raw": "Based on the provided screenshot, the \"Send\" button is located in the bottom right corner of the int",
+     "point": null,
+     "box": [
+      1183,
+      665,
+      1256,
+      700
+     ],
+     "hit": false,
+     "s": 14.71
+    },
+    {
+     "id": 2,
+     "instr": "Open the Settings menu item.",
+     "raw": "```json\n[\n    {\n        \"x\": 20,\n        \"y\": 218\n    }\n]\n```",
+     "point": [
+      25,
+      272
+     ],
+     "box": [
+      25,
+      148,
+      225,
+      181
+     ],
+     "hit": false,
+     "s": 14.35
+    },
+    {
+     "id": 3,
+     "instr": "Close this window.",
+     "raw": "```json\n[\n    {\"x\": 986, \"y\": 10},\n    {\"x\": 992, \"y\": 14},\n    {\"x\": 992,",
+     "point": [
+      1232,
+      12
+     ],
+     "box": [
+      1222,
+      0,
+      1268,
+      34
+     ],
+     "hit": true,
+     "s": 14.76
+    },
+    {
+     "id": 4,
+     "instr": "Click Submit.",
+     "raw": "Based on the provided screenshot, the \"Submit\" button is located at the bottom right of the \"Create ",
+     "point": [
+      835,
+      52
+     ],
+     "box": [
+      796,
+      286,
+      881,
+      321
+     ],
+     "hit": false,
+     "s": 15.28
+    },
+    {
+     "id": 5,
+     "instr": "Click Don't save.",
+     "raw": "Based on the provided screenshot, the \"Don't save\" button is located in the center-right area of the",
+     "point": [
+      650,
+      650
+     ],
+     "box": [
+      652,
+      321,
+      760,
+      356
+     ],
+     "hit": false,
+     "s": 15.46
+    },
+    {
+     "id": 6,
+     "instr": "Click the gear icon (settings).",
+     "raw": "Based on the provided screenshot, the gear icon (settings) is located in the top toolbar, positioned",
+     "point": null,
+     "box": [
+      389,
+      53,
+      425,
+      89
+     ],
+     "hit": false,
+     "s": 14.95
+    },
+    {
+     "id": 7,
+     "instr": "Press the equals key.",
+     "raw": "The equals key is located at approximately [528, 490].",
+     "point": [
+      660,
+      612
+     ],
+     "box": [
+      647,
+      343,
+      712,
+      391
+     ],
+     "hit": false,
+     "s": 13.17
+    },
+    {
+     "id": 8,
+     "instr": "Click Play.",
+     "raw": "Based on the provided screenshot, the play button is located in the center of the video player inter",
+     "point": [
+      600,
+      625
+     ],
+     "box": [
+      597,
+      423,
+      633,
+      459
+     ],
+     "hit": false,
+     "s": 14.19
+    },
+    {
+     "id": 9,
+     "instr": "Click New folder.",
+     "raw": "Based on the provided screenshot, the \"New folder\" button is located in the top row of the file mana",
+     "point": [
+      460,
+      122
+     ],
+     "box": [
+      421,
+      54,
+      531,
+      89
+     ],
+     "hit": false,
+     "s": 14.8
+    },
+    {
+     "id": 10,
+     "instr": "Click Delete.",
+     "raw": "Based on the provided screenshot, the \"Delete\" button is located in the top row of the file manageme",
+     "point": [
+      575,
+      128
+     ],
+     "box": [
+      547,
+      54,
+      628,
+      89
+     ],
+     "hit": false,
+     "s": 14.78
+    },
+    {
+     "id": 11,
+     "instr": "Click Checkout.",
+     "raw": "Based on the provided screenshot, the \"Checkout\" button is located in the upper right area of the ma",
+     "point": [
+      875,
+      2
+     ],
+     "box": [
+      840,
+      132,
+      941,
+      167
+     ],
+     "hit": false,
+     "s": 16.14
+    },
+    {
+     "id": 12,
+     "instr": "Click the address bar.",
+     "raw": "```json\n[\n    {\"x\": \"120\", \"y\": \"20\"}\n]\n```",
+     "point": [
+      150,
+      25
+     ],
+     "box": [
+      162,
+      7,
+      402,
+      40
+     ],
+     "hit": false,
+     "s": 13.76
+    },
+    {
+     "id": 13,
+     "instr": "Click Sign in.",
+     "raw": "```json\n[\n    {\"x\": 414, \"y\": 458}\n]\n```",
+     "point": [
+      518,
+      572
+     ],
+     "box": [
+      469,
+      316,
+      553,
+      351
+     ],
+     "hit": false,
+     "s": 13.78
+    },
+    {
+     "id": 14,
+     "instr": "Click Add task.",
+     "raw": "```json\n[\n    {\n        \"x\": 960,\n        \"y\": 78\n    }\n]\n```",
+     "point": [
+      1200,
+      98
+     ],
+     "box": [
+      1164,
+      54,
+      1260,
+      89
+     ],
+     "hit": false,
+     "s": 14.81
+    },
+    {
+     "id": 15,
+     "instr": "Click the Bold button.",
+     "raw": "```json\n[\n    {\n        \"x\": 102,\n        \"y\": 78\n    }\n]\n```",
+     "point": [
+      128,
+      98
+     ],
+     "box": [
+      133,
+      45,
+      169,
+      81
+     ],
+     "hit": false,
+     "s": 14.37
+    },
+    {
+     "id": 16,
+     "instr": "Dismiss the notification.",
+     "raw": "```json\n[\n\t{\"x\": 978, \"y\": 808},\n\t{\"x\": 872, \"y\": 908},\n\t{\"x\": 76",
+     "point": [
+      1222,
+      1010
+     ],
+     "box": [
+      1206,
+      570,
+      1242,
+      606
+     ],
+     "hit": false,
+     "s": 16.0
+    },
+    {
+     "id": 17,
+     "instr": "Switch to the Inbox tab.",
+     "raw": "```json\n[\n    {\n        \"x\": 10,\n        \"y\": 10\n    }\n]\n```",
+     "point": [
+      12,
+      12
+     ],
+     "box": [
+      106,
+      2,
+      180,
+      37
+     ],
+     "hit": false,
+     "s": 13.55
+    },
+    {
+     "id": 18,
+     "instr": "Tick the 'I agree' checkbox.",
+     "raw": "```json\n{\n    \"x\": 310,\n    \"y\": 248\n}\n```",
+     "point": [
+      388,
+      310
+     ],
+     "box": [
+      378,
+      165,
+      414,
+      201
+     ],
+     "hit": false,
+     "s": 13.85
+    },
+    {
+     "id": 19,
+     "instr": "Click Reply on the first message.",
+     "raw": "```json\n[\n    {\n        \"x\": 228,\n        \"y\": 168\n    }\n]\n```",
+     "point": [
+      285,
+      210
+     ],
+     "box": [
+      255,
+      94,
+      331,
+      129
+     ],
+     "hit": false,
+     "s": 15.2
+    },
+    {
+     "id": 20,
+     "instr": "Click the volume icon in the taskbar.",
+     "raw": "Based on the provided screenshot, the volume icon is located in the bottom-right corner of the taskb",
+     "point": [
+      1110,
+      1200
+     ],
+     "box": [
+      1127,
+      687,
+      1146,
+      705
+     ],
+     "hit": false,
+     "s": 22.07
+    }
+   ]
+  }
+ },
+ "quality_image_size": "1024x576",
+ "peak_rss_mb_after_quality": 2940.0
+}
