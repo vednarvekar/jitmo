@@ -1,0 +1,2518 @@
+{
+ "1": {
+  "instruction": "Click the Send button.",
+  "target": "Send",
+  "target_index": 12,
+  "base": [
+   {
+    "role": "Text",
+    "name": "Chat",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     12,
+     9,
+     41,
+     24
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Minimize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1110,
+     0,
+     1156,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Maximize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1166,
+     0,
+     1212,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Close",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1222,
+     0,
+     1268,
+     34
+    ]
+   },
+   {
+    "role": "ListItem",
+    "name": "Chats",
+    "group": "Sidebar",
+    "target": false,
+    "box": [
+     10,
+     44,
+     210,
+     79
+    ]
+   },
+   {
+    "role": "ListItem",
+    "name": "Calls",
+    "group": "Sidebar",
+    "target": false,
+    "box": [
+     10,
+     79,
+     210,
+     114
+    ]
+   },
+   {
+    "role": "ListItem",
+    "name": "Files",
+    "group": "Sidebar",
+    "target": false,
+    "box": [
+     10,
+     114,
+     210,
+     149
+    ]
+   },
+   {
+    "role": "ListItem",
+    "name": "Settings",
+    "group": "Sidebar",
+    "target": false,
+    "box": [
+     10,
+     149,
+     210,
+     184
+    ]
+   },
+   {
+    "role": "Text",
+    "name": "Hi, are we still on for 3pm?",
+    "group": "Window",
+    "target": false,
+    "box": [
+     236,
+     58,
+     756,
+     95
+    ]
+   },
+   {
+    "role": "Text",
+    "name": "Yes, see you then.",
+    "group": "Window",
+    "target": false,
+    "box": [
+     536,
+     103,
+     1056,
+     140
+    ]
+   },
+   {
+    "role": "Edit",
+    "name": "Type a message",
+    "group": "Window",
+    "target": false,
+    "box": [
+     456,
+     665,
+     1074,
+     700
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Attach",
+    "group": "Window",
+    "target": false,
+    "box": [
+     1086,
+     665,
+     1167,
+     700
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Send",
+    "group": "Window",
+    "target": true,
+    "box": [
+     1183,
+     665,
+     1256,
+     700
+    ]
+   }
+  ]
+ },
+ "2": {
+  "instruction": "Open the Settings menu item.",
+  "target": "Settings",
+  "target_index": 8,
+  "base": [
+   {
+    "role": "Text",
+    "name": "Notes",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     12,
+     9,
+     48,
+     24
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Minimize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1110,
+     0,
+     1156,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Maximize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1166,
+     0,
+     1212,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Close",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1222,
+     0,
+     1268,
+     34
+    ]
+   },
+   {
+    "role": "Text",
+    "name": "Shopping list: milk, eggs, bread",
+    "group": "Window",
+    "target": false,
+    "box": [
+     236,
+     58,
+     1264,
+     105
+    ]
+   },
+   {
+    "role": "MenuItem",
+    "name": "New note",
+    "group": "Menu",
+    "target": false,
+    "box": [
+     25,
+     49,
+     225,
+     82
+    ]
+   },
+   {
+    "role": "MenuItem",
+    "name": "Open",
+    "group": "Menu",
+    "target": false,
+    "box": [
+     25,
+     82,
+     225,
+     115
+    ]
+   },
+   {
+    "role": "MenuItem",
+    "name": "Save as",
+    "group": "Menu",
+    "target": false,
+    "box": [
+     25,
+     115,
+     225,
+     148
+    ]
+   },
+   {
+    "role": "MenuItem",
+    "name": "Settings",
+    "group": "Menu",
+    "target": true,
+    "box": [
+     25,
+     148,
+     225,
+     181
+    ]
+   },
+   {
+    "role": "MenuItem",
+    "name": "Exit",
+    "group": "Menu",
+    "target": false,
+    "box": [
+     25,
+     181,
+     225,
+     214
+    ]
+   }
+  ]
+ },
+ "3": {
+  "instruction": "Close this window.",
+  "target": "Close",
+  "target_index": 3,
+  "base": [
+   {
+    "role": "Text",
+    "name": "Photos",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     12,
+     9,
+     56,
+     24
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Minimize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1110,
+     0,
+     1156,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Maximize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1166,
+     0,
+     1212,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Close",
+    "group": "TitleBar",
+    "target": true,
+    "box": [
+     1222,
+     0,
+     1268,
+     34
+    ]
+   },
+   {
+    "role": "Text",
+    "name": "Album: Holiday 2026 (24 items)",
+    "group": "Window",
+    "target": false,
+    "box": [
+     16,
+     58,
+     1264,
+     105
+    ]
+   }
+  ]
+ },
+ "4": {
+  "instruction": "Click Submit.",
+  "target": "Submit",
+  "target_index": 8,
+  "base": [
+   {
+    "role": "Text",
+    "name": "Sign up",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     12,
+     9,
+     60,
+     24
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Minimize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1110,
+     0,
+     1156,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Maximize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1166,
+     0,
+     1212,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Close",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1222,
+     0,
+     1268,
+     34
+    ]
+   },
+   {
+    "role": "Text",
+    "name": "Create account",
+    "group": "Window",
+    "target": false,
+    "box": [
+     395,
+     134,
+     885,
+     160
+    ]
+   },
+   {
+    "role": "Edit",
+    "name": "Full name",
+    "group": "Window",
+    "target": false,
+    "box": [
+     395,
+     178,
+     885,
+     213
+    ]
+   },
+   {
+    "role": "Edit",
+    "name": "Email",
+    "group": "Window",
+    "target": false,
+    "box": [
+     395,
+     230,
+     885,
+     265
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Cancel",
+    "group": "Window",
+    "target": false,
+    "box": [
+     696,
+     286,
+     780,
+     321
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Submit",
+    "group": "Window",
+    "target": true,
+    "box": [
+     796,
+     286,
+     881,
+     321
+    ]
+   }
+  ]
+ },
+ "5": {
+  "instruction": "Click Don't save.",
+  "target": "Don't save",
+  "target_index": 6,
+  "base": [
+   {
+    "role": "Text",
+    "name": "Editor",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     12,
+     9,
+     50,
+     24
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Minimize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1110,
+     0,
+     1156,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Maximize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1166,
+     0,
+     1212,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Close",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1222,
+     0,
+     1268,
+     34
+    ]
+   },
+   {
+    "role": "Text",
+    "name": "Untitled.txt - modified",
+    "group": "Window",
+    "target": false,
+    "box": [
+     16,
+     58,
+     1264,
+     105
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Save",
+    "group": "Dialog:Do you want to save your changes?",
+    "target": false,
+    "box": [
+     564,
+     321,
+     636,
+     356
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Don't save",
+    "group": "Dialog:Do you want to save your changes?",
+    "target": true,
+    "box": [
+     652,
+     321,
+     760,
+     356
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Cancel",
+    "group": "Dialog:Do you want to save your changes?",
+    "target": false,
+    "box": [
+     776,
+     321,
+     861,
+     356
+    ]
+   }
+  ]
+ },
+ "6": {
+  "instruction": "Click the gear icon (settings).",
+  "target": "Settings",
+  "target_index": 11,
+  "base": [
+   {
+    "role": "Text",
+    "name": "Mail",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     12,
+     9,
+     37,
+     24
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Minimize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1110,
+     0,
+     1156,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Maximize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1166,
+     0,
+     1212,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Close",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1222,
+     0,
+     1268,
+     34
+    ]
+   },
+   {
+    "role": "ListItem",
+    "name": "Inbox",
+    "group": "Sidebar",
+    "target": false,
+    "box": [
+     10,
+     44,
+     210,
+     79
+    ]
+   },
+   {
+    "role": "ListItem",
+    "name": "Sent",
+    "group": "Sidebar",
+    "target": false,
+    "box": [
+     10,
+     79,
+     210,
+     114
+    ]
+   },
+   {
+    "role": "ListItem",
+    "name": "Drafts",
+    "group": "Sidebar",
+    "target": false,
+    "box": [
+     10,
+     114,
+     210,
+     149
+    ]
+   },
+   {
+    "role": "ListItem",
+    "name": "Trash",
+    "group": "Sidebar",
+    "target": false,
+    "box": [
+     10,
+     149,
+     210,
+     184
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Mail",
+    "group": "Window",
+    "target": false,
+    "box": [
+     239,
+     53,
+     275,
+     89
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Search",
+    "group": "Window",
+    "target": false,
+    "box": [
+     289,
+     53,
+     325,
+     89
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Archive",
+    "group": "Window",
+    "target": false,
+    "box": [
+     339,
+     53,
+     375,
+     89
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Settings",
+    "group": "Window",
+    "target": true,
+    "box": [
+     389,
+     53,
+     425,
+     89
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Notifications",
+    "group": "Window",
+    "target": false,
+    "box": [
+     439,
+     53,
+     475,
+     89
+    ]
+   },
+   {
+    "role": "Text",
+    "name": "Inbox (12)",
+    "group": "Window",
+    "target": false,
+    "box": [
+     236,
+     100,
+     1264,
+     147
+    ]
+   },
+   {
+    "role": "Text",
+    "name": "Weekly report",
+    "group": "Window",
+    "target": false,
+    "box": [
+     236,
+     155,
+     1264,
+     202
+    ]
+   }
+  ]
+ },
+ "7": {
+  "instruction": "Press the equals key.",
+  "target": "=",
+  "target_index": 19,
+  "base": [
+   {
+    "role": "Text",
+    "name": "Calculator",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     12,
+     9,
+     76,
+     24
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Minimize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1110,
+     0,
+     1156,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Maximize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1166,
+     0,
+     1212,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Close",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1222,
+     0,
+     1268,
+     34
+    ]
+   },
+   {
+    "role": "Edit",
+    "name": "128",
+    "group": "Window",
+    "target": false,
+    "box": [
+     485,
+     93,
+     795,
+     143
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "7",
+    "group": "Window",
+    "target": false,
+    "box": [
+     485,
+     153,
+     558,
+     209
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "8",
+    "group": "Window",
+    "target": false,
+    "box": [
+     564,
+     153,
+     637,
+     209
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "9",
+    "group": "Window",
+    "target": false,
+    "box": [
+     643,
+     153,
+     716,
+     209
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "/",
+    "group": "Window",
+    "target": false,
+    "box": [
+     722,
+     153,
+     795,
+     209
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "4",
+    "group": "Window",
+    "target": false,
+    "box": [
+     485,
+     215,
+     558,
+     271
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "5",
+    "group": "Window",
+    "target": false,
+    "box": [
+     564,
+     215,
+     637,
+     271
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "6",
+    "group": "Window",
+    "target": false,
+    "box": [
+     643,
+     215,
+     716,
+     271
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "*",
+    "group": "Window",
+    "target": false,
+    "box": [
+     722,
+     215,
+     795,
+     271
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "1",
+    "group": "Window",
+    "target": false,
+    "box": [
+     485,
+     277,
+     558,
+     333
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "2",
+    "group": "Window",
+    "target": false,
+    "box": [
+     564,
+     277,
+     637,
+     333
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "3",
+    "group": "Window",
+    "target": false,
+    "box": [
+     643,
+     277,
+     716,
+     333
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "-",
+    "group": "Window",
+    "target": false,
+    "box": [
+     722,
+     277,
+     795,
+     333
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "0",
+    "group": "Window",
+    "target": false,
+    "box": [
+     485,
+     339,
+     558,
+     395
+    ]
+   },
+   {
+    "role": "Button",
+    "name": ".",
+    "group": "Window",
+    "target": false,
+    "box": [
+     564,
+     339,
+     637,
+     395
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "=",
+    "group": "Window",
+    "target": true,
+    "box": [
+     647,
+     343,
+     712,
+     391
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "+",
+    "group": "Window",
+    "target": false,
+    "box": [
+     722,
+     339,
+     795,
+     395
+    ]
+   }
+  ]
+ },
+ "8": {
+  "instruction": "Click Play.",
+  "target": "Play",
+  "target_index": 6,
+  "base": [
+   {
+    "role": "Text",
+    "name": "Media",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     12,
+     9,
+     49,
+     24
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Minimize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1110,
+     0,
+     1156,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Maximize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1166,
+     0,
+     1212,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Close",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1222,
+     0,
+     1268,
+     34
+    ]
+   },
+   {
+    "role": "Text",
+    "name": "Now playing: Morning.mp3",
+    "group": "Window",
+    "target": false,
+    "box": [
+     136,
+     70,
+     1144,
+     400
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Previous",
+    "group": "Window",
+    "target": false,
+    "box": [
+     547,
+     423,
+     583,
+     459
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Play",
+    "group": "Window",
+    "target": true,
+    "box": [
+     597,
+     423,
+     633,
+     459
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Next",
+    "group": "Window",
+    "target": false,
+    "box": [
+     647,
+     423,
+     683,
+     459
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Shuffle",
+    "group": "Window",
+    "target": false,
+    "box": [
+     697,
+     423,
+     733,
+     459
+    ]
+   }
+  ]
+ },
+ "9": {
+  "instruction": "Click New folder.",
+  "target": "New folder",
+  "target_index": 10,
+  "base": [
+   {
+    "role": "Text",
+    "name": "Files",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     12,
+     9,
+     42,
+     24
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Minimize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1110,
+     0,
+     1156,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Maximize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1166,
+     0,
+     1212,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Close",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1222,
+     0,
+     1268,
+     34
+    ]
+   },
+   {
+    "role": "ListItem",
+    "name": "Home",
+    "group": "Sidebar",
+    "target": false,
+    "box": [
+     10,
+     44,
+     210,
+     79
+    ]
+   },
+   {
+    "role": "ListItem",
+    "name": "Desktop",
+    "group": "Sidebar",
+    "target": false,
+    "box": [
+     10,
+     79,
+     210,
+     114
+    ]
+   },
+   {
+    "role": "ListItem",
+    "name": "Documents",
+    "group": "Sidebar",
+    "target": false,
+    "box": [
+     10,
+     114,
+     210,
+     149
+    ]
+   },
+   {
+    "role": "ListItem",
+    "name": "Downloads",
+    "group": "Sidebar",
+    "target": false,
+    "box": [
+     10,
+     149,
+     210,
+     184
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Copy",
+    "group": "Window",
+    "target": false,
+    "box": [
+     240,
+     54,
+     313,
+     89
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Paste",
+    "group": "Window",
+    "target": false,
+    "box": [
+     329,
+     54,
+     405,
+     89
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "New folder",
+    "group": "Window",
+    "target": true,
+    "box": [
+     421,
+     54,
+     531,
+     89
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Delete",
+    "group": "Window",
+    "target": false,
+    "box": [
+     547,
+     54,
+     628,
+     89
+    ]
+   },
+   {
+    "role": "Text",
+    "name": "Documents",
+    "group": "Window",
+    "target": false,
+    "box": [
+     236,
+     101,
+     1264,
+     148
+    ]
+   },
+   {
+    "role": "Text",
+    "name": "Downloads",
+    "group": "Window",
+    "target": false,
+    "box": [
+     236,
+     156,
+     1264,
+     203
+    ]
+   }
+  ]
+ },
+ "10": {
+  "instruction": "Click Delete.",
+  "target": "Delete",
+  "target_index": 11,
+  "base": [
+   {
+    "role": "Text",
+    "name": "Files",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     12,
+     9,
+     42,
+     24
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Minimize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1110,
+     0,
+     1156,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Maximize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1166,
+     0,
+     1212,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Close",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1222,
+     0,
+     1268,
+     34
+    ]
+   },
+   {
+    "role": "ListItem",
+    "name": "Home",
+    "group": "Sidebar",
+    "target": false,
+    "box": [
+     10,
+     44,
+     210,
+     79
+    ]
+   },
+   {
+    "role": "ListItem",
+    "name": "Desktop",
+    "group": "Sidebar",
+    "target": false,
+    "box": [
+     10,
+     79,
+     210,
+     114
+    ]
+   },
+   {
+    "role": "ListItem",
+    "name": "Documents",
+    "group": "Sidebar",
+    "target": false,
+    "box": [
+     10,
+     114,
+     210,
+     149
+    ]
+   },
+   {
+    "role": "ListItem",
+    "name": "Downloads",
+    "group": "Sidebar",
+    "target": false,
+    "box": [
+     10,
+     149,
+     210,
+     184
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Copy",
+    "group": "Window",
+    "target": false,
+    "box": [
+     240,
+     54,
+     313,
+     89
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Paste",
+    "group": "Window",
+    "target": false,
+    "box": [
+     329,
+     54,
+     405,
+     89
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "New folder",
+    "group": "Window",
+    "target": false,
+    "box": [
+     421,
+     54,
+     531,
+     89
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Delete",
+    "group": "Window",
+    "target": true,
+    "box": [
+     547,
+     54,
+     628,
+     89
+    ]
+   },
+   {
+    "role": "Text",
+    "name": "report.docx",
+    "group": "Window",
+    "target": false,
+    "box": [
+     236,
+     101,
+     1264,
+     148
+    ]
+   },
+   {
+    "role": "Text",
+    "name": "budget.xlsx",
+    "group": "Window",
+    "target": false,
+    "box": [
+     236,
+     156,
+     1264,
+     203
+    ]
+   }
+  ]
+ },
+ "11": {
+  "instruction": "Click Checkout.",
+  "target": "Checkout",
+  "target_index": 5,
+  "base": [
+   {
+    "role": "Text",
+    "name": "Shop",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     12,
+     9,
+     45,
+     24
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Minimize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1110,
+     0,
+     1156,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Maximize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1166,
+     0,
+     1212,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Close",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1222,
+     0,
+     1268,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Continue shopping",
+    "group": "Window",
+    "target": false,
+    "box": [
+     339,
+     132,
+     502,
+     167
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Checkout",
+    "group": "Window",
+    "target": true,
+    "box": [
+     840,
+     132,
+     941,
+     167
+    ]
+   }
+  ]
+ },
+ "12": {
+  "instruction": "Click the address bar.",
+  "target": "https://example.com/news",
+  "target_index": 3,
+  "base": [
+   {
+    "role": "Button",
+    "name": "Back",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     15,
+     6,
+     51,
+     42
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Forward",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     65,
+     6,
+     101,
+     42
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Refresh",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     115,
+     6,
+     151,
+     42
+    ]
+   },
+   {
+    "role": "Edit",
+    "name": "https://example.com/news",
+    "group": "TitleBar",
+    "target": true,
+    "box": [
+     162,
+     7,
+     402,
+     40
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Bookmark this page",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     413,
+     6,
+     449,
+     42
+    ]
+   },
+   {
+    "role": "Text",
+    "name": "Top stories",
+    "group": "Window",
+    "target": false,
+    "box": [
+     16,
+     72,
+     1264,
+     119
+    ]
+   }
+  ]
+ },
+ "13": {
+  "instruction": "Click Sign in.",
+  "target": "Sign in",
+  "target_index": 7,
+  "base": [
+   {
+    "role": "Text",
+    "name": "Welcome",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     12,
+     9,
+     69,
+     24
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Minimize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1110,
+     0,
+     1156,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Maximize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1166,
+     0,
+     1212,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Close",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1222,
+     0,
+     1268,
+     34
+    ]
+   },
+   {
+    "role": "Text",
+    "name": "Sign in",
+    "group": "Window",
+    "target": false,
+    "box": [
+     465,
+     164,
+     815,
+     190
+    ]
+   },
+   {
+    "role": "Edit",
+    "name": "Username",
+    "group": "Window",
+    "target": false,
+    "box": [
+     465,
+     208,
+     815,
+     243
+    ]
+   },
+   {
+    "role": "Edit",
+    "name": "Password",
+    "group": "Window",
+    "target": false,
+    "box": [
+     465,
+     260,
+     815,
+     295
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Sign in",
+    "group": "Window",
+    "target": true,
+    "box": [
+     469,
+     316,
+     553,
+     351
+    ]
+   }
+  ]
+ },
+ "14": {
+  "instruction": "Click Add task.",
+  "target": "Add task",
+  "target_index": 8,
+  "base": [
+   {
+    "role": "Text",
+    "name": "To-do",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     12,
+     9,
+     47,
+     24
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Minimize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1110,
+     0,
+     1156,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Maximize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1166,
+     0,
+     1212,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Close",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1222,
+     0,
+     1268,
+     34
+    ]
+   },
+   {
+    "role": "ListItem",
+    "name": "Today",
+    "group": "Sidebar",
+    "target": false,
+    "box": [
+     10,
+     44,
+     210,
+     79
+    ]
+   },
+   {
+    "role": "ListItem",
+    "name": "Upcoming",
+    "group": "Sidebar",
+    "target": false,
+    "box": [
+     10,
+     79,
+     210,
+     114
+    ]
+   },
+   {
+    "role": "ListItem",
+    "name": "Done",
+    "group": "Sidebar",
+    "target": false,
+    "box": [
+     10,
+     114,
+     210,
+     149
+    ]
+   },
+   {
+    "role": "Edit",
+    "name": "What needs doing?",
+    "group": "Window",
+    "target": false,
+    "box": [
+     236,
+     54,
+     1152,
+     89
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Add task",
+    "group": "Window",
+    "target": true,
+    "box": [
+     1164,
+     54,
+     1260,
+     89
+    ]
+   },
+   {
+    "role": "Text",
+    "name": "\u2610 Call dentist",
+    "group": "Window",
+    "target": false,
+    "box": [
+     236,
+     101,
+     1264,
+     149
+    ]
+   },
+   {
+    "role": "Text",
+    "name": "\u2610 Pay rent",
+    "group": "Window",
+    "target": false,
+    "box": [
+     236,
+     157,
+     1264,
+     205
+    ]
+   }
+  ]
+ },
+ "15": {
+  "instruction": "Click the Bold button.",
+  "target": "Bold",
+  "target_index": 5,
+  "base": [
+   {
+    "role": "Text",
+    "name": "Document",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     12,
+     9,
+     76,
+     24
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Minimize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1110,
+     0,
+     1156,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Maximize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1166,
+     0,
+     1212,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Close",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1222,
+     0,
+     1268,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Paragraph",
+    "group": "Window",
+    "target": false,
+    "box": [
+     14,
+     46,
+     122,
+     81
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Bold",
+    "group": "Window",
+    "target": true,
+    "box": [
+     133,
+     45,
+     169,
+     81
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Italic",
+    "group": "Window",
+    "target": false,
+    "box": [
+     183,
+     45,
+     219,
+     81
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Underline",
+    "group": "Window",
+    "target": false,
+    "box": [
+     233,
+     45,
+     269,
+     81
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Align",
+    "group": "Window",
+    "target": false,
+    "box": [
+     283,
+     45,
+     319,
+     81
+    ]
+   },
+   {
+    "role": "Text",
+    "name": "Meeting notes ...",
+    "group": "Window",
+    "target": false,
+    "box": [
+     80,
+     113,
+     1200,
+     160
+    ]
+   }
+  ]
+ },
+ "16": {
+  "instruction": "Dismiss the notification.",
+  "target": "Close",
+  "target_index": 4,
+  "base": [
+   {
+    "role": "Text",
+    "name": "Desktop",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     12,
+     9,
+     63,
+     24
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Minimize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1110,
+     0,
+     1156,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Maximize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1166,
+     0,
+     1212,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Close",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1222,
+     0,
+     1268,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Close",
+    "group": "Dialog:Update available",
+    "target": true,
+    "box": [
+     1206,
+     570,
+     1242,
+     606
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Restart now",
+    "group": "Dialog:Update available",
+    "target": false,
+    "box": [
+     939,
+     638,
+     1057,
+     673
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Later",
+    "group": "Dialog:Update available",
+    "target": false,
+    "box": [
+     1073,
+     638,
+     1145,
+     673
+    ]
+   }
+  ]
+ },
+ "17": {
+  "instruction": "Switch to the Inbox tab.",
+  "target": "Inbox",
+  "target_index": 1,
+  "base": [
+   {
+    "role": "TabItem",
+    "name": "Search",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     12,
+     2,
+     98,
+     37
+    ]
+   },
+   {
+    "role": "TabItem",
+    "name": "Inbox",
+    "group": "TitleBar",
+    "target": true,
+    "box": [
+     106,
+     2,
+     180,
+     37
+    ]
+   },
+   {
+    "role": "TabItem",
+    "name": "Calendar",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     188,
+     2,
+     287,
+     37
+    ]
+   },
+   {
+    "role": "TabItem",
+    "name": "+",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     291,
+     2,
+     338,
+     37
+    ]
+   },
+   {
+    "role": "Text",
+    "name": "Search results",
+    "group": "Window",
+    "target": false,
+    "box": [
+     16,
+     64,
+     1264,
+     111
+    ]
+   }
+  ]
+ },
+ "18": {
+  "instruction": "Tick the 'I agree' checkbox.",
+  "target": "I agree to the terms",
+  "target_index": 4,
+  "base": [
+   {
+    "role": "Text",
+    "name": "Installer",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     12,
+     9,
+     62,
+     24
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Minimize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1110,
+     0,
+     1156,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Maximize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1166,
+     0,
+     1212,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Close",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1222,
+     0,
+     1268,
+     34
+    ]
+   },
+   {
+    "role": "CheckBox",
+    "name": "I agree to the terms",
+    "group": "Window",
+    "target": true,
+    "box": [
+     378,
+     165,
+     414,
+     201
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Back",
+    "group": "Window",
+    "target": false,
+    "box": [
+     736,
+     208,
+     808,
+     243
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Install",
+    "group": "Window",
+    "target": false,
+    "box": [
+     824,
+     208,
+     901,
+     243
+    ]
+   }
+  ]
+ },
+ "19": {
+  "instruction": "Click Reply on the first message.",
+  "target": "Reply",
+  "target_index": 7,
+  "base": [
+   {
+    "role": "Text",
+    "name": "Mail",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     12,
+     9,
+     37,
+     24
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Minimize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1110,
+     0,
+     1156,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Maximize",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1166,
+     0,
+     1212,
+     34
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Close",
+    "group": "TitleBar",
+    "target": false,
+    "box": [
+     1222,
+     0,
+     1268,
+     34
+    ]
+   },
+   {
+    "role": "ListItem",
+    "name": "Inbox",
+    "group": "Sidebar",
+    "target": false,
+    "box": [
+     10,
+     44,
+     210,
+     79
+    ]
+   },
+   {
+    "role": "ListItem",
+    "name": "Sent",
+    "group": "Sidebar",
+    "target": false,
+    "box": [
+     10,
+     79,
+     210,
+     114
+    ]
+   },
+   {
+    "role": "ListItem",
+    "name": "Drafts",
+    "group": "Sidebar",
+    "target": false,
+    "box": [
+     10,
+     114,
+     210,
+     149
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Reply",
+    "group": "Window",
+    "target": true,
+    "box": [
+     255,
+     94,
+     331,
+     129
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Forward",
+    "group": "Window",
+    "target": false,
+    "box": [
+     347,
+     94,
+     440,
+     129
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Reply",
+    "group": "Window",
+    "target": false,
+    "box": [
+     255,
+     192,
+     331,
+     227
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Forward",
+    "group": "Window",
+    "target": false,
+    "box": [
+     347,
+     192,
+     440,
+     227
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Reply",
+    "group": "Window",
+    "target": false,
+    "box": [
+     255,
+     290,
+     331,
+     325
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Forward",
+    "group": "Window",
+    "target": false,
+    "box": [
+     347,
+     290,
+     440,
+     325
+    ]
+   }
+  ]
+ },
+ "20": {
+  "instruction": "Click the volume icon in the taskbar.",
+  "target": "Volume",
+  "target_index": 3,
+  "base": [
+   {
+    "role": "Button",
+    "name": "Start",
+    "group": "Taskbar",
+    "target": false,
+    "box": [
+     12,
+     687,
+     25,
+     705
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "ENG",
+    "group": "Taskbar",
+    "target": false,
+    "box": [
+     1048,
+     688,
+     1081,
+     705
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Network",
+    "group": "Taskbar",
+    "target": false,
+    "box": [
+     1095,
+     687,
+     1113,
+     705
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Volume",
+    "group": "Taskbar",
+    "target": true,
+    "box": [
+     1127,
+     687,
+     1146,
+     705
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "Battery",
+    "group": "Taskbar",
+    "target": false,
+    "box": [
+     1160,
+     687,
+     1179,
+     705
+    ]
+   },
+   {
+    "role": "Button",
+    "name": "10:42",
+    "group": "Taskbar",
+    "target": false,
+    "box": [
+     1193,
+     679,
+     1268,
+     713
+    ]
+   },
+   {
+    "role": "Text",
+    "name": "Desktop",
+    "group": "Window",
+    "target": false,
+    "box": [
+     16,
+     58,
+     1264,
+     105
+    ]
+   }
+  ]
+ }
+}
