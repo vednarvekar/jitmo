@@ -16,7 +16,7 @@ ap.add_argument('--runs', type=int, default=6); ap.add_argument('--loads', type=
 ap.add_argument('--quality', action='store_true'); ap.add_argument('--nothink', action='store_true')
 ap.add_argument('--ctx', type=int, default=4096); ap.add_argument('--sizes', default='1280x720,1024x576,768x432')
 ap.add_argument('--maxtok', type=int, default=48); ap.add_argument('--extra', default='')
-ap.add_argument('--no-speed', action='store_true'); ap.add_argument('--schema', action='store_true'); ap.add_argument('--tag', default=''); ap.add_argument('--qsize', default='1280x720'); ap.add_argument('--qprompts', default='norm,pix')
+ap.add_argument('--no-speed', action='store_true'); ap.add_argument('--schema', action='store_true'); ap.add_argument('--cachetest', action='store_true'); ap.add_argument('--tag', default=''); ap.add_argument('--qsize', default='1280x720'); ap.add_argument('--qprompts', default='norm,pix')
 a = ap.parse_args()
 PORT = 8089; BASE = f'http://127.0.0.1:{PORT}'
 os.makedirs(a.out, exist_ok=True)
@@ -52,11 +52,11 @@ PROMPTS = {
  'norm': 'You control a computer. Task: {t}\nLook at the screenshot and reply with only the click position as JSON {{"x": <0-1000>, "y": <0-1000>}}, where (0,0) is the top-left corner and (1000,1000) is the bottom-right corner of the screenshot.',
  'pix': 'You control a computer. Task: {t}\nLook at the screenshot and reply with only the click position as JSON {{"x": <pixel>, "y": <pixel>}} in pixels of this {w}x{h} screenshot, (0,0) is the top-left corner.',
 }
-def ask(img, prompt):
+def ask(img, prompt, cache=False):
     body = {'messages': [{'role': 'user', 'content': [
         {'type': 'image_url', 'image_url': {'url': 'data:image/png;base64,' + png_b64(img)}},
         {'type': 'text', 'text': prompt}]}],
-        'temperature': 0, 'max_tokens': a.maxtok, 'stream': True, 'cache_prompt': False}
+        'temperature': 0, 'max_tokens': a.maxtok, 'stream': True, 'cache_prompt': cache}
     if a.nothink: body['chat_template_kwargs'] = {'enable_thinking': False}
     if a.schema: body['response_format'] = {'type': 'json_schema', 'json_schema': {'name': 'click', 'strict': True, 'schema': {'type': 'object', 'properties': {'x': {'type': 'integer'}, 'y': {'type': 'integer'}}, 'required': ['x', 'y'], 'additionalProperties': False}}}
     req = urllib.request.Request(BASE + '/v1/chat/completions', json.dumps(body).encode(), {'Content-Type': 'application/json'})
@@ -110,6 +110,17 @@ if not a.no_speed:
     res['peak_rss_mb'] = round(vmhwm(p.pid), 0); res['cgroup_peak_mb'] = cgpeak()
 else:
     p, lt = start()
+
+if a.cachetest:   # same screenshot, different task text AFTER the image, prompt cache on (screen unchanged between two requests)
+    sz = tuple(int(v) for v in a.sizes.split(',')[0].split('x')); rows = []
+    for k in range(5):
+        t = tasks[k]; im = imgs[t['id']].resize(sz, Image.LANCZOS)
+        ask(im, PROMPTS['norm'].format(t=t['instruction'], w=sz[0], h=sz[1]), True)
+        r = ask(im, PROMPTS['norm'].format(t='Click the Cancel button.', w=sz[0], h=sz[1]), True)
+        tm = r['timings'] or {}
+        rows.append(dict(total=r['total'], ttft=r['ttft'], prompt_n=tm.get('prompt_n'), cache_n=tm.get('cache_n')))
+    res['cachetest'] = dict(size=a.sizes.split(',')[0], total_s=med_worst([r['total'] for r in rows]), rows=rows)
+    print(a.name, 'cachetest', res['cachetest']['total_s'], rows[0], flush=True)
 
 if a.quality:
     res['quality'] = {}; res['quality_image_size'] = a.qsize
